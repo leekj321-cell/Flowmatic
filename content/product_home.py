@@ -94,7 +94,7 @@ COPY = {
             "items": [
                 {"title": "제품 소개서", "body": "핵심 기능과 적용 범위를 정리한 1페이지 자료", "label": "PDF 보기", "path": "/media/briefs/Flowmatic_Overview_KO_20261129.pdf"},
                 {"title": "NC 브라우저 체험", "body": "샘플 또는 로컬 NC 파일의 경로·이론시간 검토", "label": "체험 열기", "path": "/ko/nc/"},
-                {"title": "작업영상 CT 분석", "body": "반복 사이클과 작업 구간을 분석하는 제품 시연", "label": "기능 보기", "path": "/ko/ct/"},
+                {"title": "작업영상 CT 분석", "body": "반복 사이클·작업 구간 분석 시연", "label": "기능 보기", "path": "/ko/ct/"},
             ],
             "platformLabel": "플랫폼 구조와 적용 범위", "platformPath": "/ko/platform/",
         },
