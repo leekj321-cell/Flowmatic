@@ -4,14 +4,25 @@ Static Flowmatic website for GitHub Pages and `flowmatic-os.com`.
 
 ## Current public homepage
 
-The public homepage follows the **Owner-approved Investor Product Scroll** (`2026.10.18-r7-product-scroll`). The current release is recorded in `release.json`. It preserves the Manufacturing Value Loop, actual product evidence and investor-first information hierarchy across Korean, English and Arabic.
+The public homepage follows the **owner-directed compact product homepage** (`2026.12.01-r1-product-home`), recorded in `release.json`. The 2026-12-01 request replaces mixed older material, Imagination messaging and the long product-scroll layout with actual functions and current product evidence across Korean, English and Arabic.
+
+The four primary sections are:
+
+1. `hero`: function-led headline and current product film.
+2. `product`: six selectable tabs for process planning, NC/work instructions, fixtures/BOM, production/logistics, CT/SCADA and quality/measurement correction.
+3. `resources`: current overview PDFs, NC/CT proof links and module-adoption status.
+4. `contact`: the scoped one-product/one-line, 8-week US$10,000 paid pilot proposal, three application steps and inquiry form.
+
+Schedule and deliverables are agreed for the selected pilot scope. Detailed architecture and long-range TARGET material remain in platform detail content. Current implementation, pilot validation and target capability retain separate claim boundaries.
 
 Canonical homepage surfaces:
 
-- `/` and `/ko/`: Korean investor-first homepage.
-- `/en/`: English investor-first homepage.
-- `/ar/`: Arabic investor-first homepage.
-- `flowmatic-home.css`: homepage styling, including the investor-first type scale and hierarchy.
+- `/`: locale entry, preserving the Korean default.
+- `/ko/`: Korean product homepage with the current Korean product film.
+- `/en/`: English product homepage.
+- `/ar/`: Arabic product homepage with RTL layout.
+- `content/product_home.py`: current multilingual copy and release identifier.
+- `flowmatic-home.css` / `investor-home.js`: compact layout and product navigation.
 - `release.json`: public homepage release authority.
 
 Existing product, platform and compatibility routes remain in place, including `/ko/{product}/`, `/en/{product}/`, `/ar/{product}/`, `/nc.html`, `/ct.html`, `/quality.html`, `/work-standard.html`, `/tms.html`, and `/amr.html`.
@@ -26,30 +37,33 @@ Use:
 python tools/build_stc_r5_site.py
 ```
 
-The wrapper rebuilds detail pages and then generates the approved home surfaces from `content/investor_home.py`, including current release metadata.
+The wrapper rebuilds detail pages and then generates the current home surfaces from `content/product_home.py` through `tools/build_investor_home.py`, including current release metadata. `content/investor_home.py` and historical declaration files do not define the current homepage.
 
 Canonical QA:
 
 ```bash
 python tools/validate_strategic_copy.py --profile public-web ko/index.html en/index.html ar/index.html
+python tools/validate_brand_contract.py
 python tools/validate_public_terms.py --self-test
 python tools/validate_public_terms.py
-python tools/stc_r5_qa.py
-python tools/stc_r5_qa.py --browser
+python tools/product_home_qa.py
+python tools/product_home_qa.py --browser
 ```
 
-`tools/web_declaration_qa.py` and `tools/web_release_qa.py` are compatibility entry points for the canonical homepage QA. The public-terminology check requires Poppler and Tesseract; it covers HTML, public evidence metadata, full PDF text and English OCR of product captures. Korean image text also requires visual review.
+`tools/stc_r5_qa.py` remains a compatibility entry point to `tools/product_home_qa.py`; existing release callers can retain the historical command. `tools/web_declaration_qa.py` and `tools/web_release_qa.py` also preserve compatibility entry points. The homepage QA covers compact structure, feature/media interactions, localized routes, contact behavior and evidence integrity; contact tests intercept submissions without sending inquiries. The public-terminology check requires Poppler and Tesseract; it covers HTML, public evidence metadata, full PDF text and English OCR of product captures. Korean image text also requires visual review.
 
 ## Working demos
 
-The current working demo assets include:
+The current homepage evidence includes:
 
-- `flowmatic_nc_demo.mp4`
-- `flowmatic_ct_demo.mp4`
-- Public NC 3D browser demo
-- Existing Machining, Quality, Operations and Logistics detail routes
+- Korean master: `media/product-tour/Flowmatic_Product_Tour_KO_20261201_Master.mp4`.
+- English film: `media/product-tour/Flowmatic_V28_Quality_Restored_EN_20261126.mp4`, used by the English and Arabic pages.
+- Six feature captures and source provenance under `media/product-20261201/`.
+- Localized overview PDFs under `media/briefs/`.
+- Public NC 3D browser demo and CT product demonstration.
+- Existing Machining, Quality, Operations and Logistics detail routes.
 
-The homepage separates CURRENT working proof, PILOT validation, and TARGET Factory OS capabilities.
+Production/logistics comparisons are modeled results, and the SCADA example uses rendered camera input processed by actual state-tracking software. Fixture component assembly/fabrication details remain under development; measurement-correction proposals require review. Module dashboard selection and handover preparation remain anonymous, module-level evidence and do not establish a full-platform customer deployment or revenue.
 
 The work-instruction example uses actual STEP geometry and linked planned NC. The public PDF is the first nine pages of a 21-page product export; page content is preserved, internal engineering appendices are omitted, and source STEP files are not published. The overview and orientation previews are rendered from that excerpt. Historical PDF links serve the same current excerpt. Cutting, collision clearance and shop-floor approval remain unverified.
 
@@ -73,7 +87,10 @@ The site displays `contact@flowmatic-os.com`. The inquiry form uses the existing
 - `style-v5.20.css` / `web-refresh.css`: shared site styling.
 - `build_site.py`: legacy/detail-page generator; not the canonical public-home build command.
 - `tools/build_stc_r5_site.py`: canonical build entry point.
-- `tools/stc_r5_qa.py`: canonical homepage static/browser regression.
+- `tools/build_investor_home.py`: current deterministic product-home builder; filename retained for compatibility.
+- `content/product_home.py`: current KO/EN/AR product copy.
+- `tools/product_home_qa.py`: current homepage static/browser regression and proof integrity.
+- `tools/stc_r5_qa.py`: compatible entry point to the current homepage QA.
 - `homepage-declaration.json`: historical R4 generator compatibility only; it is no longer public-homepage authority.
 - `.github/workflows/web-release-20260910.yml`: canonical build, QA and official-domain verification pipeline, including hashes of served evidence files.
 

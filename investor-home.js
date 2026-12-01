@@ -1,203 +1,168 @@
-/* Product evidence follows native document scrolling. No wheel/touch interception. */
+/* Compact product navigation. No wheel/touch interception or scroll-driven tabs. */
 (() => {
   'use strict';
-  // Chapter navigation follows an explicit visitor click; the film never autoplays.
-  const film = document.getElementById('product-film');
-  const chapterButtons = [...document.querySelectorAll('[data-video-time]')];
-  if (film) {
-    chapterButtons.forEach(button => button.addEventListener('click', () => {
-      const start = Number(button.dataset.videoTime);
-      if (!Number.isFinite(start)) return;
-      const playSection = () => {
-        // Seek one frame past a native subtitle boundary so the previous cue clears.
-        const seekStart = start > 0 ? start + 1 / 60 : start;
-        film.currentTime = Math.max(0, Math.min(seekStart, film.duration || seekStart));
-        const request = film.play();
-        if (request && typeof request.catch === 'function') request.catch(() => {});
-        film.focus({preventScroll:true});
-        film.scrollIntoView({block:'center', behavior:'instant'});
-      };
-      if (film.readyState >= 1) playSection();
-      else { film.addEventListener('loadedmetadata', playSection, {once:true}); film.load(); }
-    }));
-    film.addEventListener('timeupdate', () => {
-      const active = [...chapterButtons].reverse().find(button => Number(button.dataset.videoTime) <= film.currentTime + 0.1);
-      chapterButtons.forEach(button => {
-        if (button === active) button.setAttribute('aria-current','true');
-        else button.removeAttribute('aria-current');
-      });
-    });
-  }
-  const shots = JSON.parse(document.getElementById('product-evidence').textContent);
+  const evidenceNode = document.getElementById('product-evidence');
+  if (!evidenceNode) return;
+  const shots = JSON.parse(evidenceNode.textContent);
   const byId = new Map(shots.map(shot => [shot.id, shot]));
-  const tabs = [...document.querySelectorAll('[data-shot]')];
-  const steps = [...document.querySelectorAll('[data-step]')];
-  const panel = document.getElementById('product-panel');
-  const story = document.getElementById('product-story');
-  const shotImage = panel.querySelector('.shot-image');
-  const galleryOpen = document.getElementById('gallery-open');
-  const dialog = document.getElementById('image-dialog');
-  const header = document.querySelector('.site-header');
-  let activeId = '', frame = 0, lastOpener = null;
+  const tabs = [...document.querySelectorAll('[data-feature]')];
+  const panels = [...document.querySelectorAll('[role=tabpanel]')];
+  const section = document.getElementById('product');
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function select(id) {
-    if (id === activeId || !byId.has(id)) return;
-    const shot = byId.get(id);
-    activeId = id;
-    panel.dataset.activeShot = id;
+  function selectFeature(id, updateUrl = false) {
+    if (!byId.has(id)) return;
     tabs.forEach(tab => {
-      if (tab.dataset.shot === id) tab.setAttribute('aria-current', 'step');
-      else tab.removeAttribute('aria-current');
+      const active = tab.dataset.feature === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
     });
-    steps.forEach(step => step.classList.toggle('is-active', step.dataset.step === id));
-    document.getElementById('shot-status').textContent = shot.status;
-    document.getElementById('shot-caption').textContent = shot.caption;
-    shotImage.src = shot.src;
-    shotImage.alt = shot.alt;
-    shotImage.width = shot.width || 2304;
-    shotImage.height = shot.height || 1294;
-    galleryOpen.dataset.openShot = id;
+    panels.forEach(panel => {
+      const active = panel.id === `panel-${id}`;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    section.dataset.activeFeature = id;
+    if (updateUrl) history.replaceState(null, '', `#feature-${id}`);
   }
-
-  function activationLine() {
-    // On narrow screens the reading area begins below the sticky product view.
-    if (innerWidth <= 820 && getComputedStyle(panel).position === 'sticky') {
-      const bottom = header.getBoundingClientRect().height + 10 + panel.offsetHeight;
-      return Math.min(innerHeight - 60, bottom + Math.max(32, (innerHeight - bottom) * .25));
-    }
-    return header.offsetHeight + 70;
-  }
-
-  function update() {
-    frame = 0;
-    const line = activationLine();
-    let selected = steps[0];
-    for (const step of steps) {
-      if (step.getBoundingClientRect().top <= line) selected = step;
-    }
-    select(selected.dataset.step);
-  }
-
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-
-  function jump(id, behavior) {
-    const step = steps.find(item => item.dataset.step === id);
-    if (!step) return;
-    // Align the selected text with the reading area, then let native scroll own state.
-    const top = Math.max(0, scrollY + step.getBoundingClientRect().top - activationLine() + 24);
-    scrollTo({top, behavior: behavior || 'instant'});
-  }
-
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      history.replaceState(null, '', tab.getAttribute('href'));
-      jump(tab.dataset.shot);
-    });
+    tab.addEventListener('click', () => selectFeature(tab.dataset.feature, true));
     tab.addEventListener('keydown', event => {
       const rtl = document.documentElement.dir === 'rtl';
       let next = null;
-      if (event.key === 'ArrowRight') next = (index + (rtl ? tabs.length-1 : 1)) % tabs.length;
-      if (event.key === 'ArrowLeft') next = (index + (rtl ? 1 : tabs.length-1)) % tabs.length;
+      if (event.key === 'ArrowRight') next = (index + (rtl ? tabs.length - 1 : 1)) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index + (rtl ? 1 : tabs.length - 1)) % tabs.length;
       if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tabs.length-1;
+      if (event.key === 'End') next = tabs.length - 1;
       if (next !== null) {
         event.preventDefault();
-        tabs[next].focus({preventScroll:true});
-        tabs[next].click();
+        selectFeature(tabs[next].dataset.feature, true);
+        tabs[next].focus({preventScroll: true});
       }
     });
   });
+  const oldFeatures = {machining: 'process', handover: 'logistics', operations: 'scada', logistics: 'logistics'};
+  function followFeatureLink() {
+    const hash = location.hash;
+    let id = hash.startsWith('#feature-') ? hash.slice(9) : null;
+    if (hash.startsWith('#step-')) id = oldFeatures[hash.slice(6)];
+    if (hash.startsWith('#panel-')) id = hash.slice(7);
+    if (id && byId.has(id)) {
+      selectFeature(id);
+      requestAnimationFrame(() => section.scrollIntoView({block: 'start', behavior: 'instant'}));
+    }
+  }
+  selectFeature(tabs[0].dataset.feature);
 
-  document.querySelectorAll('[data-open-shot]').forEach(button => button.addEventListener('click', () => {
-    const shot = byId.get(button.dataset.openShot);
-    lastOpener = button;
-    document.getElementById('dialog-title').textContent = shot.label + ' · ' + shot.status;
-    document.getElementById('dialog-image').src = shot.src;
-    document.getElementById('dialog-image').alt = shot.alt;
-    document.getElementById('dialog-image').width = shot.width || 2304;
-    document.getElementById('dialog-image').height = shot.height || 1294;
-    document.getElementById('dialog-note').textContent = shot.caption + '. ' + shot.boundary;
-    dialog.showModal();
-    document.body.classList.add('modal-open');
-  }));
+  const film = document.getElementById('product-film');
+  const chapters = [...document.querySelectorAll('[data-chapter]')];
+  let pendingMetadata = null;
+  document.querySelectorAll('[data-video-time]').forEach(button => {
+    button.addEventListener('click', () => {
+      const start = Number(button.dataset.videoTime);
+      if (!film || !Number.isFinite(start)) return;
+      if (pendingMetadata) film.removeEventListener('loadedmetadata', pendingMetadata);
+      const playSection = () => {
+        pendingMetadata = null;
+        // Move one frame past the subtitle boundary when seeking a new chapter.
+        const seek = start > 0 ? start + 1 / 60 : 0;
+        film.currentTime = Math.max(0, Math.min(seek, Number.isFinite(film.duration) ? film.duration : seek));
+        const play = film.play();
+        if (play?.catch) play.catch(() => {});
+        film.focus({preventScroll: true});
+        film.scrollIntoView({block: 'center', behavior: reducedMotion() ? 'instant' : 'smooth'});
+      };
+      if (film.readyState >= 1) playSection();
+      else {
+        pendingMetadata = playSection;
+        film.addEventListener('loadedmetadata', playSection, {once: true});
+        film.load();
+      }
+    });
+  });
+  film?.addEventListener('timeupdate', () => {
+    const current = [...chapters].reverse().find(button => Number(button.dataset.videoTime) <= film.currentTime + .1);
+    chapters.forEach(button => {
+      if (button === current) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  });
+
+  const dialog = document.getElementById('image-dialog');
+  let lastOpener = null;
+  document.querySelectorAll('[data-open-shot]').forEach(button => {
+    button.addEventListener('click', () => {
+      const shot = byId.get(button.dataset.openShot);
+      if (!shot) return;
+      lastOpener = button;
+      document.getElementById('dialog-title').textContent = shot.label;
+      const image = document.getElementById('dialog-image');
+      image.src = shot.src;
+      image.alt = shot.alt;
+      document.getElementById('dialog-note').textContent = `${shot.caption}. ${shot.boundary}`;
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+    });
+  });
   document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
     document.body.classList.remove('modal-open');
-    lastOpener?.focus({preventScroll:true});
+    lastOpener?.focus({preventScroll: true});
   });
 
-  const menuButton = document.getElementById('menu-toggle');
+  const header = document.querySelector('.site-header');
+  const menu = document.getElementById('menu-toggle');
   const navigation = document.getElementById('navigation');
   function closeMenu() {
-    menuButton.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('open');
   }
-  menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
     navigation.classList.toggle('open', open);
   });
   navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', event => {if (!header.contains(event.target)) closeMenu();});
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-      closeMenu(); menuButton.focus();
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menu.focus();
     }
-  });
-  document.addEventListener('click', event => {
-    if (!header.contains(event.target)) closeMenu();
   });
 
   const form = document.querySelector('[data-contact-form]');
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const button = form.querySelector('button[type=submit]');
+    if (!form.reportValidity()) return;
+    const submit = form.querySelector('button[type=submit]');
     const status = form.querySelector('.form-status');
-    button.disabled = true;
+    if (submit.disabled) return;
+    submit.disabled = true;
     status.textContent = form.dataset.sending;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      const response = await fetch(form.action, {
+        method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}, signal: controller.signal
+      });
       if (!response.ok) throw new Error('Submission failed');
       status.textContent = form.dataset.success;
       form.reset();
     } catch (_) {
       status.textContent = form.dataset.failed;
     } finally {
-      button.disabled = false;
+      clearTimeout(timer);
+      submit.disabled = false;
     }
   });
-
   document.documentElement.classList.add('js');
-  // Cache all four real captures, so a later scroll transition has no network delay.
-  const loadEvidence = () => shots.slice(1).forEach(shot => { const preload = new Image(); preload.src = shot.src; });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { loadEvidence(); observer.disconnect(); }
-    }, {rootMargin: '200px'});
-    observer.observe(story);
-  } else addEventListener('load',loadEvidence,{once:true});
-  addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', schedule);
-  addEventListener('pageshow', schedule);
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(story);
-  document.fonts?.ready.then(schedule);
-  function followStepHash() {
-    const id = location.hash.replace('#step-', '');
-    if (location.hash.startsWith('#step-') && byId.has(id)) {
-      // Let the browser finish native fragment positioning, then reveal the text below the sticky view.
-      requestAnimationFrame(() => requestAnimationFrame(() => jump(id, 'instant')));
-    }
-    else schedule();
-  }
-  addEventListener('hashchange', followStepHash);
-  addEventListener('load', followStepHash);
-  update();
+  addEventListener('hashchange', followFeatureLink);
+  addEventListener('load', followFeatureLink);
+  followFeatureLink();
 })();
