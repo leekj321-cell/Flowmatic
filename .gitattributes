@@ -1,0 +1,2 @@
+# Canonical CI is byte-locked by brand-policy.json, including SVG and source notes.
+/assets/branding/canonical/* -text

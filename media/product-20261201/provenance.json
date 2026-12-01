@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "prepared_date": "2026-12-01",
+  "purpose": "Source provenance for current Flowmatic product screens, localized video and customer overviews.",
+  "sources": {
+    "en_film": {
+      "path": "media/product-tour/Flowmatic_V28_Quality_Restored_EN_20261126.mp4",
+      "sha256": "ff60aef394728ca746b63dead758e374c39d00596c5270d127a46fb9f00a12fd",
+      "bytes": 56576725,
+      "original_filename": "Flowmatic_V28_Quality_Restored_EN_20261126.mp4",
+      "width": 1920,
+      "height": 1200,
+      "frame_rate": 60,
+      "duration_seconds": 155.467
+    },
+    "ko_film": {
+      "path": "media/product-tour/Flowmatic_Product_Tour_KO_20261201_Master.mp4",
+      "sha256": "f6956269206bab18cba96b9b7166099d132aae18026c95385429cc224b88db13",
+      "bytes": 37345699,
+      "original_filename": "Flowmatic_Product_Tour_KO_20261201_Master.mp4",
+      "width": 1920,
+      "height": 1320,
+      "frame_rate": 60,
+      "duration_seconds": 155.466667,
+      "subtitles": "Korean captions are burned into the image. Do not overlay duplicate Korean subtitles.",
+      "render_variant": "Verified PC master, also used in the current promotional-material set."
+    },
+    "overview_ko": {
+      "path": "media/briefs/Flowmatic_Overview_KO_20261129.pdf",
+      "sha256": "adbe6239c9f56a3bc481b68a30a8e47d4f09f738ab26427d013fc9d414b60052",
+      "bytes": 822847,
+      "original_filename": "Flowmatic_B2B_Outreach_OnePager_v37_KO_20261129.pdf",
+      "pages": 1
+    },
+    "overview_en": {
+      "path": "media/briefs/Flowmatic_Overview_EN_20261129.pdf",
+      "sha256": "1ff4dd05fae41ae8ba36d4ee7e19c673f93cbd6710e19f27118ea8deff3161a7",
+      "bytes": 599141,
+      "original_filename": "Flowmatic_B2B_Outreach_OnePager_v37_EN_20261129.pdf",
+      "pages": 1
+    }
+  },
+  "captures": [
+    {
+      "id": "process",
+      "path": "media/product-20261201/process.jpg",
+      "sha256": "18e3560122acf343ffc19918a609e667e39a0725247a96d3786f328674bd62dd",
+      "bytes": 235590,
+      "source_id": "en_film",
+      "timestamp_seconds": 45.5,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "Completed process sequence and finished geometry for six machining stages."
+    },
+    {
+      "id": "nc",
+      "path": "media/product-20261201/nc.jpg",
+      "sha256": "2226268b389743c8535650f6b1966dffe991a38ecd4337253ffa0639b623358b",
+      "bytes": 242341,
+      "source_id": "en_film",
+      "timestamp_seconds": 44,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "NC line and toolpath replay for the P06 machining stage."
+    },
+    {
+      "id": "fixture",
+      "path": "media/product-20261201/fixture.jpg",
+      "sha256": "5f3e7e10d9b9239642c33828e7c3300f51dff6a9f1190ba1c9efd30476e4a663",
+      "bytes": 225404,
+      "source_id": "en_film",
+      "timestamp_seconds": 59,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "Fixture assembly and corresponding bill of materials for the demo part."
+    },
+    {
+      "id": "logistics",
+      "path": "media/product-20261201/logistics.jpg",
+      "sha256": "779685b87495a68b48f6eae59158d390b902c2287b8bf78fc2456634e88b6786",
+      "bytes": 294702,
+      "source_id": "en_film",
+      "timestamp_seconds": 148,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "Before-and-after transport routes for six workplaces, with separate four-cell capacity comparison."
+    },
+    {
+      "id": "scada",
+      "path": "media/product-20261201/scada.jpg",
+      "sha256": "dc363d1f8437e95558d1b81a086a3cb86f4e9961e9f4eb16323e063d52b67676",
+      "bytes": 310584,
+      "source_id": "en_film",
+      "timestamp_seconds": 115,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "Camera-state tracking and cell simulation; the camera input is rendered demo footage."
+    },
+    {
+      "id": "quality",
+      "path": "media/product-20261201/quality.jpg",
+      "sha256": "6695f640c5bf5bc9e4c662f66d7d52f37e88f46af14de95b2c352eade70831dc",
+      "bytes": 180471,
+      "source_id": "en_film",
+      "timestamp_seconds": 140,
+      "width": 1920,
+      "height": 1200,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2. No crop, scaling, overlays or generated content.",
+      "description": "Bore measurement comparison and proposed NC correction for the demo part."
+    },
+    {
+      "id": "poster-ko",
+      "path": "media/product-20261201/poster-ko.jpg",
+      "sha256": "990fa3ec377c0f04bc8ff5f8812927c03deb3b5615746b0e7680c69fd8678319",
+      "bytes": 264468,
+      "source_id": "ko_film",
+      "timestamp_seconds": 90,
+      "width": 1920,
+      "height": 1320,
+      "processing": "Full frame decoded with FFmpeg and encoded as JPEG at q:v=2 from the verified PC Korean master. No crop, scaling, overlays or generated content.",
+      "description": "Korean-localized production and logistics demo screen with burned-in Korean subtitles."
+    }
+  ],
+  "case_scopes": {
+    "video_capacity": {
+      "scope": "Four cells, 48 CNC machines, same product, 4,000 annual operating hours. Workplaces 5 and 6 excluded.",
+      "baseline_units_per_year": 115200,
+      "after_process_balance_units_per_year": 132822,
+      "after_logistics_units_per_year": 138596,
+      "total_improvement_percent": 20.3,
+      "status": "Internal modeled comparison; not a measured customer production result."
+    },
+    "video_logistics": {
+      "scope": "Six workplaces, same 140,000 units per year; inbound and outbound loaded travel and empty returns.",
+      "before_km_per_year": 38220.6,
+      "after_km_per_year": 34907.7,
+      "reduction_percent": 8.7,
+      "status": "Internal modeled comparison."
+    },
+    "overview_logistics": {
+      "scope": "Separate comparison case presented in the v37 customer overviews. Do not combine with the video logistics case.",
+      "before_km_per_year": 47700,
+      "after_km_per_year": 33980,
+      "reduction_percent": 28.8
+    },
+    "scada": {
+      "scope": "Recorded operation of state-tracking software using rendered camera footage alongside the cell simulation."
+    },
+    "engineering": {
+      "scope": "Supported demonstration geometry, fixture configuration, NC review and correction proposals. Engineering review is required before manufacturing application."
+    }
+  },
+  "review": {
+    "full_frames_visually_inspected": true,
+    "confidential_identifiers_found": false,
+    "source_files_copied_byte_for_byte": true,
+    "original_english_film_preserved": true
+  }
+}
