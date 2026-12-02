@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-Ql1sxofhlVzmI8UEz7TzdXFKzNMXzBeQjFqbt20aGRM=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
+  <title>Flowmatic | Factory Builder</title>
+  <style>
+    body{margin:0;background:#f4f6f6;color:#15232b;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+    #review-entry{margin:12vh auto;padding:24px;max-width:480px}
+    #review-entry img,.brand img{display:block;width:220px;max-width:100%;height:auto}
+    #review-entry img{margin-bottom:20px}
+    #review-entry h1{margin:0 0 12px;font-size:1.65rem}
+  </style>
+</head>
+<body>
+  <main id="review-entry">
+    <img src="/assets/branding/canonical/flowmatic-ci-ko-horizontal.png" alt="플로우매틱">
+    <h1>Flowmatic Factory Builder</h1>
+    <p id="review-state" role="status">전용 링크로 열어 주세요.</p>
+  </main>
+  <script>
+"use strict";
+(async function () {
+  const entry = document.getElementById("review-entry");
+  const state = document.getElementById("review-state");
+  const key = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+
+  const endpoint = "https://milk-loads-analog-infants.trycloudflare.com";
+  function request(path, options = {}) {
+    if (!/^\/(?:review-app$|api\/[A-Za-z0-9_./-]+$)/.test(path) || path.split("/").includes("..")) {
+      throw new Error("Invalid review request");
+    }
+    const headers = new Headers(options.headers);
+    headers.set("Authorization", "Bearer " + key);
+    return fetch(endpoint + path, {
+      ...options, headers, credentials: "omit", mode: "cors",
+      cache: "no-store", redirect: "error", referrerPolicy: "no-referrer"
+    });
+  }
+
+  function enableDownloads() {
+    document.addEventListener("click", async event => {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || !url.pathname.startsWith("/api/")) return;
+      event.preventDefault();
+      if (link.getAttribute("aria-busy") === "true") return;
+      link.setAttribute("aria-busy", "true");
+      try {
+        const response = await request(url.pathname);
+        if (!response.ok) throw new Error("Download failed");
+        const disposition = response.headers.get("Content-Disposition") || "";
+        const filename = /filename="([A-Za-z0-9_.-]+)"/.exec(disposition)?.[1];
+        const objectUrl = URL.createObjectURL(await response.blob());
+        const download = document.createElement("a");
+        download.href = objectUrl;
+        download.download = filename || link.download || "Flowmatic_result.zip";
+        document.body.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+      } catch {
+        const status = document.getElementById("status");
+        status.textContent = "파일을 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        status.classList.add("error");
+      } finally {
+        link.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+  state.textContent = "검토 환경에 연결하는 중입니다.";
+  let stylesheet, view, script, scriptUrl;
+  try {
+    const response = await request("/review-app");
+    if (response.status === 404) {
+      state.textContent = "유효한 전용 링크로 다시 열어 주세요.";
+      return;
+    }
+    if (!response.ok) throw new Error("Preview engine unavailable");
+    const app = await response.json();
+    view = new DOMParser().parseFromString(app.html, "text/html").querySelector("main");
+    if (!view) throw new Error("Preview UI missing");
+    const brand = view.querySelector(".brand");
+    if (brand) {
+      const logo = document.createElement("img");
+      logo.src = "/assets/branding/canonical/flowmatic-ci-global-horizontal.svg";
+      logo.alt = "Flowmatic";
+      brand.replaceChildren(logo);
+    }
+    stylesheet = document.createElement("style");
+    stylesheet.textContent = app.css;
+    document.head.append(stylesheet);
+    document.body.append(view);
+    Object.defineProperty(window, "flowmaticPreviewRequest", {value: request});
+    script = document.createElement("script");
+    scriptUrl = URL.createObjectURL(new Blob([app.script], {type: "text/javascript"}));
+    await new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = reject;
+      script.src = scriptUrl;
+      document.body.append(script);
+    });
+    entry.remove();
+    document.documentElement.lang = "en";
+    enableDownloads();
+  } catch {
+    stylesheet?.remove();
+    view?.remove();
+    script?.remove();
+    state.textContent = "검토 엔진에 연결할 수 없습니다. 잠시 후 다시 열어 주세요.";
+  } finally {
+    if (scriptUrl) URL.revokeObjectURL(scriptUrl);
+  }
+})();
+  </script>
+</body>
+</html>
