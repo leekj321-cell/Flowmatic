@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-3ynnvIavrANgsT7jDvsjt9sY9oV7z5KmMZu1/KH5ROg=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-XSPusE4G6n/bEG9Cs0rxFAfyYxqQuif12EGYvriiF54=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
   <title>Flowmatic | Factory Builder</title>
   <style>
     body{margin:0;background:#f4f6f6;color:#15232b;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -15,6 +15,56 @@
     #review-entry h1{margin:0 0 12px;font-size:1.65rem}
     #review-entry label{display:flex;align-items:center;gap:8px}
     #entry-language{font:inherit;min-height:44px;padding:4px 8px}
+    button.review-guide-toggle{
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      min-width:0;min-height:40px;padding:5px 9px;color:#116652;
+      border-color:#a3cabd;background:#fff;white-space:nowrap;
+    }
+    .review-guide-symbol{
+      display:grid;place-items:center;width:18px;height:18px;flex:none;
+      border:1px solid currentColor;border-radius:50%;font-size:.75rem;line-height:1;
+    }
+    #review-guide{
+      position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
+      margin:0;border:0;padding:0;background:transparent;overflow:hidden;overscroll-behavior:contain;
+      color:#15232b;
+    }
+    #review-guide::backdrop{background:transparent}
+    #review-guide:not([data-highlight])::backdrop{background:#10182099}
+    .review-guide-spot{
+      position:absolute;box-sizing:border-box;border:2px solid #00a8d2;border-radius:11px;
+      box-shadow:0 0 0 3px #00a8d22e,0 0 0 200vmax #10182099;pointer-events:none;
+    }
+    .review-guide-number{
+      position:absolute;inset-block-start:-13px;inset-inline-start:7px;display:grid;place-items:center;
+      width:27px;height:27px;border:2px solid #00a8d2;border-radius:50%;
+      background:#101820;color:#fff;font-size:.85rem;font-weight:750;
+    }
+    .review-guide-pointer{
+      position:absolute;box-sizing:border-box;width:15px;height:15px;border:1px solid #bdcbd0;
+      background:#fff;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;
+    }
+    .review-guide-card{
+      position:absolute;box-sizing:border-box;width:min(350px,calc(100% - 28px));max-height:calc(100% - 28px);
+      padding:13px 16px 15px;overflow:auto;overscroll-behavior:contain;border:1px solid #bdcbd0;
+      border-radius:13px;background:#fff;box-shadow:0 12px 36px #10182042;
+    }
+    .review-guide-top,.review-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .review-guide-progress{color:#116652;font-size:.84rem;font-weight:750}
+    .review-guide-card h2{margin:2px 0 5px;font-size:1.22rem;line-height:1.2}
+    .review-guide-card p{margin:0 0 13px;color:#384d57;line-height:1.45}
+    .review-guide-card button{min-height:44px}
+    .review-guide-card .review-guide-skip{border-color:transparent;color:#526670;background:transparent}
+    .review-guide-card .review-guide-next{min-width:88px;border-color:#116652;background:#116652;color:#fff}
+    .review-guide-card .review-guide-next:hover{border-color:#084d3e;background:#084d3e}
+    @media(min-width:761px){
+      .review-guide-header{position:sticky;top:0;z-index:9;padding-block:8px 10px;background:var(--paper,#f4f6f6)}
+    }
+    @media(max-width:760px){
+      #phoneNav.has-review-guide{grid-template-columns:repeat(4,minmax(0,1fr))}
+      #phoneNav .review-guide-toggle{min-height:44px;padding-inline:4px}
+    }
+    @media(max-width:340px){#phoneNav .review-guide-symbol{display:none}}
   </style>
 </head>
 <body>
@@ -30,6 +80,24 @@
       </select>
     </label>
   </main>
+  <dialog id="review-guide" aria-labelledby="review-guide-title" aria-describedby="review-guide-description">
+    <div class="review-guide-spot" aria-hidden="true" hidden><span class="review-guide-number"></span></div>
+    <div class="review-guide-pointer" aria-hidden="true" hidden></div>
+    <div class="review-guide-card">
+      <div class="review-guide-top">
+        <span class="review-guide-progress" dir="ltr"></span>
+        <button type="button" class="review-guide-skip"></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="review-guide-title"></h2>
+        <p id="review-guide-description"></p>
+      </div>
+      <div class="review-guide-actions">
+        <button type="button" class="review-guide-back"></button>
+        <button type="button" class="review-guide-next" autofocus></button>
+      </div>
+    </div>
+  </dialog>
   <script>
 "use strict";
 (async function () {
@@ -113,6 +181,234 @@
     });
   }
 
+  function installReviewGuide(view) {
+    const dialog = document.getElementById("review-guide");
+    const header = view.querySelector("header");
+    const headerControls = header?.querySelector(".header-controls");
+    const phoneNav = view.querySelector("#phoneNav");
+    const language = view.querySelector("#language");
+    const catalog = view.querySelector("#catalog");
+    if (!headerControls || !phoneNav || !language || !catalog || typeof dialog.showModal !== "function") return;
+
+    const copy = {
+      en: {
+        guide: "Quick guide", skip: "Skip", back: "Back", next: "Next", done: "Done",
+        steps: [
+          ["Choose a STEP part", "Open the STEP catalog (Parts on mobile) and select a sample part. Use Load automotive example to start with a full scenario."],
+          ["Place it and set demand", "Click or tap an open spot on the factory floor, or drag the part there on desktop. Enter its annual quantity on the part icon."],
+          ["Start production", "On the Factory view, select Start production to generate a process plan, fixture and tooling details, and a factory layout."],
+          ["Inspect the results", "Open Workplace results (Results on mobile) and select a workplace to inspect its fixtures, tooling BOM and NC playback."]
+        ]
+      },
+      ko: {
+        guide: "사용법", skip: "건너뛰기", back: "이전", next: "다음", done: "완료",
+        steps: [
+          ["STEP 부품을 고르세요", "STEP 카탈로그(모바일에서는 부품)를 열고 샘플을 고르세요. 전체 공장 시나리오는 자동차 예시 불러오기로 시작할 수 있습니다."],
+          ["배치하고 연간 수량을 입력하세요", "공장 배치도에서 빈 위치를 클릭하거나 탭하세요. PC에서는 부품을 끌어서 놓을 수도 있습니다. 부품 아이콘에 연간 수량을 입력하세요."],
+          ["생산 계획을 계산하세요", "공장 화면에서 양산 시작을 누르면 가공 공정, 지그·공구 정보와 설비 배치가 계산됩니다."],
+          ["작업장 결과를 확인하세요", "작업장 결과(모바일에서는 결과)에서 작업장을 선택하면 지그, 공구 BOM, NC 재생을 확인할 수 있습니다."]
+        ]
+      },
+      ar: {
+        guide: "الدليل", skip: "تخطٍّ", back: "السابق", next: "التالي", done: "تم",
+        steps: [
+          ["اختر قطعة STEP", "افتح كتالوج STEP (القطع على الهاتف) واختر قطعة نموذجية. لاستخدام سيناريو كامل، اختر تحميل مثال السيارات."],
+          ["ضع القطعة وحدد الطلب", "انقر أو اضغط على مكان فارغ في مخطط المصنع. على الحاسوب، يمكنك سحب القطعة إليه. أدخل الكمية السنوية في رمز القطعة."],
+          ["ابدأ حساب خطة الإنتاج", "في عرض المصنع، اختر بدء الإنتاج لإنشاء خطة العمليات ومعلومات التجهيز والأدوات وتخطيط المصنع."],
+          ["استعرض النتائج", "افتح نتائج محطات العمل (النتائج على الهاتف) واختر محطة لمراجعة تجهيزاتها وقائمة الأدوات وإعادة تشغيل مسارات NC."]
+        ]
+      }
+    };
+    const targets = [
+      ["#phoneParts", "#libraryTab"],
+      ["#area:not(.cad-mode)", "#phoneFactory", "#floorTab"],
+      ["#startProduction", "#phoneFactory"],
+      ["#phoneResults", "#resultTab"]
+    ];
+    const seenKey = "flowmatic.mvp-guide.seen.v1";
+    const isPhone = matchMedia("(max-width:760px)");
+    const spot = dialog.querySelector(".review-guide-spot");
+    const number = dialog.querySelector(".review-guide-number");
+    const pointer = dialog.querySelector(".review-guide-pointer");
+    const card = dialog.querySelector(".review-guide-card");
+    const progress = dialog.querySelector(".review-guide-progress");
+    const title = dialog.querySelector("h2");
+    const description = dialog.querySelector("p");
+    const skip = dialog.querySelector(".review-guide-skip");
+    const back = dialog.querySelector(".review-guide-back");
+    const next = dialog.querySelector(".review-guide-next");
+    const toggle = document.createElement("button");
+    const symbol = document.createElement("span");
+    const toggleLabel = document.createElement("span");
+    toggle.type = "button";
+    toggle.className = "review-guide-toggle";
+    toggle.setAttribute("aria-haspopup", "dialog");
+    toggle.setAttribute("aria-controls", dialog.id);
+    symbol.className = "review-guide-symbol";
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = "?";
+    toggle.append(symbol, toggleLabel);
+    header.classList.add("review-guide-header");
+
+    let seen = false;
+    try { seen = localStorage.getItem(seenKey) === "1"; } catch { /* Session-only progress. */ }
+    let catalogObserver;
+    let currentStep = 0;
+    let savedScroll;
+    let frame = 0;
+    const currentCopy = () => copy[language.value] || copy.en;
+    const currentTarget = () => targets[currentStep].map(selector => view.querySelector(selector))
+      .find(element => element?.getClientRects().length);
+
+    function placeToggle() {
+      (isPhone.matches ? phoneNav : headerControls).append(toggle);
+      phoneNav.classList.toggle("has-review-guide", isPhone.matches);
+    }
+
+    function positionGuide() {
+      const margin = 14;
+      const gap = 18;
+      const width = dialog.clientWidth;
+      const height = dialog.clientHeight;
+      const {width: cardWidth, height: cardHeight} = card.getBoundingClientRect();
+      const rect = currentTarget()?.getBoundingClientRect();
+      const left = Math.max(margin, (rect?.left ?? 0) - 6);
+      const top = Math.max(margin, (rect?.top ?? 0) - 6);
+      const right = Math.min(width - margin, (rect?.right ?? 0) + 6);
+      const bottom = Math.min(height - margin, (rect?.bottom ?? 0) + 6);
+      const highlight = Boolean(rect && right > left && bottom > top);
+      dialog.toggleAttribute("data-highlight", highlight);
+      spot.hidden = !highlight;
+      if (!highlight) {
+        card.style.left = (width - cardWidth) / 2 + "px";
+        card.style.top = (height - cardHeight) / 2 + "px";
+        pointer.hidden = true;
+        return;
+      }
+      Object.assign(spot.style, {left: left + "px", top: top + "px",
+        width: right - left + "px", height: bottom - top + "px"});
+
+      const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
+      const centerX = (left + right) / 2;
+      const centerY = (top + bottom) / 2;
+      const centeredLeft = clamp(centerX - cardWidth / 2, margin, width - margin - cardWidth);
+      const centeredTop = clamp(centerY - cardHeight / 2, margin, height - margin - cardHeight);
+      const candidates = [
+        {side: "below", x: centeredLeft, y: bottom + gap},
+        {side: "above", x: centeredLeft, y: top - cardHeight - gap},
+        {side: "right", x: right + gap, y: centeredTop},
+        {side: "left", x: left - cardWidth - gap, y: centeredTop}
+      ];
+      const fit = candidates.find(({x, y}) => x >= margin && y >= margin
+        && x + cardWidth <= width - margin && y + cardHeight <= height - margin);
+      const fallbackTop = centerY < height / 2 ? height - margin - cardHeight : margin;
+      const {x, y, side} = fit || {x: centeredLeft, y: fallbackTop, side: ""};
+      card.style.left = x + "px";
+      card.style.top = y + "px";
+      pointer.hidden = !fit;
+      if (fit) {
+        const lateral = side === "left" || side === "right";
+        const pointerX = lateral
+          ? x + (side === "left" ? cardWidth : 0)
+          : clamp(centerX, x + 17, x + cardWidth - 17);
+        const pointerY = lateral
+          ? clamp(centerY, y + 17, y + cardHeight - 17)
+          : y + (side === "above" ? cardHeight : 0);
+        pointer.style.left = pointerX + "px";
+        pointer.style.top = pointerY + "px";
+      }
+    }
+
+    function schedulePosition() {
+      if (!dialog.open || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (dialog.open) positionGuide();
+      });
+    }
+
+    function renderStep() {
+      const text = currentCopy();
+      [title.textContent, description.textContent] = text.steps[currentStep];
+      number.textContent = String(currentStep + 1);
+      progress.textContent = (currentStep + 1) + " / " + targets.length;
+      skip.textContent = text.skip;
+      back.textContent = text.back;
+      back.disabled = currentStep === 0;
+      next.textContent = currentStep === targets.length - 1 ? text.done : text.next;
+    }
+
+    function highlightStep() {
+      const target = currentTarget();
+      const rect = target?.getBoundingClientRect();
+      if (rect && (rect.top < 14 || rect.bottom > dialog.clientHeight - 14)) {
+        target.scrollIntoView({block: "center", inline: "nearest", behavior: "instant"});
+      }
+      positionGuide();
+    }
+
+    function openGuide() {
+      if (dialog.open) return;
+      savedScroll = {left: window.scrollX, top: window.scrollY, behavior: "instant"};
+      currentStep = 0;
+      renderStep();
+      dialog.showModal();
+      highlightStep();
+      next.focus({preventScroll: true});
+      seen = true;
+      catalogObserver?.disconnect();
+      try { localStorage.setItem(seenKey, "1"); } catch { /* Session-only progress. */ }
+    }
+
+    function closeGuide() {
+      dialog.close();
+      window.scrollTo(savedScroll);
+      toggle.focus({preventScroll: true});
+    }
+
+    function advanceStep(increment) {
+      currentStep += increment;
+      renderStep();
+      highlightStep();
+      if (back.disabled) next.focus({preventScroll: true});
+    }
+
+    toggle.addEventListener("click", openGuide);
+    skip.addEventListener("click", closeGuide);
+    back.addEventListener("click", () => advanceStep(-1));
+    next.addEventListener("click", () => {
+      if (currentStep === targets.length - 1) closeGuide();
+      else advanceStep(1);
+    });
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeGuide();
+    });
+    language.addEventListener("change", () => {
+      toggleLabel.textContent = currentCopy().guide;
+      if (dialog.open) {
+        renderStep();
+        schedulePosition();
+      }
+    });
+    isPhone.addEventListener("change", placeToggle);
+    window.addEventListener("resize", schedulePosition);
+    window.addEventListener("scroll", schedulePosition, {capture: true, passive: true});
+    toggleLabel.textContent = currentCopy().guide;
+    placeToggle();
+
+    function showOnFirstVisit() {
+      if (seen || !catalog.querySelector(".card")) return;
+      catalogObserver?.disconnect();
+      requestAnimationFrame(() => { if (!seen) openGuide(); });
+    }
+    if (!seen) {
+      catalogObserver = new MutationObserver(showOnFirstVisit);
+      catalogObserver.observe(catalog, {childList: true});
+      showOnFirstVisit();
+    }
+  }
+
   displayEntry(3);
   let stylesheet, view, script, scriptUrl;
   const controller = new AbortController();
@@ -158,6 +454,7 @@
     clearTimeout(deadline);
     if (scriptUrl) URL.revokeObjectURL(scriptUrl);
   }
+  if (view?.isConnected && !entry.isConnected) installReviewGuide(view);
 })();
   </script>
 </body>
