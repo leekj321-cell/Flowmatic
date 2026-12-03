@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-XSPusE4G6n/bEG9Cs0rxFAfyYxqQuif12EGYvriiF54=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-v4fSGa6rxB4hwU5RLU341aaqsTajc2Ewqnu+Rp8sYVw=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
   <title>Flowmatic | Factory Builder</title>
   <style>
     body{margin:0;background:#f4f6f6;color:#15232b;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -15,7 +15,7 @@
     #review-entry h1{margin:0 0 12px;font-size:1.65rem}
     #review-entry label{display:flex;align-items:center;gap:8px}
     #entry-language{font:inherit;min-height:44px;padding:4px 8px}
-    button.review-guide-toggle{
+    button.review-guide-toggle,button.review-guide-result-toggle{
       display:inline-flex;align-items:center;justify-content:center;gap:6px;
       min-width:0;min-height:40px;padding:5px 9px;color:#116652;
       border-color:#a3cabd;background:#fff;white-space:nowrap;
@@ -24,6 +24,10 @@
       display:grid;place-items:center;width:18px;height:18px;flex:none;
       border:1px solid currentColor;border-radius:50%;font-size:.75rem;line-height:1;
     }
+    .review-guide-result-heading{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-block-end:6px;
+    }
+    .review-guide-result-heading #resultTitle{margin:0}
     #review-guide{
       position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
       margin:0;border:0;padding:0;background:transparent;overflow:hidden;overscroll-behavior:contain;
@@ -51,6 +55,9 @@
     }
     .review-guide-top,.review-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .review-guide-progress{color:#116652;font-size:.84rem;font-weight:750}
+    .review-guide-top{gap:5px}
+    .review-guide-top button{padding-inline:7px}
+    .review-guide-card .review-guide-switch{margin-inline-start:auto;border-color:transparent;color:#116652;background:transparent}
     .review-guide-card h2{margin:2px 0 5px;font-size:1.22rem;line-height:1.2}
     .review-guide-card p{margin:0 0 13px;color:#384d57;line-height:1.45}
     .review-guide-card button{min-height:44px}
@@ -86,6 +93,7 @@
     <div class="review-guide-card">
       <div class="review-guide-top">
         <span class="review-guide-progress" dir="ltr"></span>
+        <button type="button" class="review-guide-switch" hidden></button>
         <button type="button" class="review-guide-skip"></button>
       </div>
       <div aria-live="polite" aria-atomic="true">
@@ -188,44 +196,77 @@
     const phoneNav = view.querySelector("#phoneNav");
     const language = view.querySelector("#language");
     const catalog = view.querySelector("#catalog");
-    if (!headerControls || !phoneNav || !language || !catalog || typeof dialog.showModal !== "function") return;
+    const resultPage = view.querySelector("#resultPage");
+    const resultTitle = resultPage?.querySelector("#resultTitle");
+    const resultDetails = resultPage?.querySelector("#resultDetails");
+    if (!headerControls || !phoneNav || !language || !catalog || !resultTitle || !resultDetails
+      || typeof dialog.showModal !== "function") return;
 
     const copy = {
       en: {
-        guide: "Quick guide", skip: "Skip", back: "Back", next: "Next", done: "Done",
-        steps: [
+        guide: "Quick guide", starting: "Getting started", resultGuide: "Results guide",
+        skip: "Skip", back: "Back", next: "Next", done: "Done",
+        setup: [
           ["Choose a STEP part", "Open the STEP catalog (Parts on mobile) and select a sample part. Use Load automotive example to start with a full scenario."],
           ["Place it and set demand", "Click or tap an open spot on the factory floor, or drag the part there on desktop. Enter its annual quantity on the part icon."],
           ["Start production", "On the Factory view, select Start production to generate a process plan, fixture and tooling details, and a factory layout."],
-          ["Inspect the results", "Open Workplace results (Results on mobile) and select a workplace to inspect its fixtures, tooling BOM and NC playback."]
+          ["Open a workplace result", "After calculation, compare the annual travel distances in the summary. Select a workplace number such as W1 in the table, or open Workplace results (Results on mobile) for the selected workplace."]
+        ],
+        results: [
+          ["Read demand and capacity", "The workplace summary shows the annual demand and the estimated CNCs required. The target takt is the time available per good part to meet that demand."],
+          ["Check the machining sequence", "Use Machining stages to compare the time for each operation. Select an operation such as P01 to view its G-code and 3D toolpaths."],
+          ["Inspect fixtures and tooling", "Use Show fixture for the 3D fixture. Fixture BOM and Tool BOM download the component and tool lists. Review any contact or load items flagged for checking."],
+          ["Export or replay the plan", "Download the workplace package for the NC, fixture STEP, BOM and toolpaths. For motion, return to the factory floor, pick a workplace and use its operation or transfer and pallet playback controls."]
         ]
       },
       ko: {
-        guide: "사용법", skip: "건너뛰기", back: "이전", next: "다음", done: "완료",
-        steps: [
+        guide: "사용법", starting: "처음 사용법", resultGuide: "결과 안내",
+        skip: "건너뛰기", back: "이전", next: "다음", done: "완료",
+        setup: [
           ["STEP 부품을 고르세요", "STEP 카탈로그(모바일에서는 부품)를 열고 샘플을 고르세요. 전체 공장 시나리오는 자동차 예시 불러오기로 시작할 수 있습니다."],
           ["배치하고 연간 수량을 입력하세요", "공장 배치도에서 빈 위치를 클릭하거나 탭하세요. PC에서는 부품을 끌어서 놓을 수도 있습니다. 부품 아이콘에 연간 수량을 입력하세요."],
           ["생산 계획을 계산하세요", "공장 화면에서 양산 시작을 누르면 가공 공정, 지그·공구 정보와 설비 배치가 계산됩니다."],
-          ["작업장 결과를 확인하세요", "작업장 결과(모바일에서는 결과)에서 작업장을 선택하면 지그, 공구 BOM, NC 재생을 확인할 수 있습니다."]
+          ["작업장 결과를 여세요", "계산이 끝나면 공장 요약에서 연간 이송거리 전후를 비교하세요. 표에서 W1 같은 작업장 번호를 누르거나, 선택한 작업장의 작업장 결과(모바일에서는 결과)를 여세요."]
+        ],
+        results: [
+          ["연간 수량과 CNC 대수를 확인하세요", "작업장 요약에서 연간 요구량과 필요한 CNC 대수를 확인하세요. 양품 목표 택트는 해당 수량을 맞추기 위해 양품 한 개에 쓸 수 있는 시간입니다."],
+          ["공정 순서와 가공 시간을 보세요", "가공 공정에서 단계별 예상 시간을 비교하세요. P01 같은 공정을 누르면 해당 G코드와 3D 공구 경로를 볼 수 있습니다."],
+          ["지그와 공구 BOM을 확인하세요", "지그 표시를 눌러 3D 지그를 보세요. 지그 BOM과 공구 BOM에서 구성품 및 공구 목록을 받을 수 있습니다. 접촉·하중 검토 표시가 있으면 해당 항목을 확인하세요."],
+          ["결과를 내려받거나 움직임을 보세요", "작업장 결과에서 NC, 지그 STEP, BOM, 공구 경로를 한 번에 받으세요. 움직임은 공장 배치도에서 작업장을 선택한 뒤 공정 번호나 로봇·팔레트 재생을 누르면 볼 수 있습니다."]
         ]
       },
       ar: {
-        guide: "الدليل", skip: "تخطٍّ", back: "السابق", next: "التالي", done: "تم",
-        steps: [
+        guide: "الدليل", starting: "البدء", resultGuide: "دليل النتائج",
+        skip: "تخطٍّ", back: "السابق", next: "التالي", done: "تم",
+        setup: [
           ["اختر قطعة STEP", "افتح كتالوج STEP (القطع على الهاتف) واختر قطعة نموذجية. لاستخدام سيناريو كامل، اختر تحميل مثال السيارات."],
           ["ضع القطعة وحدد الطلب", "انقر أو اضغط على مكان فارغ في مخطط المصنع. على الحاسوب، يمكنك سحب القطعة إليه. أدخل الكمية السنوية في رمز القطعة."],
           ["ابدأ حساب خطة الإنتاج", "في عرض المصنع، اختر بدء الإنتاج لإنشاء خطة العمليات ومعلومات التجهيز والأدوات وتخطيط المصنع."],
-          ["استعرض النتائج", "افتح نتائج محطات العمل (النتائج على الهاتف) واختر محطة لمراجعة تجهيزاتها وقائمة الأدوات وإعادة تشغيل مسارات NC."]
+          ["افتح نتيجة محطة عمل", "بعد الحساب، قارن مسافات النقل السنوية في الملخص. اختر رقم محطة مثل W1 في الجدول، أو افتح نتائج محطات العمل (النتائج على الهاتف) للمحطة المحددة."]
+        ],
+        results: [
+          ["اقرأ الطلب والطاقة الإنتاجية", "يعرض ملخص المحطة الطلب السنوي والعدد التقديري لآلات CNC المطلوبة. يبيّن الزمن المستهدف الوقت المتاح لكل قطعة سليمة لتحقيق الطلب."],
+          ["راجع تسلسل التشغيل", "قارن زمن كل عملية في مراحل التشغيل. اختر عملية مثل P01 لعرض برنامج G-code ومسارات الأداة ثلاثية الأبعاد."],
+          ["راجع تجهيزات التثبيت والأدوات", "اعرض تجهيزة التثبيت ثلاثية الأبعاد. نزّل قائمة مكوّنات التثبيت وقائمة الأدوات، وراجع عناصر التلامس أو الحمل المشار إليها."],
+          ["نزّل الخطة أو شغّل الحركة", "نزّل حزمة المحطة لبرامج NC وملف STEP للتثبيت وقائمة المواد ومسارات الأدوات. لتشغيل الحركة، ارجع إلى مخطط المصنع واختر محطة ثم شغّل عملية أو حركة الروبوت والمنصات."]
         ]
       }
     };
-    const targets = [
-      ["#phoneParts", "#libraryTab"],
-      ["#area:not(.cad-mode)", "#phoneFactory", "#floorTab"],
-      ["#startProduction", "#phoneFactory"],
-      ["#phoneResults", "#resultTab"]
-    ];
-    const seenKey = "flowmatic.mvp-guide.seen.v1";
+    const targets = {
+      setup: [
+        ["#phoneParts", "#libraryTab"],
+        ["#area:not(.cad-mode)", "#phoneFactory", "#floorTab"],
+        ["#startProduction", "#phoneFactory"],
+        ["#workplaceRows tr:has(td.ready) button", "#phoneResults", "#resultTab"]
+      ],
+      results: [
+        ["#resultDetails > p.ready"],
+        ["#resultDetails .result-block button"],
+        ["#resultDetails a[download='fixture_bom.csv']"],
+        ["#workplaceDownload"]
+      ]
+    };
+    const seenKeys = {setup: "flowmatic.mvp-guide.seen.v1", results: "flowmatic.mvp-guide.results.v1"};
     const isPhone = matchMedia("(max-width:760px)");
     const spot = dialog.querySelector(".review-guide-spot");
     const number = dialog.querySelector(".review-guide-number");
@@ -234,6 +275,7 @@
     const progress = dialog.querySelector(".review-guide-progress");
     const title = dialog.querySelector("h2");
     const description = dialog.querySelector("p");
+    const switchGuide = dialog.querySelector(".review-guide-switch");
     const skip = dialog.querySelector(".review-guide-skip");
     const back = dialog.querySelector(".review-guide-back");
     const next = dialog.querySelector(".review-guide-next");
@@ -249,16 +291,33 @@
     symbol.textContent = "?";
     toggle.append(symbol, toggleLabel);
     header.classList.add("review-guide-header");
+    const resultToggle = document.createElement("button");
+    resultToggle.type = "button";
+    resultToggle.className = "review-guide-result-toggle";
+    resultToggle.setAttribute("aria-haspopup", "dialog");
+    resultToggle.setAttribute("aria-controls", dialog.id);
+    resultToggle.hidden = true;
+    const resultHeading = document.createElement("div");
+    resultHeading.className = "review-guide-result-heading";
+    resultTitle.before(resultHeading);
+    resultHeading.append(resultTitle, resultToggle);
 
-    let seen = false;
-    try { seen = localStorage.getItem(seenKey) === "1"; } catch { /* Session-only progress. */ }
+    const seen = {setup: false, results: false};
+    try {
+      for (const guide of Object.keys(seen)) seen[guide] = localStorage.getItem(seenKeys[guide]) === "1";
+    } catch { /* Session-only progress. */ }
     let catalogObserver;
+    let currentGuide = "setup";
     let currentStep = 0;
     let savedScroll;
+    let returnFocus;
     let frame = 0;
+    let resultCheckFrame = 0;
     const currentCopy = () => copy[language.value] || copy.en;
-    const currentTarget = () => targets[currentStep].map(selector => view.querySelector(selector))
+    const currentTarget = () => targets[currentGuide][currentStep].map(selector => view.querySelector(selector))
       .find(element => element?.getClientRects().length);
+    const hasResults = () => Boolean(resultDetails.querySelector("#workplaceDownload"));
+    const canReadResults = () => hasResults() && resultPage.getClientRects().length > 0;
 
     function placeToggle() {
       (isPhone.matches ? phoneNav : headerControls).append(toggle);
@@ -329,41 +388,54 @@
 
     function renderStep() {
       const text = currentCopy();
-      [title.textContent, description.textContent] = text.steps[currentStep];
+      const total = targets[currentGuide].length;
+      [title.textContent, description.textContent] = text[currentGuide][currentStep];
       number.textContent = String(currentStep + 1);
-      progress.textContent = (currentStep + 1) + " / " + targets.length;
+      progress.textContent = (currentStep + 1) + " / " + total;
+      switchGuide.hidden = !canReadResults();
+      switchGuide.textContent = currentGuide === "results" ? text.starting : text.resultGuide;
       skip.textContent = text.skip;
       back.textContent = text.back;
       back.disabled = currentStep === 0;
-      next.textContent = currentStep === targets.length - 1 ? text.done : text.next;
+      next.textContent = currentStep === total - 1 ? text.done : text.next;
     }
 
     function highlightStep() {
       const target = currentTarget();
       const rect = target?.getBoundingClientRect();
-      if (rect && (rect.top < 14 || rect.bottom > dialog.clientHeight - 14)) {
+      const visibleTop = isPhone.matches ? 14 : Math.max(14, header.getBoundingClientRect().bottom);
+      const visibleBottom = isPhone.matches && target && !phoneNav.contains(target)
+        ? phoneNav.getBoundingClientRect().top - 10 : dialog.clientHeight - 14;
+      if (rect && (rect.top < visibleTop || rect.bottom > visibleBottom)) {
         target.scrollIntoView({block: "center", inline: "nearest", behavior: "instant"});
       }
       positionGuide();
     }
 
-    function openGuide() {
-      if (dialog.open) return;
-      savedScroll = {left: window.scrollX, top: window.scrollY, behavior: "instant"};
+    function startGuide(guide) {
+      currentGuide = guide;
       currentStep = 0;
       renderStep();
-      dialog.showModal();
       highlightStep();
       next.focus({preventScroll: true});
-      seen = true;
-      catalogObserver?.disconnect();
-      try { localStorage.setItem(seenKey, "1"); } catch { /* Session-only progress. */ }
+      seen[guide] = true;
+      if (guide === "setup") catalogObserver?.disconnect();
+      try { localStorage.setItem(seenKeys[guide], "1"); } catch { /* Session-only progress. */ }
+    }
+
+    function openGuide(guide, opener) {
+      if (dialog.open || (guide === "results" && !canReadResults())) return;
+      savedScroll = {left: window.scrollX, top: window.scrollY, behavior: "instant"};
+      returnFocus = opener;
+      dialog.showModal();
+      startGuide(guide);
     }
 
     function closeGuide() {
       dialog.close();
       window.scrollTo(savedScroll);
-      toggle.focus({preventScroll: true});
+      const focusTarget = returnFocus?.getClientRects().length ? returnFocus : toggle;
+      focusTarget.focus({preventScroll: true});
     }
 
     function advanceStep(increment) {
@@ -373,11 +445,15 @@
       if (back.disabled) next.focus({preventScroll: true});
     }
 
-    toggle.addEventListener("click", openGuide);
+    toggle.addEventListener("click", () => openGuide(canReadResults() ? "results" : "setup", toggle));
+    resultToggle.addEventListener("click", () => openGuide("results", resultToggle));
+    switchGuide.addEventListener("click", () => {
+      if (canReadResults()) startGuide(currentGuide === "results" ? "setup" : "results");
+    });
     skip.addEventListener("click", closeGuide);
     back.addEventListener("click", () => advanceStep(-1));
     next.addEventListener("click", () => {
-      if (currentStep === targets.length - 1) closeGuide();
+      if (currentStep === targets[currentGuide].length - 1) closeGuide();
       else advanceStep(1);
     });
     dialog.addEventListener("cancel", event => {
@@ -386,27 +462,50 @@
     });
     language.addEventListener("change", () => {
       toggleLabel.textContent = currentCopy().guide;
+      resultToggle.textContent = currentCopy().resultGuide;
       if (dialog.open) {
         renderStep();
         schedulePosition();
       }
     });
-    isPhone.addEventListener("change", placeToggle);
+    isPhone.addEventListener("change", () => {
+      placeToggle();
+      updateResultGuide();
+    });
     window.addEventListener("resize", schedulePosition);
     window.addEventListener("scroll", schedulePosition, {capture: true, passive: true});
     toggleLabel.textContent = currentCopy().guide;
+    resultToggle.textContent = currentCopy().resultGuide;
     placeToggle();
 
     function showOnFirstVisit() {
-      if (seen || !catalog.querySelector(".card")) return;
+      if (seen.setup || !catalog.querySelector(".card")) return;
       catalogObserver?.disconnect();
-      requestAnimationFrame(() => { if (!seen) openGuide(); });
+      requestAnimationFrame(() => { if (!seen.setup) openGuide("setup", toggle); });
     }
-    if (!seen) {
+    if (!seen.setup) {
       catalogObserver = new MutationObserver(showOnFirstVisit);
       catalogObserver.observe(catalog, {childList: true});
       showOnFirstVisit();
     }
+
+    function updateResultGuide() {
+      resultToggle.hidden = !hasResults();
+      if (dialog.open) {
+        switchGuide.hidden = !canReadResults();
+        schedulePosition();
+        return;
+      }
+      if (seen.results || resultCheckFrame || !canReadResults()) return;
+      resultCheckFrame = requestAnimationFrame(() => {
+        resultCheckFrame = 0;
+        if (!seen.results) openGuide("results", resultToggle);
+      });
+    }
+    const resultObserver = new MutationObserver(updateResultGuide);
+    resultObserver.observe(resultDetails, {childList: true});
+    resultObserver.observe(resultPage, {attributes: true, attributeFilter: ["hidden"]});
+    updateResultGuide();
   }
 
   displayEntry(3);
