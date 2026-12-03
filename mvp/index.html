@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-Ql1sxofhlVzmI8UEz7TzdXFKzNMXzBeQjFqbt20aGRM=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-3ynnvIavrANgsT7jDvsjt9sY9oV7z5KmMZu1/KH5ROg=' blob:; style-src 'unsafe-inline'; img-src 'self'; connect-src https://milk-loads-analog-infants.trycloudflare.com">
   <title>Flowmatic | Factory Builder</title>
   <style>
     body{margin:0;background:#f4f6f6;color:#15232b;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -13,19 +13,55 @@
     #review-entry img,.brand img{display:block;width:220px;max-width:100%;height:auto}
     #review-entry img{margin-bottom:20px}
     #review-entry h1{margin:0 0 12px;font-size:1.65rem}
+    #review-entry label{display:flex;align-items:center;gap:8px}
+    #entry-language{font:inherit;min-height:44px;padding:4px 8px}
   </style>
 </head>
 <body>
   <main id="review-entry">
-    <img src="/assets/branding/canonical/flowmatic-ci-ko-horizontal.png" alt="플로우매틱">
+    <img src="/assets/branding/canonical/flowmatic-ci-global-horizontal.svg" alt="Flowmatic">
     <h1>Flowmatic Factory Builder</h1>
-    <p id="review-state" role="status">전용 링크로 열어 주세요.</p>
+    <p id="review-state" role="status">Open the private review link.</p>
+    <label><span id="entry-language-label">Language</span>
+      <select id="entry-language">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ar" lang="ar" dir="rtl">العربية</option>
+      </select>
+    </label>
   </main>
   <script>
 "use strict";
 (async function () {
   const entry = document.getElementById("review-entry");
   const state = document.getElementById("review-state");
+  const select = document.getElementById("entry-language");
+  const languageLabel = document.getElementById("entry-language-label");
+  const languageKey = "flowmatic.language";
+  const messages = {
+    en: ["Flowmatic Factory Builder", "Language", "Open the private review link.", "Connecting to the review environment…", "Open a valid private review link.", "The review engine is unavailable. Please open the link again shortly.", "Download failed. Try again shortly."],
+    ko: ["Flowmatic 공장 설계", "언어", "전용 링크로 열어 주세요.", "검토 환경에 연결하는 중입니다.", "유효한 전용 링크로 다시 열어 주세요.", "검토 엔진에 연결할 수 없습니다. 잠시 후 다시 열어 주세요.", "파일을 내려받지 못했습니다. 잠시 후 다시 시도하세요."],
+    ar: ["Flowmatic لتصميم المصنع", "اللغة", "افتح رابط المراجعة الخاص.", "جارٍ الاتصال ببيئة المراجعة…", "افتح رابط مراجعة خاصًا صالحًا.", "تعذّر الاتصال بمحرك المراجعة. أعد فتح الرابط بعد قليل.", "تعذّر تنزيل الملف. حاول مرة أخرى بعد قليل."]
+  };
+  let entryStage = 2;
+  function displayEntry(stage = entryStage) {
+    entryStage = stage;
+    const locale = select.value;
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    entry.querySelector("h1").textContent = messages[locale][0];
+    languageLabel.textContent = messages[locale][1];
+    state.textContent = messages[locale][stage];
+  }
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (Object.hasOwn(messages, saved)) select.value = saved;
+  } catch { /* Default to English when storage is unavailable. */ }
+  select.onchange = () => {
+    try { localStorage.setItem(languageKey, select.value); } catch { /* Session-only preference. */ }
+    displayEntry();
+  };
+  displayEntry();
   const key = location.hash.slice(1);
   if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
 
@@ -66,20 +102,25 @@
         setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
       } catch {
         const status = document.getElementById("status");
-        status.textContent = "파일을 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.";
-        status.classList.add("error");
+        if (status.dispatchEvent(new Event("flowmatic-download-error", {cancelable: true}))) {
+          const locale = document.documentElement.lang;
+          status.textContent = (messages[locale] || messages.en)[6];
+          status.classList.add("error");
+        }
       } finally {
         link.removeAttribute("aria-busy");
       }
     });
   }
 
-  state.textContent = "검토 환경에 연결하는 중입니다.";
+  displayEntry(3);
   let stylesheet, view, script, scriptUrl;
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 35000);
   try {
-    const response = await request("/review-app");
+    const response = await request("/review-app", {signal: controller.signal});
     if (response.status === 404) {
-      state.textContent = "유효한 전용 링크로 다시 열어 주세요.";
+      displayEntry(4);
       return;
     }
     if (!response.ok) throw new Error("Preview engine unavailable");
@@ -107,14 +148,14 @@
       document.body.append(script);
     });
     entry.remove();
-    document.documentElement.lang = "en";
     enableDownloads();
   } catch {
     stylesheet?.remove();
     view?.remove();
     script?.remove();
-    state.textContent = "검토 엔진에 연결할 수 없습니다. 잠시 후 다시 열어 주세요.";
+    displayEntry(5);
   } finally {
+    clearTimeout(deadline);
     if (scriptUrl) URL.revokeObjectURL(scriptUrl);
   }
 })();
