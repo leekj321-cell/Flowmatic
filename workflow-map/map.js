@@ -1600,6 +1600,7 @@ function usePreset(level){
   setComparison(false);
 }
 function showRoute(hash,scroll=true){
+  if(hash==='#workforce')hash='#team-tasks'; // Keep shared shipment review links working.
   const target=hash&&/^#[a-z0-9-]+$/.test(hash)?$(hash.slice(1)):null;
   const nav=hash==='#submission-impact'||hash==='#landing'?'#submission-impact':hash==='#pilot'?'#pilot':
     ['#impact','#capacity','#workflow-tests','#assumptions','#method','#results'].includes(hash)?'#impact':'#factory';
@@ -1607,10 +1608,10 @@ function showRoute(hash,scroll=true){
     if(a.hash===nav)a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
-  if(hash==='#workforce'){
+  if(hash==='#team-tasks'){
     finishOrg();
     if(!orgOn())orgActivate(0);
-    $('workforce').open=true;
+    $('team-tasks').open=true;
     renderReviews(lanePaths[orgState.path]);
   }
   if(hash==='#workflow-tests'){
@@ -1620,7 +1621,7 @@ function showRoute(hash,scroll=true){
   if(hash==='#assumptions')$('assumptions').open=true;
   if(scroll)requestAnimationFrame(()=>{
     if(!target||target.id==='top')window.scrollTo({top:0,behavior:'instant'});
-    else if(hash==='#workforce') $('org').scrollIntoView({block:'start',behavior:'instant'});
+    else if(hash==='#team-tasks') $('org').scrollIntoView({block:'start',behavior:'instant'});
     else target.scrollIntoView({block:'start',behavior:'instant'});
   });
 }
@@ -2348,7 +2349,7 @@ const cardReviews = [
 ];
 
 function renderReviews(flow) {
-  const panel=$('workforce');
+  const panel=$('team-tasks');
   const index=cardReviews.findIndex(card=>card.flow===flow.id);
   const tasks=Array.from($('org-nodes').children);
   const chosen=index<0 ? -1 : flow.steps.indexOf(cardReviews[index].task);
@@ -2358,7 +2359,7 @@ function renderReviews(flow) {
     if (show && i===chosen) el.setAttribute('aria-describedby','wf-help');
     else el.removeAttribute('aria-describedby');
   });
-  $('wf-caption').textContent=tr(['Workforce · Staff review','Workforce · 담당자 확인']);
+  $('wf-caption').textContent=tr(['Team Tasks · Staff review','Team Tasks · 담당자 확인']);
   $('wf-prompt').textContent=tr(['Shipment change 100 → 120','출하 변경 100개 → 120개']);
   $('wf-help').textContent=tr([
     'Select a check to highlight the relevant task in amber. The arrows still describe routine work.',
@@ -2374,7 +2375,7 @@ function renderReviews(flow) {
     '내부 시연 · 카드별 예상 공수입니다. 품질 보고만 검수했으며, 공수 절감률에는 별도로 더하지 않습니다.'
   ]);
   const link=$('wf-replay'), fromAr=mapEntry.get('from')==='ar';
-  link.href='/'+(fromAr?'ar':state.lang)+'/#workforce';
+  link.href='/'+(fromAr?'ar':state.lang)+'/#team-tasks';
   link.lang=fromAr?'ar':state.lang;
   link.textContent=fromAr?'عرض بطاقات المهام ↗':tr(['Task card demo ↗','업무카드 시연 보기 ↗']);
 }
@@ -2395,8 +2396,8 @@ function renderCapacity({baseline,active}) {
   $('cp-basis').textContent=tr(['Model estimate','모델 추정'])+' · '+tr(cases[state.case].name)+' · L1 → L'+state.level+' '+tr(modes[state.mode].name);
   $('cp-stats').innerHTML=stats.map(([title,val,detail])=>'<div><span>'+title+'</span><strong>'+(val===null?'—':pct(val))+'</strong><small>'+detail+'</small></div>').join('');
   $('cp-note').textContent=tr([
-    'Machine hours and output capacity both follow the OEE change. The model holds the product mix and ideal cycle time constant. The Workforce demo contributes no extra savings.',
-    '제품 구성과 표준 가공시간을 고정했습니다. 설비 시간과 시간당 생산능력은 같은 설비종합효율 변화를 반영합니다. Workforce 시연 효과는 별도로 더하지 않습니다.'
+    'Machine hours and output capacity both follow the OEE change. The model holds the product mix and ideal cycle time constant. The Team Tasks demo contributes no extra savings.',
+    '제품 구성과 표준 가공시간을 고정했습니다. 설비 시간과 시간당 생산능력은 같은 설비종합효율 변화를 반영합니다. Team Tasks 시연 효과는 별도로 더하지 않습니다.'
   ]);
 }
 
@@ -2641,8 +2642,8 @@ function setupOrg(){
  const reflow=()=>{if(orgOn()&&o.frame&&!o.animation)placeOrg(o.frame);};
  if('ResizeObserver' in window)new ResizeObserver(reflow).observe($('org-plot'));
  else window.addEventListener('resize',reflow);
- $('workforce').addEventListener('toggle',()=>{
-   if($('workforce').open)finishOrg();
+ $('team-tasks').addEventListener('toggle',()=>{
+   if($('team-tasks').open)finishOrg();
    if(orgOn())renderReviews(lanePaths[orgState.path]);
  });
  $('org-details').addEventListener('toggle',()=>{if($('org-details').open)finishOrg();});

@@ -144,11 +144,15 @@ def static_checks():
             if lang == 'ko':
                 check('ko: no duplicate default caption over burned-in text',
                       not film.select('track[default]'))
-        demo = doc.select_one('#product #workforce')
+        demo = doc.select_one('#product #team-tasks')
+        check(f'{lang}: Team Tasks branding and original bookmark',
+              demo is not None and 'Team Tasks' in demo.get_text(' ', strip=True) and
+              'Workforce' not in text and demo.select_one('#workforce.anchor-alias') is not None and
+              doc.select_one('a[href="#team-tasks"]') is not None)
         check(f'{lang}: task card demonstration and deep links', demo is not None and
               len(demo.select('[data-wf-step]')) == 3 and
               [i.text for i in demo.select('.wf-time bdi')] == ['30', '60', '30'] and
-              demo.select_one('a[href$="#workforce"]') and
+              demo.select_one('a[href$="#team-tasks"]') and
               doc.select_one('#workflow a[href$="#capacity"]'))
         flow = doc.select_one('#product #workflow')
         check(f'{lang}: workflow navigation and location',
@@ -485,7 +489,12 @@ def browser_checks(base, baseline_commit=''):
             page.locator(f'#levels [data-level="{level}"]').click()
             check(f'L{level}: selected order path uses the same rate',
                   float(page.locator('#org-hours').get_attribute('data-saving')) == expected_rate)
-        page.goto(base.rstrip('/') + '/workflow-map/?lang=ko#workforce', wait_until='domcontentloaded')
+        for fragment in ('workforce', 'team-tasks'):
+            page.goto(base.rstrip('/') + '/workflow-map/?lang=ko#' + fragment, wait_until='domcontentloaded')
+            page.locator('#team-tasks[open]').wait_for()
+            check(f'{fragment}: mapped tasks open and link back to Team Tasks',
+                  'Team Tasks' in page.locator('#wf-caption').inner_text() and
+                  page.locator('#wf-replay').get_attribute('href') == '/ko/#team-tasks')
         for idx, node in enumerate(('ship', 'plan', 'inspect')):
             page.locator(f'[data-wf-path="{idx}"]').click()
             check(f'exception check {idx} highlights the correct task',

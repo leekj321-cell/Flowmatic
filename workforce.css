@@ -1,7 +1,8 @@
-/* Workforce sits between the product captures and the modeled annual comparison. */
+/* Team Tasks sits between the product captures and the modeled annual comparison. */
 .product-links{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 19px}
 .product-links .wf-jump{color:var(--blue);flex-wrap:wrap;gap:4px 10px;min-height:36px}
 .workforce{scroll-margin-top:8px;margin-top:20px;padding-top:32px;border-top:1px solid #cbd3d9}
+.workforce>.anchor-alias{scroll-margin-top:8px}
 .workforce [hidden]{display:none!important}
 .workforce .section-heading{margin-bottom:20px;gap:24px}
 .workforce .section-heading>p{max-width:445px}

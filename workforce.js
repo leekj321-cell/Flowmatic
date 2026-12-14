@@ -1,7 +1,7 @@
 /* Local playback of a synthetic request. The page never submits a task. */
 (() => {
   'use strict';
-  const box = document.getElementById('workforce');
+  const box = document.getElementById('team-tasks');
   if (!box) return;
   const controls = box.querySelector('.wf-controls');
   const stages = [...controls.querySelectorAll('[data-wf-step]')];

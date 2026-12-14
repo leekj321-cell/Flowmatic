@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.15-r1-workforce",
+  "release": "2026.12.15-r2-team-tasks",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.14-r2-labor-hours",
+  "base_release": "2026.12.15-r1-workforce",
   "locales": [
     "ko",
     "en",
@@ -22,7 +22,7 @@
     "scada",
     "quality"
   ],
-  "workforce_example": "shipment-review",
+  "team_tasks_example": "shipment-review",
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

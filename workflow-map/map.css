@@ -2102,8 +2102,8 @@ body .topbar .topbar-inner{min-height:61px}
 }
 
 /* A review is a human decision for a specific exception, not a third kind of automated transfer. */
-#workforce{background:#0d1b28;border-top:1px solid #344454;scroll-margin-top:100px;padding:0 15px 0;font-size:13px}
-#workforce summary{min-height:44px;line-height:1.45;padding:11px 0;color:#ffd36b;cursor:pointer}
+#team-tasks{background:#0d1b28;border-top:1px solid #344454;scroll-margin-top:100px;padding:0 15px 0;font-size:13px}
+#team-tasks summary{min-height:44px;line-height:1.45;padding:11px 0;color:#ffd36b;cursor:pointer}
 #wf-caption{font-weight:700}
 #wf-prompt{font-weight:500;color:#dbe7f4;margin-left:13px}
 #wf-check-body{padding:1px 0 13px}
@@ -2117,7 +2117,7 @@ body .topbar .topbar-inner{min-height:61px}
 #wf-replay{color:#8bcaff;flex:none;line-height:2}
 #org-nodes .o-task.wf-owner{outline:2px solid #ffc457;outline-offset:1px}
 #org-nodes .wf-owner:focus-visible{box-shadow:0 0 0 5px #fff}
-#present #workforce{display:none}
+#present #team-tasks{display:none}
 #capacity{padding:18px 20px;margin-bottom:13px;scroll-margin-top:96px}
 #capacity h3{font-size:clamp(17px,1.5vw,21px);line-height:1.4}
 .cp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -2135,7 +2135,7 @@ body .topbar .topbar-inner{min-height:61px}
  .wf-checks button span{grid-area:2/1/3/3}
 }
 @media(max-width:720px){
- #workforce{padding-inline:9px}
+ #team-tasks{padding-inline:9px}
  #wf-prompt{display:block;margin:3px 0 0 16px;font-size:12px}
  .wf-checks{grid-template-columns:1fr;gap:6px}
  .wf-checks button{grid-template-columns:1fr 1.65fr auto;padding:7px 9px;gap:6px}
