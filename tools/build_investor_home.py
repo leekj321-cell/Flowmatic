@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from content.product_home import COPY, RELEASE
+from content.product_home import COPY, RELEASE, ORDER_FLOW
 from content.product_tour import COPY as TOUR_COPY, MEDIA, MOVIE
 
 FEATURE_IDS = ('process', 'nc', 'fixture', 'logistics', 'scada', 'quality')
@@ -24,6 +24,44 @@ def e(value):
 
 def arrow():
     return '<span aria-hidden="true">↗</span>'
+
+
+def order_example(lang):
+    copy = ORDER_FLOW[lang]
+    labels = json.dumps(copy, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    tabs = ''.join(
+        f'<button type="button" data-order-step="{step}" aria-controls="order-flow-diagram order-story" '
+        f'aria-pressed="{"true" if not i else "false"}"><bdi class="tab-index">0{i+1}</bdi>{e(label)}</button>'
+        for i, (step, label) in enumerate(zip((0, 2, 4), copy['tabs'])))
+    scenes = ''.join(
+        f'<button type="button" data-video-time="{sec}" class="text-link">'
+        f'<bdi>{sec // 60:02}:{sec % 60:02}</bdi> {e(label)}</button>'
+        for sec, label in zip((22, 74, 99), copy['links']))
+    full = {'ko': 'ko', 'en': 'en', 'ar': 'en&amp;from=ar'}[lang]
+    return f"""<section class="order-example" id="workflow" aria-labelledby="order-heading">
+<div class="section-heading">
+<div><p class="eyebrow"><span aria-hidden="true" class="brand-square"></span>{e(copy['badge'])}</p><h2 id="order-heading">{e(copy['heading'])}</h2></div>
+<p>{e(copy['lead'])}</p></div>
+<p class="order-summary">{e(copy['nojs'])}</p>
+<article class="feature-workspace order-board" hidden>
+<div class="order-control"><div class="order-options" role="group" aria-label="{e(copy['select'])}">{tabs}</div>
+<button type="button" class="order-play"></button></div>
+<div class="order-metrics">
+<div class="order-totals"><div>{e(copy['counts'][0])}<bdi></bdi></div><div>{e(copy['counts'][1])}<bdi></bdi></div></div>
+<div class="order-legend"><span><i></i>{e(copy['key'][0])}</span><span><i></i>{e(copy['key'][1])}</span></div>
+</div>
+<figure class="order-frame"><svg id="order-flow-diagram" role="img" aria-labelledby="order-narration" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption class="order-description" id="order-narration"></figcaption></figure>
+<div class="order-annotation"><div id="order-story" aria-live="off" aria-atomic="true"><h3></h3><p></p></div>
+<label class="order-alternative"><input type="checkbox" autocomplete="off"><span>{e(copy['toggle'])}</span></label></div>
+</article>
+<p class="order-boundary">{e(copy['scope'])}</p>
+<div class="order-evidence">
+<div class="order-reel" hidden><span>{e(copy['details'])}</span>{scenes}</div>
+<div class="order-next"><a class="text-link" href="/workflow-map/?lang={full}" hreflang="{'ko' if lang=='ko' else 'en'}">{e(copy['full'])} {arrow()}</a>
+<a class="text-link secondary-link" href="#contact">{e(copy['pilot'])} <span aria-hidden="true">↓</span></a></div></div>
+<script id="order-strings" type="application/json">{labels}</script>
+</section>"""
 
 
 def build_home(lang):
@@ -96,7 +134,9 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <meta property="og:image" content="https://flowmatic-os.com{poster}"><meta property="og:type" content="website">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US' if lang == 'en' else 'ar_SA'}">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/flowmatic-home.css?v={RELEASE}">
-<script src="/investor-home.js?v={RELEASE}" defer></script></head>
+<link rel="stylesheet" href="/order-flow.css?v={RELEASE}">
+<script src="/investor-home.js?v={RELEASE}" defer></script>
+<script src="/order-flow.js?v={RELEASE}" defer></script></head>
 <body><a class="skip" href="#main">{e(ui['skip'])}</a>
 <header class="site-header"><div class="wrap navigation-wrap"><a class="brand" href="/{lang}/" aria-label="Flowmatic">
 <img src="/assets/branding/canonical/{logo}" alt="Flowmatic" width="220" decoding="async"></a>
@@ -120,6 +160,7 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="feature-workspace"><div class="feature-tabs" role="tablist" aria-label="{e(product['title'])}">{tabs}</div>
 <div class="feature-panels">{''.join(panels)}</div></div>
 <div class="product-links"><a class="text-link" href="{e(resources['platformPath'])}">{e(resources['platformLabel'])} {arrow()}</a></div>
+{order_example(lang)}
 </div></section>
 <section class="resources-section wrap" id="resources" aria-labelledby="resources-title">{''.join(f'<span id="{key}" class="anchor-alias"></span>' for key in ['product-cases', 'value', 'readiness', 'stack', 'loop'])}
 <div class="section-heading"><div><p class="eyebrow">{e(resource_eyebrow)}</p><h2 id="resources-title">{e(resources['title'])}</h2></div><p>{e(resources['intro'])}</p></div>
@@ -155,10 +196,11 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.11.26-v28-product-film-quality-20261126-r2',
-        'locales': list(COPY), 'content_date': '2026-12-01',
+        'base_release': '2026.12.01-r1-product-home',
+        'locales': list(COPY), 'content_date': '2026-12-14',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
+        'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: compact product homepages generated for KO / EN / AR.')
 

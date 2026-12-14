@@ -4,7 +4,7 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.01-r1-product-home"
+RELEASE = "2026.12.14-r1-order-workflow"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
@@ -13,11 +13,11 @@ COPY = {
             "title": "Flowmatic Factory OS | 공정 설계부터 라인 운영까지",
             "description": "Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정 기능과 실제 제품 화면.",
         },
-        "nav": [("product", "제품 기능"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
+        "nav": [("product", "제품 기능"), ("workflow", "업무 흐름"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
         "hero": {
             "kicker": "Flowmatic Factory OS",
             "h1": ["공정 설계부터", "라인 운영까지."],
-            "lead": "부품 형상에서 공정·NC·지그를 준비하고, 생산·물류·품질을 같은 작업 흐름에서 검토합니다.",
+            "lead": "부품 형상으로 공정·NC·지그를 설계합니다. 생산계획을 세울 때 설비 능력과 물류 동선을 비교하고, 가동 기록과 품질 데이터를 함께 검토합니다.",
             "primary": "제품 기능 보기",
             "secondary": "파일럿 문의",
             "filmTitle": "제품 실행 영상",
@@ -28,7 +28,7 @@ COPY = {
         "product": {
             "eyebrow": "CURRENT · 현재 구현 범위",
             "title": "업무별 기능과 실행 화면",
-            "intro": "기능을 선택하면 해당 화면과 산출물을 확인할 수 있습니다.",
+            "intro": "기능별로 실제 화면과 산출물을 확인하고, 아래에서 주문량이 바뀔 때의 업무 흐름을 비교할 수 있습니다.",
         },
         "features": [
             {
@@ -88,7 +88,7 @@ COPY = {
         ],
         "resources": {
             "title": "소개자료와 적용 현황",
-            "intro": "제품 개요, 브라우저 체험과 개별 기능 자료를 제공합니다.",
+            "intro": "제품 소개서와 함께 NC 경로 검토와 작업영상 분석을 브라우저에서 체험할 수 있습니다.",
             "adoptionTitle": "불량률 모니터 모듈 채택",
             "adoptionBody": "제조기업의 정규 불량률 대시보드로 채택되었습니다. 전산팀 소스코드 인계를 준비 중입니다.",
             "items": [
@@ -102,7 +102,7 @@ COPY = {
             "eyebrow": "PILOT · 고객 환경 검증",
             "title": "한 품목·한 라인 단위의 적용",
             "body": "도면·생산량·설비 자료를 바탕으로 적용 범위를 정하고, 준비 시간과 반복업무를 도입 전후의 같은 기준으로 비교합니다.",
-            "price": "US$10,000", "duration": "8주", "scope": "유료 Pilot 제안 기준 · 일정과 산출물은 적용 범위에 맞춰 협의",
+            "price": "US$10,000", "duration": "8주", "scope": "유료 파일럿 제안 기준 · 일정과 산출물은 협의합니다. 인력 감축과 무인 운영은 보장 범위에 포함되지 않습니다.",
             "steps": [
                 ("범위·기준 설정", "대상 업무와 자료, 도입 전 기준을 확정합니다."),
                 ("업무 적용", "선정한 품목·라인의 공정과 운영 조건을 반영합니다."),
@@ -125,11 +125,11 @@ COPY = {
             "title": "Flowmatic Factory OS | Process planning and line operations",
             "description": "Flowmatic product screens and capabilities: process and NC planning, fixtures and BOMs, production and logistics, CT and SCADA, quality and measurement review.",
         },
-        "nav": [("product", "Product"), ("resources", "Resources"), ("contact", "Pilot inquiry")],
+        "nav": [("product", "Product"), ("workflow", "Workflow"), ("resources", "Resources"), ("contact", "Pilot inquiry")],
         "hero": {
             "kicker": "Flowmatic Factory OS",
             "h1": ["From process planning", "to line operations."],
-            "lead": "Prepare processes, NC and fixtures from part geometry. Review production, logistics and quality in the same workflow.",
+            "lead": "Plan operations, NC paths and fixtures from part geometry. Compare line capacity and material flow, then review machine activity alongside quality data.",
             "primary": "Explore the features", "secondary": "Discuss a pilot",
             "filmTitle": "Product demonstration",
             "filmMeta": "English interface · Process planning · Fixtures · Production · SCADA · Measurement review",
@@ -138,7 +138,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · Implementation scope", "title": "Product capabilities and screens",
-            "intro": "Select a feature to inspect its screen and outputs.",
+            "intro": "Each feature includes a product screen and outputs. A repeat order below illustrates how the steps connect.",
         },
         "features": [
             {
@@ -198,7 +198,7 @@ COPY = {
         ],
         "resources": {
             "title": "Product resources and adoption",
-            "intro": "A product overview, browser experience and individual feature demonstrations.",
+            "intro": "The product brief and browser demos cover NC paths and cycle analysis.",
             "adoptionTitle": "Defect-rate monitoring module selected",
             "adoptionBody": "A manufacturing company has selected the module for its regular defect-rate dashboard. Source-code handover to its IT team is being prepared.",
             "items": [
@@ -209,9 +209,9 @@ COPY = {
             "platformLabel": "Platform structure and application scope", "platformPath": "/en/platform/",
         },
         "pilot": {
-            "eyebrow": "PILOT · Customer-environment validation", "title": "Application to one product or line",
+            "eyebrow": "PILOT · Customer-environment validation", "title": "One product on one line",
             "body": "Define scope from available drawings, volumes and equipment data. Compare preparation time and recurring work against the same baseline before and after application.",
-            "price": "US$10,000", "duration": "8 weeks", "scope": "Paid pilot proposal · Schedule and deliverables agreed for the selected scope",
+            "price": "US$10,000", "duration": "8 weeks", "scope": "Paid pilot proposal · Schedule and deliverables by agreement. The pilot does not guarantee staff reductions or unattended operation.",
             "steps": [
                 ("Scope and baseline", "Agree the workflow, available data and baseline measures."),
                 ("Workflow application", "Configure the selected product or line and its operating conditions."),
@@ -234,10 +234,10 @@ COPY = {
             "title": "Flowmatic Factory OS | تخطيط العمليات وتشغيل خطوط الإنتاج",
             "description": "وظائف Flowmatic وشاشات المنتج: تخطيط العمليات وNC، وتجهيزات التثبيت وقوائم المكونات، والإنتاج واللوجستيات، وCT وSCADA، والجودة ومراجعة القياسات.",
         },
-        "nav": [("product", "وظائف المنتج"), ("resources", "المواد التعريفية"), ("contact", "استفسار عن التجربة")],
+        "nav": [("product", "وظائف المنتج"), ("workflow", "سير العمل"), ("resources", "المواد التعريفية"), ("contact", "استفسار عن التجربة")],
         "hero": {
             "kicker": "Flowmatic Factory OS", "h1": ["من تخطيط العمليات", "إلى تشغيل خطوط الإنتاج."],
-            "lead": "إعداد العمليات وبرامج NC وتجهيزات التثبيت انطلاقًا من هندسة القطعة، ومراجعة الإنتاج واللوجستيات والجودة ضمن سير عمل مترابط.",
+            "lead": "تخطيط العمليات ومسارات NC وتجهيزات التثبيت من هندسة القطعة، ومقارنة طاقة الخط وحركة المواد، ثم مراجعة تشغيل المعدات وبيانات الجودة معًا.",
             "primary": "استعراض الوظائف", "secondary": "مناقشة تجربة تطبيقية",
             "filmTitle": "عرض تشغيل المنتج",
             "filmMeta": "واجهة وترجمة إنجليزية · العمليات والتثبيت والإنتاج وSCADA والقياسات",
@@ -246,7 +246,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · نطاق التنفيذ الحالي", "title": "وظائف المنتج وشاشات التشغيل",
-            "intro": "يتيح اختيار الوظيفة الاطلاع على شاشتها ومخرجاتها.",
+            "intro": "لكل وظيفة شاشة ومخرجات. ويوضّح مثال الطلب المتكرر أدناه كيفية ترابط المهام.",
         },
         "features": [
             {
@@ -317,9 +317,9 @@ COPY = {
             "platformLabel": "هيكل المنصة ونطاق التطبيق", "platformPath": "/ar/platform/",
         },
         "pilot": {
-            "eyebrow": "PILOT · تحقق في بيئة العميل", "title": "تطبيق على منتج واحد أو خط واحد",
+            "eyebrow": "PILOT · تحقق في بيئة العميل", "title": "تطبيق على منتج واحد في خط واحد",
             "body": "يُحدد النطاق من الرسومات والكميات وبيانات المعدات المتاحة، ثم يُقارن زمن التحضير والمهام المتكررة قبل التطبيق وبعده وفق المعايير نفسها.",
-            "price": "US$10,000", "duration": "8 أسابيع", "scope": "مقترح تجربة مدفوعة · يُتفق على الجدول والمخرجات وفق النطاق المحدد",
+            "price": "US$10,000", "duration": "8 أسابيع", "scope": "مقترح تجربة مدفوعة · يُتفق على الجدول والمخرجات. لا تضمن التجربة خفض عدد العاملين أو التشغيل دون إشراف.",
             "steps": [
                 ("النطاق وخط الأساس", "تحديد سير العمل والبيانات المتاحة ومقاييس خط الأساس."),
                 ("تطبيق سير العمل", "تهيئة المنتج أو الخط المختار وشروط تشغيله."),
@@ -338,3 +338,126 @@ COPY = {
         "ui": {"menu": "القائمة", "close": "إغلاق", "zoom": "تكبير الشاشة", "skip": "الانتقال إلى المحتوى", "watchScene": "مشاهدة المقطع"},
     },
 }
+
+
+# A modeled repeat order. The approval and exception boundaries travel with every locale.
+ORDER_FLOW = {'ko': {'badge': 'TARGET · 반복 주문 연동 예시',
+        'heading': '주문량 변경에 따른 생산계획과 업무 분담',
+        'lead': '주문량이 1,000개에서 1,200개로 늘면 개당 90초 기준으로 가공 시간이 5시간 더 필요합니다.',
+        'tabs': ['부서별 전달', '계획·실적 연동', '통합 운영'],
+        'play': '재생',
+        'pause': '일시정지',
+        'again': '다시 보기',
+        'select': '진행 단계',
+        'counts': ['부서 간 수동 전달', '담당 조직'],
+        'units': ['회', '곳'],
+        'key': ['수동 전달', '자동 연동'],
+        'teams': ['영업', '생산관리', '생산', '생산기술', '생산운영', '수주·생산운영', '통합운영'],
+        'names': ['주문 변경', '표준시간', '생산계획', '작업지시', '가공·조립', '생산 실적', '남은 수량'],
+        'values': ['+200개', '90초/개', '+5시간', '1,200개', 'A라인', '800개', '400개'],
+        'stages': ['공정 설계 · 표준시간', '생산·물류 · 일정 검토', 'CT·SCADA · 현장 확인'],
+        'keep': '납기를 맞추기 어렵거나 새로운 공정이 필요하면 담당자가 판단합니다.',
+        'titles': ['네 부서의 수량 확인과 작업 지시', '주문량과 표준시간을 반영한 계획 변경', '생산관리와 생산의 일정 통합', '영업과 생산운영의 납기 관리',
+                   '한 팀의 반복 주문 관리', '예외가 잦을 때의 업무 분담'],
+        'captions': ['영업이 변경 수량을 알리면 생산기술이 가공 시간을 확인합니다. 생산관리는 작업을 지시하고 생산팀의 실적을 받아 잔량을 계산합니다.',
+                     '변경된 수량과 표준시간으로 필요한 가공 시간을 다시 계산합니다. 생산팀은 작업지시를 확인하고 실적을 입력합니다.',
+                     '승인한 작업지시가 현장에 전달되고 생산 실적이 계획에 반영됩니다. 영업과 생산기술은 각각 납기와 공정 기준을 관리합니다.',
+                     '영업도 같은 일정에서 생산 진도를 확인합니다. 공정이 달라지면 생산기술이 표준시간을 다시 검토합니다.',
+                     '승인된 기준 안에서 한 팀이 주문과 실적을 관리합니다. 1,200개 중 800개를 가공하면 남은 400개가 생산계획에 반영됩니다.',
+                     '작업지시와 실적은 자동으로 오갑니다. 납기 변경과 비표준 작업이 잦아 업무를 넘겨받을 여력이 부족하면 네 부서가 각자 맡은 일을 유지합니다.'],
+        'toggle': '예외 업무가 많을 때 비교',
+        'scope': '이 주문에서 부서 간 수동 전달과 담당 조직만 셉니다. 시스템을 연동해도 납기 변경과 새 공정은 담당자가 검토합니다.',
+        'details': '관련 실행 영상',
+        'links': ['공정 설계', '생산·물류', 'CT·SCADA'],
+        'pilot': '파일럿 문의',
+        'full': '전체 기능맵 보기',
+        'direct': '업무 흐름',
+        'nojs': '네 부서가 수동으로 주고받는 정보는 네 건입니다. 작업지시와 실적이 연동되면 반복 주문을 한 팀이 관리할 수 있습니다. 예외가 잦으면 네 부서가 그대로 '
+                '담당합니다.'},
+ 'en': {'badge': 'TARGET · Illustrative workflow',
+        'heading': 'Production planning after an order change',
+        'lead': 'An order grows from 1,000 to 1,200 parts. At 90 seconds per part, the line needs five '
+                'more hours of machining.',
+        'tabs': ['Team handoffs', 'Linked records', 'One workflow'],
+        'play': 'Play',
+        'pause': 'Pause',
+        'again': 'Replay',
+        'select': 'Stage',
+        'counts': ['Manual handoffs', 'Teams involved'],
+        'units': ['', ''],
+        'key': ['Manual', 'Automatic'],
+        'teams': ['Sales', 'Planning', 'Shop floor', 'Process|eng.', 'Operations', 'Fulfillment',
+                  'One team'],
+        'names': ['Change', 'Cycle', 'Plan', 'Release', 'Machine', 'Output', 'Balance'],
+        'values': ['+200', '90 s/part', '+5 h', '1,200', 'Line A', '800', '400'],
+        'stages': ['Process planning', 'Production and flow', 'Cycle tracking · SCADA'],
+        'keep': 'People handle delivery exceptions and approve new processes.',
+        'titles': ['Manual coordination across four teams', 'Revised workload in the schedule',
+                   'One schedule for planning and production', 'Delivery tracking with sales',
+                   'One team for repeat orders', 'Frequent exceptions across four teams'],
+        'captions': ['Sales sends the change to engineering for a cycle-time check. Planning issues the '
+                     'work order, then collects output from the shop floor to update the balance.',
+                     'The revised quantity and cycle time update the planned workload. Operators still '
+                     'check work orders and enter output.',
+                     'Approved work orders reach the line and output updates the schedule automatically. '
+                     'Sales and engineering retain responsibility for delivery dates and process '
+                     'standards.',
+                     'Sales tracks delivery dates against the production schedule. Engineering reviews '
+                     'cycle times after a process change.',
+                     'One team can manage the order within approved limits. Once 800 of the 1,200 parts '
+                     'are complete, the plan shows 400 remaining.',
+                     'Work orders and output still sync. Frequent changes can leave no capacity to take '
+                     'on additional duties, so all four teams keep their roles.'],
+        'toggle': 'Compare frequent exceptions',
+        'scope': 'Counts cover manual handoffs between teams and the teams handling this order. '
+                 'People still review delivery changes and new processes.',
+        'details': 'Product video',
+        'links': ['Process planning', 'Production and flow', 'CT and SCADA'],
+        'pilot': 'Pilot inquiry',
+        'full': 'Full function map',
+        'direct': 'Workflow',
+        'nojs': 'Four teams make four manual handoffs. Linking approved work orders and output allows '
+                'one team to manage routine orders. Frequent exceptions can keep all four teams '
+                'involved.'},
+ 'ar': {'badge': 'TARGET · مثال افتراضي لسير العمل',
+        'heading': 'خطة الإنتاج وتوزيع المهام عند تغيّر الطلب',
+        'lead': 'ارتفع الطلب من 1,000 إلى 1,200 قطعة. عند 90 ثانية لكل قطعة، يتطلب التشغيل خمس ساعات '
+                'إضافية.',
+        'tabs': ['تسليم يدوي', 'ربط البيانات', 'تشغيل موحّد'],
+        'play': 'تشغيل',
+        'pause': 'إيقاف مؤقت',
+        'again': 'إعادة العرض',
+        'select': 'المرحلة',
+        'counts': ['النقل اليدوي بين الفرق', 'الفرق المشاركة'],
+        'units': ['', ''],
+        'key': ['يدوي', 'آلي'],
+        'teams': ['المبيعات', 'التخطيط', 'الإنتاج', 'هندسة|الإنتاج', 'العمليات', 'تنفيذ الطلب',
+                  'فريق موحّد'],
+        'names': ['الزيادة', 'الدورة', 'الخطة', 'أمر العمل', 'التشغيل', 'المنجز', 'المتبقي'],
+        'values': ['200', '90 ثانية', '5 ساعات', '1,200', 'الخط A', '800', '400'],
+        'stages': ['تخطيط العمليات', 'الإنتاج واللوجستيات', 'متابعة الدورة وSCADA'],
+        'keep': 'يراجع المسؤولون مخاطر التسليم ويعتمدون العمليات الجديدة.',
+        'titles': ['تنسيق الكمية بين أربعة فرق', 'تحديث الخطة حسب الكمية الجديدة',
+                   'جدول واحد للتخطيط والإنتاج', 'متابعة المبيعات لمواعيد التسليم',
+                   'فريق واحد للطلبات المتكررة', 'توزيع المهام عند تكرار الاستثناءات'],
+        'captions': ['ترسل المبيعات الكمية الجديدة، وتراجع الهندسة زمن التشغيل. يصدر التخطيط أمر العمل '
+                     'ويطلب من الإنتاج الكمية المنجزة لحساب المتبقي.',
+                     'تدخل الكمية وزمن التشغيل في الخطة. ما زال العامل يراجع التعليمات ويسجل الإنتاج '
+                     'يدويًا.',
+                     'تصل التعليمات المعتمدة إلى الخط وتُحدّث الكميات المنجزة الخطة تلقائيًا. وتحتفظ '
+                     'المبيعات والهندسة بمسؤولياتهما.',
+                     'تتابع المبيعات موعد التسليم من الجدول نفسه. وتراجع الهندسة زمن التشغيل عند تغيير '
+                     'ظروف العملية.',
+                     'يمكن لفريق واحد متابعة الطلبات ضمن القواعد المعتمدة. بعد إنتاج 800 قطعة من أصل '
+                     '1,200 تتبقى 400 قطعة في الخطة. ويعتمد المسؤولون العمليات الجديدة.',
+                     'لا تتيح التغييرات المتكررة لفرق العمل وقتًا لتسلّم مهام أخرى. تبقى البيانات متصلة '
+                     'وتحتفظ الفرق بمسؤولياتها.'],
+        'toggle': 'المقارنة عند كثرة الاستثناءات',
+        'scope': 'يقتصر العدّ على الفرق المعنية بهذا الطلب وعمليات النقل اليدوي بينها. وتبقى مراجعة تغييرات موعد التسليم والعمليات الجديدة من مسؤولية المختصين.',
+        'details': 'مقاطع العرض',
+        'links': ['تخطيط العمليات', 'الإنتاج واللوجستيات', 'CT وSCADA'],
+        'pilot': 'استفسار عن التجربة',
+        'full': 'خريطة الوظائف بالإنجليزية',
+        'direct': 'سير العمل',
+        'nojs': 'تتبادل أربعة فرق المعلومات يدويًا أربع مرات. عند ربط أوامر العمل بالإنتاج الفعلي يمكن '
+                'لفريق واحد متابعة الطلبات المتكررة. وقد تبقى الفرق الأربعة عند كثرة الاستثناءات.'}}

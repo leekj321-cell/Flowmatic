@@ -1,13 +1,13 @@
 {
-  "release": "2026.12.01-r1-product-home",
+  "release": "2026.12.14-r1-order-workflow",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.11.26-v28-product-film-quality-20261126-r2",
+  "base_release": "2026.12.01-r1-product-home",
   "locales": [
     "ko",
     "en",
     "ar"
   ],
-  "content_date": "2026-12-01",
+  "content_date": "2026-12-14",
   "homepage_sections": [
     "hero",
     "product",
@@ -21,5 +21,7 @@
     "logistics",
     "scada",
     "quality"
-  ]
+  ],
+  "workflow_example": "repeat-order",
+  "function_map": "/workflow-map/"
 }

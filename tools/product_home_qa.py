@@ -140,6 +140,18 @@ def static_checks():
             if lang == 'ko':
                 check('ko: no duplicate default caption over burned-in text',
                       not film.select('track[default]'))
+        flow = doc.select_one('#product #workflow')
+        check(f'{lang}: workflow navigation and location',
+              doc.select_one('nav a[href="#workflow"]') and flow is not None and
+              flow.find_previous(attrs={'role': 'tabpanel'}) is not None)
+        if flow:
+            map_link = flow.select_one('a[hreflang]')
+            target = {'ko': 'ko', 'en': 'en', 'ar': 'en&from=ar'}[lang]
+            check(f'{lang}: full map and pilot links', map_link is not None and
+                  map_link['href'] == '/workflow-map/?lang=' + target and
+                  flow.select_one('a[href="#contact"]') is not None)
+            check(f'{lang}: three relevant film chapters',
+                  [int(n['data-video-time']) for n in flow.select('[data-video-time]')] == [22, 74, 99])
         tabs = doc.select('[role=tab][data-feature]')
         check(f'{lang}: six feature controls', [t['data-feature'] for t in tabs] == list(FEATURES))
         panels = doc.select('[role=tabpanel]')
@@ -234,7 +246,7 @@ def serve(directory=ROOT):
                         break
                     output.write(block)
                     self.remaining -= len(block)
-            except (BrokenPipeError, ConnectionResetError):
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                 # Browsers cancel preceding video ranges after a new seek.
                 pass
 
@@ -370,6 +382,17 @@ def browser_checks(base, baseline_commit=''):
             page.emulate_media(reduced_motion='reduce')
             check(f'{lang}: reduced-motion scroll behavior', page.evaluate(
                 'getComputedStyle(document.documentElement).scrollBehavior') == 'auto')
+            def order_totals():
+                return [int(re.search(r'\d+', item).group()) for item in
+                        page.locator('#workflow .order-totals bdi').all_text_contents()]
+            for stage, totals in [(0, [4, 4]), (2, [0, 3]), (4, [0, 1])]:
+                page.locator(f'[data-order-step="{stage}"]').click()
+                check(f'{lang}: order step {stage}', order_totals() == totals)
+            exception = page.locator('#workflow input[type=checkbox]')
+            exception.check()
+            check(f'{lang}: automated handoffs can keep four teams', order_totals() == [0, 4])
+            exception.uncheck()
+            check(f'{lang}: order scenario reset', order_totals() == [0, 1])
             page.emulate_media(reduced_motion='no-preference')
             for fragment, expected in (('feature-fixture', 'fixture'), ('step-logistics', 'logistics')):
                 page.goto(base.rstrip('/') + f'/{lang}/#{fragment}', wait_until='networkidle')
@@ -425,6 +448,8 @@ def browser_checks(base, baseline_commit=''):
         fallback = nojs.new_page()
         for lang in LOCALES:
             fallback.goto(base.rstrip('/') + '/' + lang + '/', wait_until='domcontentloaded')
+            check(f'{lang}: order scenario readable without JavaScript',
+                  fallback.locator('#workflow .order-summary').is_visible())
             check(f'{lang}: six feature panels available without JavaScript',
                   fallback.locator('[role=tabpanel]:visible').count() == 6)
             check(f'{lang}: locale navigation without JavaScript',
