@@ -2058,13 +2058,13 @@ const lanePaths=[
   gates:[
    [3,'planning production',['Plant operations','생산운영'],'planning','plan mes cnc wip dispatch machineInstruction lotProgress'],
    [4,'sales planning production',['Order fulfilment','수주·생산운영'],'planning','orders demand'],
-   [5,'sales planning production engineering',['Integrated operations','통합운영'],'documents','route volume routingPlan improve']],
+   [5,'sales planning production engineering',['Repeat orders','반복 주문 관리'],'documents','route volume routingPlan improve']],
   texts:[
    ['Sales sends the order to engineering. Planning issues instructions, then asks production for progress.','영업이 수주를 전달하고 생산기술이 공정 시간을 회신합니다. 생산관리와 생산은 작업지시와 실적을 주고받습니다.'],
-   ['Order quantities, process times and changes flow into the schedule. Operators still report production.','수주량과 공정 시간이 일정에 반영됩니다. 작업자는 현장에서 지시를 확인하고 실적을 등록합니다.'],
+   ['The schedule takes in order quantities and cycle times automatically. Operators still report output.','수주량과 공정 시간이 일정에 자동 반영돼 재입력 시간이 줄어듭니다. 작업자는 실적을 등록합니다.'],
    ['The line receives work orders and returns output. Operations can take over routine scheduling.','작업지시와 실적이 자동으로 오갑니다. 생산팀이 계획 변경과 재공 확인을 함께 맡을 수 있습니다.'],
    ['Sales and production can track due dates in the same queue. Engineering still reviews process changes.','영업과 생산운영이 한 일정에서 납기와 진도를 관리합니다. 생산기술은 공정 변경을 검토합니다.'],
-   ['One team can manage repeat orders through completion. People approve unusual dates and new processes.','반복 수주부터 실적 반영까지 한 팀이 관리할 수 있습니다. 납기 예외와 신규 공정 승인은 담당자가 맡습니다.']],
+   ['Time saved on routine updates is available for delivery issues. A team with capacity can take on the remaining work.','실적 확인에 쓰던 시간을 납기 대응에 돌릴 수 있습니다. 여력이 충분하면 한 팀이 반복 주문을 맡을 수 있습니다.']],
   keep:['Unusual due dates and process releases','납기 예외 협의·신규 공정 승인']},
  {id:'supply',name:['Material supply','조달·공급'],owners:'planning buy materials logistics production',
   steps:'plan buy receive raw supply cnc',
@@ -2246,7 +2246,7 @@ function orgCheck(layout,model){
      return tr([name+' still requires a manual step. The teams keep separate responsibilities.',name+'에 수작업이 남아 관련 업무를 분리합니다.']);
    }
    const d=tr(desks[blocked.full].name);
-   return tr(['The receiving team has insufficient spare capacity for '+d.toLowerCase()+'. Separate coverage remains.',d+' 업무를 인수할 여력이 부족해 관련 행을 유지합니다.']);
+   return tr(['The receiving team has insufficient spare capacity for '+d.toLowerCase()+'. Separate coverage remains.',d+' 업무를 추가로 맡을 여력이 부족해 기존 분담을 유지합니다.']);
  }
  if(!state.guided&&state.mode!==pathMode(state.level)){
    const a=flow.links.filter(layout.auto).map(id=>edgeById[id]);
@@ -2273,7 +2273,7 @@ function orgNote(item,model){
 function orgDetails(d,model){
  const {flow,groups,auto}=d;
  const colTitle=tr(['Accountable team','원 담당 부서']),owns=tr(['Routine work at L','정형 업무 담당 · L'])+state.level;
- const heading=tr(['How work moves','부서별 업무 변화']);
+ const heading=tr(['Work behind the estimate','업무별 공수 산정 근거']);
  $('org-subtitle').innerHTML='<b>'+heading+'</b><span>'+tr(['Tasks, handoffs & remaining decisions','세부 업무·연결·담당자 판단'])+'</span>';
  const row=id=>{
     const it=laneItem(id),owner=it.from?it.from:id;
@@ -2315,7 +2315,7 @@ function orgHeader(){
  $('org').hidden=!active;
  mapPanel.classList.toggle('org-open',active);
  mapPanel.classList.toggle('org-settings',active&&o.options);
- $('org-switch').textContent=tr(['Teams','부서 통합']);
+ $('org-switch').textContent=tr(['Labor hours','인력 공수']);
  $('org-full').textContent=tr(['Full map','전체 기능맵']);
  $('org-switch').setAttribute('aria-pressed',String(active));
  $('org-full').setAttribute('aria-pressed',String(!o.show&&!filmState.open&&state.view==='process'));
@@ -2327,7 +2327,7 @@ function orgPlaybackButton(){
  const btn=$('org-run');
  btn.textContent=tr(orgState.playing?['Ⅱ  Pause','Ⅱ  일시정지']:['▶  L1 → L5','▶  L1 → L5']);
   if(orgState.paused&&!orgState.playing)btn.textContent=tr(['▶  Resume','▶  이어보기']);
- const s=tr(orgState.playing?['Pause team animation','부서 통합 일시정지']:orgState.paused?['Resume team animation','부서 통합 이어보기']:['Replay how teams combine from L1 to L5','L1부터 L5까지 부서 통합 재생']);
+ const s=tr(orgState.playing?['Pause the labor comparison','공수 변화 일시정지']:orgState.paused?['Resume the labor comparison','공수 변화 이어보기']:['Replay labor savings from L1 to L5','L1부터 L5까지 공수 변화 재생']);
  btn.title=s;btn.setAttribute('aria-label',s);
  btn.setAttribute('aria-pressed',String(orgState.playing));
 }
@@ -2341,21 +2341,35 @@ function orgDraw(model){
  orgPlaybackButton();
  const count=groups.length,base=flow.owners.length;
  const countText=(a,b)=>a===b?String(b):'<s>'+a+'</s> <i>→</i> '+b;
- const orgCount=count===base?tr([base+' teams',base+'개 부서']):'<s>'+tr([base+' teams',base+'개 부서'])+'</s> <i>→</i> '+tr([count+(count===1?' team':' teams'),count+'개 팀']);
- $('org-title').innerHTML='<span class="o-badge">L'+state.level+'</span> '+tr(['Routine work','업무 분담 예시'])+' <strong>'+orgCount+'</strong>';
+ // Time comes from the work ledger. A change in team assignment has no effect on it.
+ const scope=tr(['Path labor saved','구간 인력 공수 절감']);
+ const metric=(value)=>value===null?'—':pct(value);
+ const estimated=gain!==null && Math.abs(gain)>.0001;
+ const title=estimated?scope:tr(['Baseline labor','기준 인력 공수']);
+ const emphasis=gain===null?'—':estimated?metric(gain):'100%';
+ $('org-title').innerHTML='<span class="o-badge">L'+state.level+'</span><span>'+title+'</span><strong>'+emphasis+'</strong>';
+ const remaining=gain===null?null:100-gain;
+ const meter=$('org-hours');
+ meter.hidden=gain===null;
+ meter.style.setProperty('--work-left',clamp(remaining??100,0,100)+'%');
+ meter.dataset.saving=gain===null?'':String(+gain.toFixed(1));
  if(model.stages)$('levels').querySelectorAll('button[data-level]').forEach((button,k)=>{
    const mode=model.stages[k];
-   const n=groupModel(flow,{active:mode.active,baseline:model.baseline},k+1).groups.length;
-   const total=tr([n+(n===1?' team':' teams'),n+'개 팀']);
-   const note=document.createElement('span');note.className='o-next-count';note.textContent=total;
+   const projected=groupModel(flow,{active:mode.active,baseline:model.baseline},k+1);
+   const rate=metric(projected.gain);
+   const label=projected.gain===null?'—':Math.abs(projected.gain)<.0001?tr(['Base','기준']):rate;
+   const note=document.createElement('span');note.className='o-next-count';note.textContent=label;
    button.append(note);
-   button.title+=' · '+tr(flow.name)+' · '+total;
+   button.title+=' · '+tr(flow.name)+' · '+scope+' '+rate;
    button.setAttribute('aria-description',button.title);
  });
- $('org-figures').innerHTML='<span>'+tr(['Manual between teams','부서 간 수동 전달'])+' <b>'+countText(baseManual,manual)+tr(['','건'])+'</b></span>'+
-    '<span>'+tr(['Automated links','자동 연결'])+' <b>'+automated+' / '+flow.links.length+'</b></span>'+
-    (gain!==null?'<span>'+tr(['Path hours saved vs L1','L1 대비 구간 공수 절감'])+' <b>'+pct(gain)+'</b></span>':'');
- $('org-figures').title=tr(['Annual labor for the tasks and links on this path, counting each once. Manual handoffs count only transfers between separate rows.','표시된 흐름의 업무와 연결별 연간 공수를 중복 없이 한 번씩 합산합니다. 부서 간 수동 전달은 서로 다른 행 사이의 수동 연결만 셉니다.']);
+ const fraction=estimated?tr(['Remaining','남은 공수'])+' <b>'+metric(remaining)+'</b>':tr(['Annual estimate vs L1','L1 대비 연간 추정']);
+ $('org-figures').innerHTML='<span>'+fraction+'</span><span>'+tr(['Handoffs','수동 전달'])+' <b>'+countText(baseManual,manual)+tr(['','건'])+'</b></span>'+
+    '<span>'+tr(['Auto','자동 연결'])+' <b>'+automated+'/'+flow.links.length+'</b></span>';
+ $('org-figures').title=tr(['Each task and handoff contributes to annual labor once. Savings are measured against the same path at L1. Handoffs count manual transfers between teams.','같은 구간의 L1 연간 인력 공수와 비교한 추정치입니다. 각 업무와 정보 전달을 중복 없이 합산하며 수동 전달은 부서 사이의 전달만 셉니다.']);
+ const department=tr([count+(count===1?' team':' teams'),count+'개 조직']);
+ const roles=count===base?department:tr([base+' → '+department,base+'개 → '+department]);
+ $('org-roles').textContent=tr(['If capacity allows · ','여력에 따른 분담 예시 · '])+roles;
  $('org-message').textContent=orgCheck(d,model);
  $('org-key').innerHTML=orgLegend(false)+orgLegend(true);
  $('org-board').setAttribute('aria-label',tr(flow.name)+' · '+groups.map(r=>r.name).join(' / '));
@@ -2384,9 +2398,9 @@ function orgDraw(model){
  const oldLabels=groups.map((g,i)=>same?prior.titles[previous.groups.findIndex(k=>k.ids.includes(g.ids[0]))]??i:i);
  const animate=same&&!filmMotion.matches&&(count!==initial||rows.some((v,i)=>start[i]!==v));
  cancelAnimationFrame(o.animation);
- const then=performance.now();
+ const then=performance.now()+(animate&&count<initial ? 640 : 0);
  const motionFrame=now=>{
-   const t=animate?Math.min(1,(now-then)/760):1,fade=t*t*(3-2*t);
+   const t=animate?clamp((now-then)/760,0,1):1,fade=t*t*(3-2*t);
    const blend=(a,b)=>a+(b-a)*fade;
    o.frame={total:blend(initial,count),rows:rows.map((r,i)=>blend(start[i],r)),titles:groups.map((g,i)=>blend(oldLabels[i],i))};
    placeOrg(o.frame);

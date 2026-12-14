@@ -385,14 +385,29 @@ def browser_checks(base, baseline_commit=''):
             def order_totals():
                 return [int(re.search(r'\d+', item).group()) for item in
                         page.locator('#workflow .order-totals bdi').all_text_contents()]
-            for stage, totals in [(0, [4, 4]), (2, [0, 3]), (4, [0, 1])]:
+            def share_saved():
+                return float(page.locator('#order-hours').get_attribute('data-saved'))
+
+            scenarios = json.loads(page.locator('#order-strings').text_content())['savings']
+            for stage, totals, level in [(0, [4, 4], 1), (1, [1, 4], 2), (2, [0, 4], 5)]:
                 page.locator(f'[data-order-step="{stage}"]').click()
                 check(f'{lang}: order step {stage}', order_totals() == totals)
+                check(f'{lang}: labor from automation at L{level}',
+                      share_saved() == scenarios['mixed'][level-1])
+            full = share_saved()
+            share = page.locator('#workflow .order-share')
+            share.click()
+            check(f'{lang}: residual duties can move without additional savings',
+                  order_totals() == [0, 1] and share_saved() == full)
+            share.click()
+            check(f'{lang}: four teams can keep the same labor savings',
+                  order_totals() == [0, 4] and share_saved() == full)
             exception = page.locator('#workflow input[type=checkbox]')
             exception.check()
-            check(f'{lang}: automated handoffs can keep four teams', order_totals() == [0, 4])
+            check(f'{lang}: automated handoffs can keep four teams', order_totals() == [0, 4]
+                  and share_saved() == scenarios['volatile'][-1] and share.is_disabled())
             exception.uncheck()
-            check(f'{lang}: order scenario reset', order_totals() == [0, 1])
+            check(f'{lang}: order scenario reset', order_totals() == [0, 4] and share_saved() == full)
             page.emulate_media(reduced_motion='no-preference')
             for fragment, expected in (('feature-fixture', 'fixture'), ('step-logistics', 'logistics')):
                 page.goto(base.rstrip('/') + f'/{lang}/#{fragment}', wait_until='networkidle')
@@ -437,6 +452,22 @@ def browser_checks(base, baseline_commit=''):
             for route in ('nc', 'ct', 'platform', 'work-standard'):
                 response = context.request.get(base.rstrip('/') + f'/{lang}/{route}/')
                 check(f'{lang}: {route} proof route served', response.ok and '<html' in response.text().lower())
+        # Derive the homepage data from the same labor ledger as the expandable map.
+        page.emulate_media(reduced_motion='reduce')
+        page.set_viewport_size({'width': 390, 'height': 844})
+        page.goto(base.rstrip('/') + '/workflow-map/?lang=ko', wait_until='domcontentloaded')
+        page.locator('#org-title').wait_for()
+        for profile, expected_rates in scenarios.items():
+            rates = page.evaluate("""profile => [1,2,3,4,5].map(level => {
+              const model = compare(level, pathMode(level), profile)
+              const path = groupModel(lanePaths[0], model, level)
+              return Number(path.gain.toFixed(1))
+            })""", profile)
+            check(f'{profile}: homepage and map labor rates agree', rates == expected_rates, rates)
+        for level, expected_rate in enumerate(scenarios['mixed'], start=1):
+            page.locator(f'#levels [data-level="{level}"]').click()
+            check(f'L{level}: selected order path uses the same rate',
+                  float(page.locator('#org-hours').get_attribute('data-saving')) == expected_rate)
         provenance = json.loads((ROOT / 'media/product-20261201/provenance.json').read_text(encoding='utf-8'))
         for key in ('overview_ko', 'overview_en'):
             source = provenance['sources'][key]

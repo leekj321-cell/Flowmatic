@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from content.product_home import COPY, RELEASE, ORDER_FLOW
+from content.product_home import COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
 from content.product_tour import COPY as TOUR_COPY, MEDIA, MOVIE
 
 FEATURE_IDS = ('process', 'nc', 'fixture', 'logistics', 'scada', 'quality')
@@ -27,12 +27,12 @@ def arrow():
 
 
 def order_example(lang):
-    copy = ORDER_FLOW[lang]
+    copy = dict(ORDER_FLOW[lang], savings=ORDER_SAVINGS)
     labels = json.dumps(copy, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     tabs = ''.join(
-        f'<button type="button" data-order-step="{step}" aria-controls="order-flow-diagram order-story" '
+        f'<button type="button" data-order-step="{step}" aria-controls="order-flow-diagram order-story order-hours" '
         f'aria-pressed="{"true" if not i else "false"}"><bdi class="tab-index">0{i+1}</bdi>{e(label)}</button>'
-        for i, (step, label) in enumerate(zip((0, 2, 4), copy['tabs'])))
+        for i, (step, label) in enumerate(zip((0, 1, 2), copy['tabs'])))
     scenes = ''.join(
         f'<button type="button" data-video-time="{sec}" class="text-link">'
         f'<bdi>{sec // 60:02}:{sec % 60:02}</bdi> {e(label)}</button>'
@@ -46,16 +46,22 @@ def order_example(lang):
 <article class="feature-workspace order-board" hidden>
 <div class="order-control"><div class="order-options" role="group" aria-label="{e(copy['select'])}">{tabs}</div>
 <button type="button" class="order-play"></button></div>
+<div class="order-hours" id="order-hours" role="group" aria-label="{e(copy['scale'])}">
+<div class="order-pair"><div><span></span><bdi></bdi></div><div><span></span><bdi></bdi></div></div>
+<div class="order-bar" aria-hidden="true"><i></i></div></div>
+<div id="order-story" aria-live="off" aria-atomic="true"></div>
 <div class="order-metrics">
-<div class="order-totals"><div>{e(copy['counts'][0])}<bdi></bdi></div><div>{e(copy['counts'][1])}<bdi></bdi></div></div>
 <div class="order-legend"><span><i></i>{e(copy['key'][0])}</span><span><i></i>{e(copy['key'][1])}</span></div>
+<div class="order-totals"><div>{e(copy['counts'][0])}<bdi></bdi></div><div>{e(copy['counts'][1])}<bdi></bdi></div></div>
 </div>
 <figure class="order-frame"><svg id="order-flow-diagram" role="img" aria-labelledby="order-narration" xmlns="http://www.w3.org/2000/svg"></svg>
 <figcaption class="order-description" id="order-narration"></figcaption></figure>
-<div class="order-annotation"><div id="order-story" aria-live="off" aria-atomic="true"><h3></h3><p></p></div>
+<div class="order-annotation">
+<button type="button" class="text-link order-share" aria-controls="order-flow-diagram order-story" aria-pressed="false">{e(copy['combine'])}</button>
 <label class="order-alternative"><input type="checkbox" autocomplete="off"><span>{e(copy['toggle'])}</span></label></div>
 </article>
-<p class="order-boundary">{e(copy['scope'])}</p>
+<div class="order-foot"><p class="order-boundary">{e(copy['scope'])}</p>
+<details class="order-basis"><summary>{e(copy['basis'])}</summary><p>{e(copy['method'])}</p><p>{e(copy['limit'])}</p></details></div>
 <div class="order-evidence">
 <div class="order-reel" hidden><span>{e(copy['details'])}</span>{scenes}</div>
 <div class="order-next"><a class="text-link" href="/workflow-map/?lang={full}" hreflang="{'ko' if lang=='ko' else 'en'}">{e(copy['full'])} {arrow()}</a>
@@ -196,7 +202,7 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.01-r1-product-home',
+        'base_release': '2026.12.14-r1-order-workflow',
         'locales': list(COPY), 'content_date': '2026-12-14',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),

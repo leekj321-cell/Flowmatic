@@ -2063,3 +2063,40 @@ body .topbar .topbar-inner{min-height:61px}
 #map-contact{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;font-weight:700}
 @media(max-width:1210px){body .topbar-inner .topnav{display:none}body .topbar-inner #language{margin-left:auto}}
 @media(max-width:535px){body .topbar #page-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}body .topbar .topbar-inner{gap:4px;min-height:58px}body .topbar-inner #language{margin-left:auto;font-size:11px;padding:6px 4px;min-width:0}}
+
+/* Show the labor change before the example distribution of responsibilities. */
+#org #org-caption {gap:7px 18px;align-items:center}
+#org #org-title{gap:8px;line-height:1.25;font-size:15px}
+#org #org-title strong{font-size:24px;font-variant-numeric:tabular-nums}
+#org #org-hours{order:3;height:8px;flex:1 0 100%;min-width:0;background:var(--lime);overflow:hidden;border-radius:2px}
+#org-hours i{display:block;height:100%;background:#6daee9;width:var(--work-left);border-inline-end:2px solid #142536}
+#org #org-figures {gap:5px 14px;font-size:12.5px}
+#org #org-figures b {color:#f0f6ff;font-size:13px;margin:0}
+#org #org-figures span:first-child b {color:#9ad1ff}
+#org #org-roles {display:block;color:#acc7da;font-size:12px;margin-top:3px;line-height:1.45;font-weight:500}
+#org #org-message {word-break:keep-all}
+#org .org-recap>div:first-child {min-width:0}
+#factory .org-open .level-control .o-next-count{font-size:12px;letter-spacing:-.02em}
+@media (prefers-reduced-motion:no-preference){#org-hours i{transition:width .52s ease-in-out}}
+@media(max-width:820px){
+ #org #org-caption{gap:6px 10px;padding:9px 10px}
+ #org #org-title{font-size:14px;gap:6px}
+ #org #org-title strong{font-size:21px}
+ #org #org-figures{font-size:12px;gap:4px 11px}
+ #org #org-figures b {font-size:12px}
+ #org #org-hours{height:7px}
+}
+@media(max-width:520px){
+ #org #org-caption{padding:8px}
+ #org #org-figures{font-size:11.5px;gap:4px 9px}
+ #org #org-figures span:first-child{flex-basis:100%}
+ #org #org-roles {font-size:11.5px}
+ #factory .org-open .level-control .o-next-count{font-size:11.5px}
+}
+@media(max-width:368px){
+ #org #org-title{gap:4px;font-size:12px}
+ #org #org-title strong {font-size:18px}
+ #org #org-figures{font-size:11px;gap:4px 8px}
+ #org #org-figures b {font-size:11.5px}
+ #factory .org-open .level-control .o-next-count{font-size:10.5px}
+}

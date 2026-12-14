@@ -4,7 +4,7 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.14-r1-order-workflow"
+RELEASE = "2026.12.14-r2-labor-hours"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
@@ -340,45 +340,59 @@ COPY = {
 }
 
 
-# A modeled repeat order. The approval and exception boundaries travel with every locale.
-ORDER_FLOW = {'ko': {'badge': 'TARGET · 반복 주문 연동 예시',
-        'heading': '주문량 변경에 따른 생산계획과 업무 분담',
-        'lead': '주문량이 1,000개에서 1,200개로 늘면 개당 90초 기준으로 가공 시간이 5시간 더 필요합니다.',
-        'tabs': ['부서별 전달', '계획·실적 연동', '통합 운영'],
+# Annual order-path reductions from groupModel(lanePaths[0]) for guided L1 through L5.
+# The browser regression compares the homepage to the map's live calculation.
+ORDER_SAVINGS = {'mixed': [0, 45.5, 72.3, 74.0, 75.7], 'volatile': [0, 44.6, 64.6, 67.4, 70.1]}
+
+ORDER_FLOW = {'ko': {'badge': 'TARGET · 다품종 가공 · 연간 추정',
+        'heading': '수주·생산 인력 공수 절감',
+        'lead': 'Flowmatic이 주문과 생산계획, 실적을 연결해 수량을 다시 입력하고 대조하는 시간을 줄입니다.',
+        'tabs': ['도입 전', '계획 연동', '현장 연동'],
         'play': '재생',
         'pause': '일시정지',
         'again': '다시 보기',
         'select': '진행 단계',
-        'counts': ['부서 간 수동 전달', '담당 조직'],
+        'counts': ['수동 전달', '담당 조직'],
         'units': ['회', '곳'],
-        'key': ['수동 전달', '자동 연동'],
-        'teams': ['영업', '생산관리', '생산', '생산기술', '생산운영', '수주·생산운영', '통합운영'],
+        'key': ['수동', '자동'],
+        'teams': ['영업', '생산관리', '생산', '생산기술', '생산운영', '수주·생산운영', '반복 주문 관리'],
         'names': ['주문 변경', '표준시간', '생산계획', '작업지시', '가공·조립', '생산 실적', '남은 수량'],
-        'values': ['+200개', '90초/개', '+5시간', '1,200개', 'A라인', '800개', '400개'],
+        'values': ['+200개', '90초/개', '가공 +5시간', '1,200개', 'A라인', '800개', '400개'],
         'stages': ['공정 설계 · 표준시간', '생산·물류 · 일정 검토', 'CT·SCADA · 현장 확인'],
         'keep': '납기를 맞추기 어렵거나 새로운 공정이 필요하면 담당자가 판단합니다.',
-        'titles': ['네 부서의 수량 확인과 작업 지시', '주문량과 표준시간을 반영한 계획 변경', '생산관리와 생산의 일정 통합', '영업과 생산운영의 납기 관리',
-                   '한 팀의 반복 주문 관리', '예외가 잦을 때의 업무 분담'],
-        'captions': ['영업이 변경 수량을 알리면 생산기술이 가공 시간을 확인합니다. 생산관리는 작업을 지시하고 생산팀의 실적을 받아 잔량을 계산합니다.',
-                     '변경된 수량과 표준시간으로 필요한 가공 시간을 다시 계산합니다. 생산팀은 작업지시를 확인하고 실적을 입력합니다.',
-                     '승인한 작업지시가 현장에 전달되고 생산 실적이 계획에 반영됩니다. 영업과 생산기술은 각각 납기와 공정 기준을 관리합니다.',
-                     '영업도 같은 일정에서 생산 진도를 확인합니다. 공정이 달라지면 생산기술이 표준시간을 다시 검토합니다.',
-                     '승인된 기준 안에서 한 팀이 주문과 실적을 관리합니다. 1,200개 중 800개를 가공하면 남은 400개가 생산계획에 반영됩니다.',
-                     '작업지시와 실적은 자동으로 오갑니다. 납기 변경과 비표준 작업이 잦아 업무를 넘겨받을 여력이 부족하면 네 부서가 각자 맡은 일을 유지합니다.'],
-        'toggle': '예외 업무가 많을 때 비교',
-        'scope': '이 주문에서 부서 간 수동 전달과 담당 조직만 셉니다. 시스템을 연동해도 납기 변경과 새 공정은 담당자가 검토합니다.',
+        'captions': ['주문량이 200개 늘면 담당자가 가공 시간을 다시 계산하고, 생산 실적을 받아 남은 수량을 확인합니다.',
+                     'Flowmatic이 변경 수량과 표준시간으로 생산계획을 갱신합니다. 담당자는 추가 가공 5시간이 납기에 미칠 영향을 검토합니다.',
+                     '1,200개 중 800개를 가공하면 잔량 400개가 계획에 자동 반영됩니다. 담당자는 납기가 촉박한 주문을 먼저 검토합니다.',
+                     '확보한 시간으로 생산팀이 반복 주문의 일정과 실적을 함께 관리할 수 있습니다.',
+                     '영업과 생산이 같은 일정에서 진행 상황을 확인하면, 납기 조정이 필요한 주문에 집중할 수 있습니다.',
+                     '확보한 시간을 납기 조정과 공정 개선에 쓸 수 있습니다. 여력이 충분하면 한 팀이 반복 주문을 맡을 수도 있습니다.',
+                     '변경과 예외가 잦아도 실적 집계 시간은 줄어듭니다. 네 부서는 기존 역할을 유지하며 납기와 공정 변경에 대응합니다.'],
+        'toggle': '예외가 잦은 경우',
+        'scope': '같은 생산량을 기준으로 수주·생산 구간의 연간 인력 공수를 비교했습니다. 현장 연동은 작업지시와 실적, 가공셀 자동화를 가정합니다.',
         'details': '관련 실행 영상',
         'links': ['공정 설계', '생산·물류', 'CT·SCADA'],
         'pilot': '파일럿 문의',
         'full': '전체 기능맵 보기',
         'direct': '업무 흐름',
-        'nojs': '네 부서가 수동으로 주고받는 정보는 네 건입니다. 작업지시와 실적이 연동되면 반복 주문을 한 팀이 관리할 수 있습니다. 예외가 잦으면 네 부서가 그대로 '
-                '담당합니다.'},
- 'en': {'badge': 'TARGET · Illustrative workflow',
-        'heading': 'Production planning after an order change',
-        'lead': 'An order grows from 1,000 to 1,200 parts. At 90 seconds per part, the line needs five '
-                'more hours of machining.',
-        'tabs': ['Team handoffs', 'Linked records', 'One workflow'],
+        'nojs': '다품종 가공 예시에서 도입 전 수주·생산 공수를 100%로 보면 계획 연동 후 54.5%, 현장 연동 후 24.3%가 남습니다. 줄어든 공수는 75.7%입니다. 남은 '
+                '업무를 함께 맡을지는 현장의 여력에 따라 정합니다.',
+        'baseline': '도입 전 공수',
+        'remaining': '남은 공수',
+        'saving': '공수 절감률',
+        'potential': '현장 연동 시 예상 절감률',
+        'scale': '도입 전 연간 인력 공수 기준',
+        'combine': '남은 업무 분담 예시',
+        'separate': '기존 분담으로 보기',
+        'basis': '공수 산정 기준',
+        'method': '수주 접수부터 잔량 갱신까지 각 업무와 정보 전달에 드는 시간에 연간 횟수를 곱해 합산했습니다. 생산계획과 잔량 갱신에 쓰이는 같은 업무는 한 번만 셉니다. '
+                  '기능맵의 L1·L2·L5를 비교하며, 예외가 잦은 경우에는 해당 조건의 도입 전 공수를 기준으로 합니다.',
+        'limit': '추가 물량 200개를 가공하는 데는 개당 90초, 총 5시간이 필요합니다. 절감률은 자동화로 줄어든 인력 공수를 나타냅니다. 남은 업무를 함께 맡을지는 현장 여력에 '
+                 '따라 정합니다.'},
+ 'en': {'badge': 'TARGET · Annual estimate for mixed-model machining',
+        'heading': 'Labor hours saved from order to production',
+        'lead': 'Flowmatic connects orders, schedules and production records so staff spend less time '
+                're-entering and checking quantities.',
+        'tabs': ['Before', 'Planning', 'Shop floor'],
         'play': 'Play',
         'pause': 'Pause',
         'again': 'Replay',
@@ -386,78 +400,111 @@ ORDER_FLOW = {'ko': {'badge': 'TARGET · 반복 주문 연동 예시',
         'counts': ['Manual handoffs', 'Teams involved'],
         'units': ['', ''],
         'key': ['Manual', 'Automatic'],
-        'teams': ['Sales', 'Planning', 'Shop floor', 'Process|eng.', 'Operations', 'Fulfillment',
-                  'One team'],
+        'teams': ['Sales',
+                  'Planning',
+                  'Shop floor',
+                  'Process|eng.',
+                  'Operations',
+                  'Fulfillment',
+                  'Repeat orders'],
         'names': ['Change', 'Cycle', 'Plan', 'Release', 'Machine', 'Output', 'Balance'],
         'values': ['+200', '90 s/part', '+5 h', '1,200', 'Line A', '800', '400'],
         'stages': ['Process planning', 'Production and flow', 'Cycle tracking · SCADA'],
         'keep': 'People handle delivery exceptions and approve new processes.',
-        'titles': ['Manual coordination across four teams', 'Revised workload in the schedule',
-                   'One schedule for planning and production', 'Delivery tracking with sales',
-                   'One team for repeat orders', 'Frequent exceptions across four teams'],
-        'captions': ['Sales sends the change to engineering for a cycle-time check. Planning issues the '
-                     'work order, then collects output from the shop floor to update the balance.',
-                     'The revised quantity and cycle time update the planned workload. Operators still '
-                     'check work orders and enter output.',
-                     'Approved work orders reach the line and output updates the schedule automatically. '
-                     'Sales and engineering retain responsibility for delivery dates and process '
-                     'standards.',
-                     'Sales tracks delivery dates against the production schedule. Engineering reviews '
-                     'cycle times after a process change.',
-                     'One team can manage the order within approved limits. Once 800 of the 1,200 parts '
-                     'are complete, the plan shows 400 remaining.',
-                     'Work orders and output still sync. Frequent changes can leave no capacity to take '
-                     'on additional duties, so all four teams keep their roles.'],
-        'toggle': 'Compare frequent exceptions',
-        'scope': 'Counts cover manual handoffs between teams and the teams handling this order. '
-                 'People still review delivery changes and new processes.',
+        'captions': ['An order increases by 200 parts. Staff recalculate machine time, collect output figures '
+                     'and update the balance by hand.',
+                     'Flowmatic updates the plan using the new quantity and cycle time. The planner checks how '
+                     'five extra machine hours affect the delivery date.',
+                     'Once the line reports 800 of 1,200 parts complete, the plan shows 400 remaining. '
+                     'Planners can focus on orders at risk of delay.',
+                     'With time freed up, production staff can handle routine scheduling and progress updates '
+                     'together.',
+                     'Sales and production can use the same schedule to focus on orders that need a revised '
+                     'delivery date.',
+                     'Staff can spend more time resolving delivery risks and improving processes. A team with '
+                     'capacity can also manage repeat orders.',
+                     'Reporting takes less time even with frequent exceptions. All four teams keep their roles '
+                     'and handle changes to dates and processes.'],
+        'toggle': 'Frequent exceptions',
+        'scope': 'Estimated annual labor hours from order to production at the same output. The final stage '
+                 'assumes linked work orders, automatic reporting and machining cell automation.',
         'details': 'Product video',
         'links': ['Process planning', 'Production and flow', 'CT and SCADA'],
         'pilot': 'Pilot inquiry',
         'full': 'Full function map',
         'direct': 'Workflow',
-        'nojs': 'Four teams make four manual handoffs. Linking approved work orders and output allows '
-                'one team to manage routine orders. Frequent exceptions can keep all four teams '
-                'involved.'},
- 'ar': {'badge': 'TARGET · مثال افتراضي لسير العمل',
-        'heading': 'خطة الإنتاج وتوزيع المهام عند تغيّر الطلب',
-        'lead': 'ارتفع الطلب من 1,000 إلى 1,200 قطعة. عند 90 ثانية لكل قطعة، يتطلب التشغيل خمس ساعات '
-                'إضافية.',
-        'tabs': ['تسليم يدوي', 'ربط البيانات', 'تشغيل موحّد'],
+        'nojs': 'For mixed-model machining, linking planning leaves 54.5% of the original labor hours. Linking '
+                'the shop floor leaves 24.3%, a saving of 75.7%. Teams can share the remaining work if '
+                'capacity allows.',
+        'baseline': 'Baseline hours',
+        'remaining': 'Hours needed',
+        'saving': 'Hours saved',
+        'potential': 'Projected savings',
+        'scale': 'Share of baseline annual labor hours',
+        'combine': 'Show shared work',
+        'separate': 'Show original roles',
+        'basis': 'How savings are estimated',
+        'method': 'Each task and handoff is counted once, using staff time per event and its annual frequency. '
+                  'Scheduling and balance updates share one planning task. The three views correspond to L1, '
+                  'L2 and L5 on the map. The frequent-exceptions scenario uses its own baseline.',
+        'limit': 'The extra 200 parts still require five machine hours at 90 seconds per part. Savings come '
+                 'from automation. Teams can share the remaining tasks if capacity allows.'},
+ 'ar': {'badge': 'TARGET · محاكاة تشغيل منتجات متنوعة',
+        'heading': 'توفير ساعات العمل من الطلب إلى الإنتاج',
+        'lead': 'يربط Flowmatic الطلبات بخطة الإنتاج وبيانات الإنجاز، فتقلّ الحاجة إلى إعادة إدخال الكميات '
+                'ومطابقتها يدويًا.',
+        'tabs': ['قبل الربط', 'ربط التخطيط', 'ربط الإنتاج'],
         'play': 'تشغيل',
         'pause': 'إيقاف مؤقت',
         'again': 'إعادة العرض',
         'select': 'المرحلة',
-        'counts': ['النقل اليدوي بين الفرق', 'الفرق المشاركة'],
+        'counts': ['النقل اليدوي', 'الفرق المعنية'],
         'units': ['', ''],
         'key': ['يدوي', 'آلي'],
-        'teams': ['المبيعات', 'التخطيط', 'الإنتاج', 'هندسة|الإنتاج', 'العمليات', 'تنفيذ الطلب',
-                  'فريق موحّد'],
+        'teams': ['المبيعات',
+                  'التخطيط',
+                  'الإنتاج',
+                  'هندسة|الإنتاج',
+                  'العمليات',
+                  'تنفيذ الطلب',
+                  'الطلبات المتكررة'],
         'names': ['الزيادة', 'الدورة', 'الخطة', 'أمر العمل', 'التشغيل', 'المنجز', 'المتبقي'],
         'values': ['200', '90 ثانية', '5 ساعات', '1,200', 'الخط A', '800', '400'],
         'stages': ['تخطيط العمليات', 'الإنتاج واللوجستيات', 'متابعة الدورة وSCADA'],
         'keep': 'يراجع المسؤولون مخاطر التسليم ويعتمدون العمليات الجديدة.',
-        'titles': ['تنسيق الكمية بين أربعة فرق', 'تحديث الخطة حسب الكمية الجديدة',
-                   'جدول واحد للتخطيط والإنتاج', 'متابعة المبيعات لمواعيد التسليم',
-                   'فريق واحد للطلبات المتكررة', 'توزيع المهام عند تكرار الاستثناءات'],
-        'captions': ['ترسل المبيعات الكمية الجديدة، وتراجع الهندسة زمن التشغيل. يصدر التخطيط أمر العمل '
-                     'ويطلب من الإنتاج الكمية المنجزة لحساب المتبقي.',
-                     'تدخل الكمية وزمن التشغيل في الخطة. ما زال العامل يراجع التعليمات ويسجل الإنتاج '
-                     'يدويًا.',
-                     'تصل التعليمات المعتمدة إلى الخط وتُحدّث الكميات المنجزة الخطة تلقائيًا. وتحتفظ '
-                     'المبيعات والهندسة بمسؤولياتهما.',
-                     'تتابع المبيعات موعد التسليم من الجدول نفسه. وتراجع الهندسة زمن التشغيل عند تغيير '
-                     'ظروف العملية.',
-                     'يمكن لفريق واحد متابعة الطلبات ضمن القواعد المعتمدة. بعد إنتاج 800 قطعة من أصل '
-                     '1,200 تتبقى 400 قطعة في الخطة. ويعتمد المسؤولون العمليات الجديدة.',
-                     'لا تتيح التغييرات المتكررة لفرق العمل وقتًا لتسلّم مهام أخرى. تبقى البيانات متصلة '
-                     'وتحتفظ الفرق بمسؤولياتها.'],
-        'toggle': 'المقارنة عند كثرة الاستثناءات',
-        'scope': 'يقتصر العدّ على الفرق المعنية بهذا الطلب وعمليات النقل اليدوي بينها. وتبقى مراجعة تغييرات موعد التسليم والعمليات الجديدة من مسؤولية المختصين.',
+        'captions': ['يزداد الطلب بمقدار 200 قطعة. يعيد الموظفون حساب وقت التشغيل ويتابعون الكميات المنتجة '
+                     'لتحديث الكمية المتبقية يدويًا.',
+                     'يحدّث Flowmatic الخطة بحسب الكمية الجديدة وزمن الدورة. يراجع مسؤول التخطيط أثر ساعات '
+                     'التشغيل الخمس الإضافية في موعد التسليم.',
+                     'عند إنجاز 800 قطعة من أصل 1,200، تُحدّث الخطة تلقائيًا لتبيّن أن المتبقي 400 قطعة. يتفرغ '
+                     'المسؤولون للطلبات المعرّضة للتأخير.',
+                     'يتيح الوقت المتاح لفريق الإنتاج إدارة جدول الطلبات المتكررة ومتابعة الإنجاز معًا.',
+                     'يتابع فريقا المبيعات والإنتاج جدولًا مشتركًا للتركيز على الطلبات التي تتطلب تعديل موعد '
+                     'التسليم.',
+                     'يمكن تخصيص الوقت المتاح لمعالجة مخاطر التأخير وتحسين العمليات. ويمكن لفريق واحد متابعة '
+                     'الطلبات المتكررة إذا سمحت قدرته بذلك.',
+                     'يقل وقت تسجيل الإنتاج حتى مع كثرة الاستثناءات. تحتفظ الفرق الأربعة بأدوارها وتعالج '
+                     'التغييرات في المواعيد والعمليات.'],
+        'toggle': 'عند تكرار الاستثناءات',
+        'scope': 'تقدير سنوي لساعات عمل الموظفين من الطلب حتى الإنتاج مع ثبات الكمية. تفترض المرحلة الأخيرة '
+                 'ربط أوامر العمل وتسجيل الإنجاز تلقائيًا وأتمتة خلية التشغيل.',
         'details': 'مقاطع العرض',
         'links': ['تخطيط العمليات', 'الإنتاج واللوجستيات', 'CT وSCADA'],
         'pilot': 'استفسار عن التجربة',
         'full': 'خريطة الوظائف بالإنجليزية',
         'direct': 'سير العمل',
-        'nojs': 'تتبادل أربعة فرق المعلومات يدويًا أربع مرات. عند ربط أوامر العمل بالإنتاج الفعلي يمكن '
-                'لفريق واحد متابعة الطلبات المتكررة. وقد تبقى الفرق الأربعة عند كثرة الاستثناءات.'}}
+        'nojs': 'في محاكاة التشغيل المتنوع تنخفض ساعات العمل المطلوبة إلى 54.5% بعد ربط التخطيط ثم إلى 24.3% '
+                'بعد ربط الإنتاج، بتوفير قدره 75.7%. يمكن جمع المهام المتبقية إذا توفرت القدرة على استيعابها.',
+        'baseline': 'الساعات الأساسية',
+        'remaining': 'الساعات المطلوبة',
+        'saving': 'الساعات الموفرة',
+        'potential': 'التوفير مع ربط الإنتاج',
+        'scale': 'مقارنة بساعات العمل السنوية قبل الربط',
+        'combine': 'مثال لتجميع المهام',
+        'separate': 'عرض التوزيع الأصلي',
+        'basis': 'أساس حساب التوفير',
+        'method': 'يُضرب وقت كل مهمة أو عملية نقل للمعلومات في عدد مرات تكرارها سنويًا. تُحسب الجدولة وتحديث '
+                  'الكمية المتبقية كمهمة تخطيط واحدة. تقابل المراحل المستويات L1 وL2 وL5 في الخريطة. وتُقارن '
+                  'حالة كثرة الاستثناءات بخط أساس خاص بها.',
+        'limit': 'يظل إنتاج 200 قطعة إضافية بمعدل 90 ثانية للقطعة بحاجة إلى خمس ساعات تشغيل للآلة. توفر '
+                 'الأتمتة وقت الموظفين، ويمكن توزيع المهام المتبقية وفق الوقت المتاح لكل فريق.'}}

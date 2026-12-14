@@ -1,4 +1,4 @@
-/* One order, shown at five degrees of integration. No scroll capture. */
+/* One order, three levels of integration and optional reassignment. No scroll capture. */
 (() => {
 'use strict';
 // All diagram coordinates are in CSS pixels. Each box follows its original task index.
@@ -111,61 +111,81 @@ const checkbox = find('.order-alternative input');
 const choices = Array.from(root.querySelectorAll('[data-order-step]'));
 const counts = root.querySelectorAll('.order-totals bdi');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// The three tabs change the technology in the scenario. Frames 3 to 5 only
+// redistribute the residual work. They never reduce the labor estimate.
+const share = find('.order-share');
+const pair = find('.order-pair');
+const bar = find('.order-bar');
+const metrics = Array.from(pair.children);
 const base = [0,3,1,1,2,2,1];
-const teamIds = [[0,1,2,3],[0,1,2,3],[0,4,3],[5,3],[6]];
-const lanes = [base,base,[0,2,1,1,1,1,1],[0,1,0,0,0,0,0],[0,0,0,0,0,0,0]];
-const timeline = [0,3300,5500,8650,11200];
-function model(i, capacityLimited) {
-  const group = capacityLimited ? 0 : i;
-  const rows = lanes[group];
-  const auto = i === 1 ? [1,1,1,0,0,1] : Array(6).fill(Number(i>1));
-  const steps = i === 1 ? [0,1,1,1,0,0,1] : Array(7).fill(Number(i>1));
-  const manual = auto.filter((linked,j)=> !linked && rows[j] !== rows[j+1]).length;
-  return { rows, auto, steps, manual, groups: teamIds[group] };
+const groups = [[0,1,2,3],[0,4,3],[5,3],[6]];
+const lanes = [base,[0,2,1,1,1,1,1],[0,1,0,0,0,0,0],[0,0,0,0,0,0,0]];
+const timeline = [0,3800,7850,12400,14500,17000];
+const last = timeline.length-1;
+function model(i, exceptions) {
+  const phase=Math.min(i,2);
+  const group=exceptions ? 0 : Math.max(0,i-2);
+  const rows=lanes[group];
+  const auto=phase===1 ? [1,1,1,0,0,1] : Array(6).fill(Number(phase===2));
+  const steps=phase===1 ? [0,1,1,1,0,0,1] : Array(7).fill(Number(phase===2));
+  const manual=auto.filter((linked,j)=> !linked && rows[j]!==rows[j+1]).length;
+  const rates=copy.savings[exceptions?'volatile':'mixed'];
+  const saving=rates[[0,1,4][phase]];
+  return {rows,auto,steps,manual,groups:groups[group],phase,saving,goal:rates[4]};
 }
-// Reserve space for the longest caption in the current language.
-const caption = document.createElement('div');
-caption.append(...Array.from(story.children));
+// Keep the diagram in place while switching among captions of different lengths.
+const caption = document.createElement('p');
 story.append(caption);
-copy.titles.forEach((title,i)=>{
-  const ghost=caption.cloneNode(true);
+copy.captions.forEach(text=>{
+  const ghost=document.createElement('p');
   ghost.className='order-measure';
   ghost.setAttribute('aria-hidden','true');
-  ghost.firstChild.textContent=title;
-  ghost.lastChild.textContent=copy.captions[i];
+  ghost.textContent=text;
   story.append(ghost);
 });
 let step=0, limit=false, running=!reduced.matches, visible=false;
 let elapsed=0, prev=null, job=0, transition=null, width=0;
 let current=model(0,false);
 const inView = () => visible && !document.hidden;
-const duration = 940;
+const duration = 920;
+const terminal = () => limit ? 2 : last;
 function draw(from=current,t=1) {
+  if(!width)return;
   const scene=diagram(width,lang,copy,current,from,t);
   graph.setAttribute('viewBox','0 0 '+width+' '+scene.H);
   graph.style.height=scene.H+'px';
   graph.innerHTML=scene.body;
 }
 function status() {
-  const name=running?copy.pause:step===4?copy.again:copy.play;
-  const icon=running?'<path d="M4 3h4v14H4zm8 0h4v14h-4z"/>':step===4?
+  const name=running?copy.pause:step===terminal()?copy.again:copy.play;
+  const icon=running?'<path d="M4 3h4v14H4zm8 0h4v14h-4z"/>':step===terminal()?
     '<path fill="none" stroke="currentColor" stroke-width="1.9" d="M4 8a6.6 6.6 0 1 1 .7 6M4 2v6h6"/>':'<path d="M5 2L18 10L5 18Z"/>';
   play.innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">'+icon+'</svg><span></span>';
   play.lastChild.textContent=name;
   play.title=name;
   play.setAttribute('aria-label',name);
-  caption.setAttribute('aria-live',running?'off':'polite');
+  story.setAttribute('aria-live',running?'off':'polite');
 }
 function describe() {
-  const n=limit && step>=2 ? 5 : step;
-  const selected=step===0?0:step<=2?1:2;
-  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
+  const {phase,saving,goal}=current;
+  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===phase)));
   status();
-  caption.firstChild.textContent=copy.titles[n];
-  caption.lastChild.textContent=copy.captions[n];
+  const before=phase===0;
+  const rate=value=>Number(value.toFixed(1))+'%';
+  metrics[0].firstChild.textContent=before?copy.baseline:copy.remaining;
+  metrics[0].lastChild.textContent=rate(100-saving);
+  metrics[1].firstChild.textContent=before?copy.potential:copy.saving;
+  metrics[1].lastChild.textContent=rate(before?goal:saving);
+  bar.dataset.before=String(before);
+  bar.style.setProperty('--remain',rate(100-saving));
+  bar.style.setProperty('--after',rate(100-goal));
+  find('#order-hours').dataset.saved=String(saving);
+  share.disabled=limit;
+  share.setAttribute('aria-pressed',String(step>2));
+  share.textContent=step>2?copy.separate:copy.combine;
+  caption.textContent=copy.captions[limit&&phase===2?6:step];
   [current.manual,current.groups.length].forEach((value,i)=>{
     counts[i].textContent=value+copy.units[i];
-    counts[i].dataset.done=Number(value===i);
   });
   find('#order-narration').textContent=copy.names.map((task,i)=>{
     const owner=copy.teams[current.groups[current.rows[i]]].replace('|',' ');
@@ -180,7 +200,7 @@ function move(next) {
   const old=current;
   step=next;
   current=model(step,limit);
-  if(step===4)running=false;
+  if(step===terminal())running=false;
   describe();
   if(reduced.matches || !inView() || JSON.stringify(current)===JSON.stringify(old)){
     transition=null;
@@ -195,7 +215,7 @@ function tick(now){
   prev=now;
   if(running) {
     elapsed+=dt;
-    if(step<4 && elapsed>=timeline[step+1])move(step+1);
+    if(step<terminal() && elapsed>=timeline[step+1])move(step+1);
   }
   if(transition){
     transition.clock+=dt;
@@ -222,7 +242,7 @@ function select(next){
 function updateVisibility(){
   prev=null;
   if(inView())schedule();
-  else if(job){cancelAnimationFrame(job); job=0}
+  else if(job){cancelAnimationFrame(job);job=0}
 }
 function measure(){
   const pixels=Math.round(frame.getBoundingClientRect().width);
@@ -230,12 +250,25 @@ function measure(){
 }
 choices.forEach(button=>button.addEventListener('click',()=>select(Number(button.dataset.orderStep))));
 checkbox.checked=false;
-checkbox.addEventListener('change',()=>{limit=checkbox.checked;select(4)});
+checkbox.addEventListener('change',()=>{
+  limit=checkbox.checked;
+  select(2);
+});
+share.addEventListener('click',()=>{
+  if(step>2){select(2);return}
+  if(step<2 && !reduced.matches){
+    select(2);
+    elapsed=timeline[3]-2400;
+    running=true;
+    status();
+    schedule();
+  }else select(last);
+});
 play.addEventListener('click',()=>{
   if(running){pause();return}
   running=true;
   prev=null;
-  if(step===4){elapsed=0;move(0)}
+  if(step===terminal()){elapsed=0;move(0)}
   status();
   schedule();
 });
@@ -260,5 +293,4 @@ if('IntersectionObserver' in window){
 } else {visible=true;schedule()}
 if('ResizeObserver' in window)new ResizeObserver(measure).observe(frame);
 window.addEventListener('resize',measure,{passive:true});
-
 })();
