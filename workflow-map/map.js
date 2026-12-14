@@ -998,6 +998,7 @@ function renderStaffing(model) {
 function renderImpact(model) {
   const {baseline,active,reference} = model;
   renderStaffing(model);
+  renderCapacity(model);
   const rows=(model.stages||levelComparisons(model)).map(row=>{
     const {level,active,reference,change,workload,hoursSaved,prior,cumulative}=row;
     const added=active.count-reference.count;
@@ -1601,11 +1602,17 @@ function usePreset(level){
 function showRoute(hash,scroll=true){
   const target=hash&&/^#[a-z0-9-]+$/.test(hash)?$(hash.slice(1)):null;
   const nav=hash==='#submission-impact'||hash==='#landing'?'#submission-impact':hash==='#pilot'?'#pilot':
-    ['#impact','#workflow-tests','#assumptions','#method','#results'].includes(hash)?'#impact':'#factory';
+    ['#impact','#capacity','#workflow-tests','#assumptions','#method','#results'].includes(hash)?'#impact':'#factory';
   $('top-nav').querySelectorAll('a').forEach(a=>{
     if(a.hash===nav)a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
+  if(hash==='#workforce'){
+    finishOrg();
+    if(!orgOn())orgActivate(0);
+    $('workforce').open=true;
+    renderReviews(lanePaths[orgState.path]);
+  }
   if(hash==='#workflow-tests'){
     const sample=$('replays').querySelectorAll('details')[1];
     if(sample)sample.open=true;
@@ -1613,6 +1620,7 @@ function showRoute(hash,scroll=true){
   if(hash==='#assumptions')$('assumptions').open=true;
   if(scroll)requestAnimationFrame(()=>{
     if(!target||target.id==='top')window.scrollTo({top:0,behavior:'instant'});
+    else if(hash==='#workforce') $('org').scrollIntoView({block:'start',behavior:'instant'});
     else target.scrollIntoView({block:'start',behavior:'instant'});
   });
 }
@@ -2331,6 +2339,68 @@ function orgPlaybackButton(){
  btn.title=s;btn.setAttribute('aria-label',s);
  btn.setAttribute('aria-pressed',String(orgState.playing));
 }
+// Sample card reviews are annotations. They do not replace the work ledger
+// or turn manual exceptions into automated links at a higher level.
+const cardReviews = [
+  {flow:'delivery', task:'ship', name:['Inventory','재고'], check:['Reserved stock','예약분 제외'], time:30},
+  {flow:'orders', task:'plan', name:['Production','생산'], check:['Available capacity','추가 생산 여력'], time:60},
+  {flow:'quality', task:'inspect', name:['Quality','품질'], check:['Inspection capacity','검사 여력'], time:30}
+];
+
+function renderReviews(flow) {
+  const panel=$('workforce');
+  const index=cardReviews.findIndex(card=>card.flow===flow.id);
+  const tasks=Array.from($('org-nodes').children);
+  const chosen=index<0 ? -1 : flow.steps.indexOf(cardReviews[index].task);
+  const show=panel.open && chosen>=0;
+  tasks.forEach((el,i)=>{
+    el.classList.toggle('wf-owner',show && i===chosen);
+    if (show && i===chosen) el.setAttribute('aria-describedby','wf-help');
+    else el.removeAttribute('aria-describedby');
+  });
+  $('wf-caption').textContent=tr(['Workforce · Staff review','Workforce · 담당자 확인']);
+  $('wf-prompt').textContent=tr(['Shipment change 100 → 120','출하 변경 100개 → 120개']);
+  $('wf-help').textContent=tr([
+    'Select a check to highlight the relevant task in amber. The arrows still describe routine work.',
+    '카드를 누르면 담당자가 확인할 업무에 노란 테두리가 표시됩니다. 화살표는 정형 업무의 자동화 상태입니다.'
+  ]);
+  panel.querySelectorAll('[data-wf-path]').forEach((b,i)=>{
+    const card=cardReviews[i];
+    b.setAttribute('aria-pressed',String(index===i));
+    b.innerHTML='<b>'+tr(card.name)+'</b><span>'+tr(card.check)+'</span><em>'+card.time+tr([' min','분'])+'</em>';
+  });
+  $('wf-caution').textContent=tr([
+    'Internal demo · Estimated minutes per card. Only the quality report was verified. No extra savings are counted.',
+    '내부 시연 · 카드별 예상 공수입니다. 품질 보고만 검수했으며, 공수 절감률에는 별도로 더하지 않습니다.'
+  ]);
+  const link=$('wf-replay'), fromAr=mapEntry.get('from')==='ar';
+  link.href='/'+(fromAr?'ar':state.lang)+'/#workforce';
+  link.lang=fromAr?'ar':state.lang;
+  link.textContent=fromAr?'عرض بطاقات المهام ↗':tr(['Task card demo ↗','업무카드 시연 보기 ↗']);
+}
+
+// Same product mix and ideal cycle time. Capacity and hours per unit
+// are reciprocal views of the same OEE ratio, never additive gains.
+function renderCapacity({baseline,active}) {
+  const base=baseline.equipment.oee, now=active.equipment.oee;
+  const labor=baseline.hours>0 ? (1-active.hours/baseline.hours)*100 : null;
+  const stats=[
+    [tr(['Labor saved','인력 공수 절감']),labor,tr(['All modeled tasks and handoffs','전체 업무와 업무 간 인계'])],
+    [tr(['Machine time saved','설비 시간 절감']),now>0?100*(1-base/now):null,tr(['Same good output','동일 양품 수량 기준'])],
+    [tr(['Output capacity gain','시간당 생산능력 증가']),base>0?100*(now/base-1):null,tr(['Good units per planned hour','계획시간당 양품 기준'])]
+  ];
+  $('cp-title').textContent=tr(['Production capacity at the same machine count','동일 설비 대수에서의 생산 여력']);
+  $('cp-options').setAttribute('aria-label',tr(['Compare against L1','L1 대비 비교 단계']));
+  $('cp-options').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===state.level)));
+  $('cp-basis').textContent=tr(['Model estimate','모델 추정'])+' · '+tr(cases[state.case].name)+' · L1 → L'+state.level+' '+tr(modes[state.mode].name);
+  $('cp-stats').innerHTML=stats.map(([title,val,detail])=>'<div><span>'+title+'</span><strong>'+(val===null?'—':pct(val))+'</strong><small>'+detail+'</small></div>').join('');
+  $('cp-note').textContent=tr([
+    'Machine hours and output capacity both follow the OEE change. The model holds the product mix and ideal cycle time constant. The Workforce demo contributes no extra savings.',
+    '제품 구성과 표준 가공시간을 고정했습니다. 설비 시간과 시간당 생산능력은 같은 설비종합효율 변화를 반영합니다. Workforce 시연 효과는 별도로 더하지 않습니다.'
+  ]);
+}
+
+
 function orgDraw(model){
  const o=orgState,flow=lanePaths[o.path],d=groupModel(flow,model),{groups,rows,manual,baseManual,automated,gain,auto}=d;
  const previous=o.layout,prior=o.frame;
@@ -2393,6 +2463,7 @@ function orgDraw(model){
    const e=edgeById[id],label=linkName(e)+' · '+orgStatus(auto(id))+' · '+tr(e.payload);
    return '<button type="button" class="o-link" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'" data-org-pick="edge:'+id+'"></button>';
  }).join('');
+ renderReviews(flow);
  orgDetails(d,model);
  const start=same?prior.rows:rows,initial=same?prior.total:count;
  const oldLabels=groups.map((g,i)=>same?prior.titles[previous.groups.findIndex(k=>k.ids.includes(g.ids[0]))]??i:i);
@@ -2508,6 +2579,18 @@ function orgHandle(data,btn){
     return true;
   }
   if(o.playing||o.sequence||o.paused){o.paused=false;finishOrg();}
+  if(data.wfPath!==undefined){
+    const index=lanePaths.findIndex(f=>f.id===cardReviews[Number(data.wfPath)].flow);
+    state.selection=null;
+    o.path=index;
+    render();
+    return true;
+  }
+  if(data.cpLevel){
+    stopPlay();
+    chooseLevel(Number(data.cpLevel));
+    return true;
+  }
   if(data.orgAction==='settings'){
     o.options=!o.options;
     setComparison(o.options);orgHeader();
@@ -2558,6 +2641,10 @@ function setupOrg(){
  const reflow=()=>{if(orgOn()&&o.frame&&!o.animation)placeOrg(o.frame);};
  if('ResizeObserver' in window)new ResizeObserver(reflow).observe($('org-plot'));
  else window.addEventListener('resize',reflow);
+ $('workforce').addEventListener('toggle',()=>{
+   if($('workforce').open)finishOrg();
+   if(orgOn())renderReviews(lanePaths[orgState.path]);
+ });
  $('org-details').addEventListener('toggle',()=>{if($('org-details').open)finishOrg();});
  $('film-time').addEventListener('input',()=>{o.sequence=false;});
  $('film').addEventListener('click',()=>{o.sequence=false;});
@@ -2884,6 +2971,7 @@ document.addEventListener('submit',event => {
   }
 });
 
+if(location.hash==='#capacity')guidedChoice(5);
 render();
 showRoute(location.hash,Boolean(location.hash));
 initFilm();

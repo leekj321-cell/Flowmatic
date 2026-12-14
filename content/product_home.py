@@ -4,14 +4,14 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.14-r2-labor-hours"
+RELEASE = "2026.12.15-r1-workforce"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
     "ko": {
         "meta": {
             "title": "Flowmatic Factory OS | 공정 설계부터 라인 운영까지",
-            "description": "Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정 기능과 실제 제품 화면.",
+            "description": "Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정, Workforce의 업무 배정과 검수 화면.",
         },
         "nav": [("product", "제품 기능"), ("workflow", "업무 흐름"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
         "hero": {
@@ -28,7 +28,7 @@ COPY = {
         "product": {
             "eyebrow": "CURRENT · 현재 구현 범위",
             "title": "업무별 기능과 실행 화면",
-            "intro": "기능별로 실제 화면과 산출물을 확인하고, 아래에서 주문량이 바뀔 때의 업무 흐름을 비교할 수 있습니다.",
+            "intro": "공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Workforce는 출하량이 바뀔 때 필요한 부서별 확인을 관리합니다.",
         },
         "features": [
             {
@@ -138,7 +138,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · Implementation scope", "title": "Product capabilities and screens",
-            "intro": "Each feature includes a product screen and outputs. A repeat order below illustrates how the steps connect.",
+            "intro": "Product screens cover planning through quality review. Workforce coordinates the checks teams need when a shipment changes.",
         },
         "features": [
             {
@@ -246,7 +246,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · نطاق التنفيذ الحالي", "title": "وظائف المنتج وشاشات التشغيل",
-            "intro": "لكل وظيفة شاشة ومخرجات. ويوضّح مثال الطلب المتكرر أدناه كيفية ترابط المهام.",
+            "intro": "تغطي شاشات المنتج مراحل التخطيط حتى مراجعة الجودة. ينسّق Workforce مهام التحقق بين الفرق عند تغيّر كمية الشحنة.",
         },
         "features": [
             {

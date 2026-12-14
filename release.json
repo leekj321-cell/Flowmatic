@@ -1,13 +1,13 @@
 {
-  "release": "2026.12.14-r2-labor-hours",
+  "release": "2026.12.15-r1-workforce",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.14-r1-order-workflow",
+  "base_release": "2026.12.14-r2-labor-hours",
   "locales": [
     "ko",
     "en",
     "ar"
   ],
-  "content_date": "2026-12-14",
+  "content_date": "2026-12-15",
   "homepage_sections": [
     "hero",
     "product",
@@ -22,6 +22,7 @@
     "scada",
     "quality"
   ],
+  "workforce_example": "shipment-review",
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from content.product_home import COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
+from content.workforce import COPY as WORKFORCE, SCREEN as WORKFORCE_SCREEN
 from content.product_tour import COPY as TOUR_COPY, MEDIA, MOVIE
 
 FEATURE_IDS = ('process', 'nc', 'fixture', 'logistics', 'scada', 'quality')
@@ -65,9 +66,54 @@ def order_example(lang):
 <div class="order-evidence">
 <div class="order-reel" hidden><span>{e(copy['details'])}</span>{scenes}</div>
 <div class="order-next"><a class="text-link" href="/workflow-map/?lang={full}" hreflang="{'ko' if lang=='ko' else 'en'}">{e(copy['full'])} {arrow()}</a>
+<a class="text-link" href="/workflow-map/?lang={full}#capacity">{e(WORKFORCE[lang]['compare'])} {arrow()}</a>
 <a class="text-link secondary-link" href="#contact">{e(copy['pilot'])} <span aria-hidden="true">↓</span></a></div></div>
 <script id="order-strings" type="application/json">{labels}</script>
 </section>"""
+
+
+def workforce_example(lang):
+    """Replay the verified handoff. Keep a readable final state without JS."""
+    c = WORKFORCE[lang]
+    route = {'ko': 'ko', 'en': 'en', 'ar': 'en&amp;from=ar'}[lang]
+    steps = ''.join(
+        f'<button type="button" data-wf-step="{i}" aria-pressed="false" aria-controls="wf-rows wf-narration">'
+        f'<bdi aria-hidden="true">0{i+1}</bdi>{e(s)}</button>'
+        for i, s in enumerate(c['steps']))
+    # A single request fans out to material, capacity and release checks.
+    icons = [
+        '<path d="M3 7l9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5M12 12v10M7 5l9 5"/>',
+        '<path d="M3 21V5h4l1 8 6-5v5l7-5v13zM8 17h1m3 0h1m3 0h1"/>',
+        '<path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6"/>']
+    rows = ''.join(
+        f'<li class="wf-row"><svg viewBox="0 0 24 24" aria-hidden="true">{icons[i]}</svg>'
+        f'<b>{e(dept)}</b><span class="wf-task">{e(task)}</span>'
+        f'<span class="wf-time"><span>{e(c["estimate"])}</span><bdi>{minutes}</bdi>{e(c["mins"])}</span>'
+        f'<strong class="wf-status">{e(c["checked" if i==2 else "waiting"])}</strong></li>'
+        for i, ((dept, task), minutes) in enumerate(zip(c['rows'], (30, 60, 30))))
+    captions = ''.join(
+        f'<p {"" if i == 2 else "hidden"}><strong>{e(title)}</strong> {e(body)}</p>'
+        for i, (title, body) in enumerate(c['captions']))
+    return f'''<section class="workforce" id="workforce" aria-labelledby="wf-title" data-stage="2">
+<div class="section-heading"><div><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span><bdi>07　Workforce</bdi> · {e(c['badge'])}</p><h2 id="wf-title">{e(c['heading'])}</h2></div><p>{e(c['intro'])}</p></div>
+<div class="wf-demo">
+<div class="wf-request">
+<div class="wf-source"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>{e(c['request'])}</div>
+<p>{e(c['item'])}</p><div class="wf-quantity" role="img" aria-label="{e(c['quantity'])}"><bdi>100</bdi><i aria-hidden="true"></i><bdi>120</bdi><small>{e(c['unit'])}</small></div>
+<p class="wf-constraint">{e(c['constraint'])}</p>
+<div class="wf-due">{e(c['due'])}<strong>{e(c['today'])} <bdi>16:00</bdi></strong></div>
+</div>
+<div class="wf-route">
+<div class="wf-controls" role="group" aria-label="{e(c['nav'])}" hidden>{steps}
+<button type="button" class="wf-play" data-play="{e(c['actions'][0])}" data-pause="{e(c['actions'][1])}" data-repeat="{e(c['actions'][2])}"><span aria-hidden="true">▶</span></button></div>
+<ol id="wf-rows" data-draft="{e(c['draft'])}" data-wait="{e(c['waiting'])}" data-done="{e(c['checked'])}">{rows}</ol>
+<div id="wf-narration" aria-live="off" aria-atomic="true">{captions}</div>
+</div></div>
+<div class="wf-footer"><span>{e(c['basis'])}</span><div>
+<a href="{WORKFORCE_SCREEN}" target="_blank" rel="noopener" class="text-link">{e(c['proof'])} {arrow()}</a>
+<a href="/workflow-map/?lang={route}#workforce" class="text-link">{e(c['map'])} {arrow()}</a></div></div>
+</section>'''
+
 
 
 def build_home(lang):
@@ -141,6 +187,8 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US' if lang == 'en' else 'ar_SA'}">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/flowmatic-home.css?v={RELEASE}">
 <link rel="stylesheet" href="/order-flow.css?v={RELEASE}">
+<link rel="stylesheet" href="/workforce.css?v={RELEASE}">
+<script src="/workforce.js?v={RELEASE}" defer></script>
 <script src="/investor-home.js?v={RELEASE}" defer></script>
 <script src="/order-flow.js?v={RELEASE}" defer></script></head>
 <body><a class="skip" href="#main">{e(ui['skip'])}</a>
@@ -165,7 +213,8 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="section-heading"><div><p class="eyebrow">{e(product['eyebrow'])}</p><h2 id="product-title">{e(product['title'])}</h2></div><p>{e(product['intro'])}</p></div>
 <div class="feature-workspace"><div class="feature-tabs" role="tablist" aria-label="{e(product['title'])}">{tabs}</div>
 <div class="feature-panels">{''.join(panels)}</div></div>
-<div class="product-links"><a class="text-link" href="{e(resources['platformPath'])}">{e(resources['platformLabel'])} {arrow()}</a></div>
+<div class="product-links"><a class="text-link wf-jump" href="#workforce"><bdi>07 · Workforce</bdi> {e(WORKFORCE[lang]['jump'])} <span aria-hidden="true">↓</span></a><a class="text-link" href="{e(resources['platformPath'])}">{e(resources['platformLabel'])} {arrow()}</a></div>
+{workforce_example(lang)}
 {order_example(lang)}
 </div></section>
 <section class="resources-section wrap" id="resources" aria-labelledby="resources-title">{''.join(f'<span id="{key}" class="anchor-alias"></span>' for key in ['product-cases', 'value', 'readiness', 'stack', 'loop'])}
@@ -202,11 +251,11 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.14-r1-order-workflow',
-        'locales': list(COPY), 'content_date': '2026-12-14',
+        'base_release': '2026.12.14-r2-labor-hours',
+        'locales': list(COPY), 'content_date': '2026-12-15',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
-        'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
+        'workforce_example': 'shipment-review', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: compact product homepages generated for KO / EN / AR.')
 

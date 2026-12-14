@@ -105,6 +105,10 @@ def static_checks():
     REPORT['release'] = release
     check_legacy_evidence()
     check_current_evidence()
+    # Synthetic Workforce 1.0.2 run on 2026-12-14, raw draft capture.
+    check('original task card screenshot matches the reviewed demo',
+          digest(ROOT / 'media/workforce/card-draft.jpg') ==
+          'a5bbe934dc9eaf0933b3ca758842ad50ef0dcf038d094c4659e66727eec486e3')
     css = (ROOT / 'flowmatic-home.css').read_text(encoding='utf-8')
     check('reduced-motion preference declared', 'prefers-reduced-motion' in css)
     script = (ROOT / 'investor-home.js').read_text(encoding='utf-8')
@@ -140,6 +144,12 @@ def static_checks():
             if lang == 'ko':
                 check('ko: no duplicate default caption over burned-in text',
                       not film.select('track[default]'))
+        demo = doc.select_one('#product #workforce')
+        check(f'{lang}: task card demonstration and deep links', demo is not None and
+              len(demo.select('[data-wf-step]')) == 3 and
+              [i.text for i in demo.select('.wf-time bdi')] == ['30', '60', '30'] and
+              demo.select_one('a[href$="#workforce"]') and
+              doc.select_one('#workflow a[href$="#capacity"]'))
         flow = doc.select_one('#product #workflow')
         check(f'{lang}: workflow navigation and location',
               doc.select_one('nav a[href="#workflow"]') and flow is not None and
@@ -382,6 +392,13 @@ def browser_checks(base, baseline_commit=''):
             page.emulate_media(reduced_motion='reduce')
             check(f'{lang}: reduced-motion scroll behavior', page.evaluate(
                 'getComputedStyle(document.documentElement).scrollBehavior') == 'auto')
+            cards = page.locator('#wf-rows')
+            for phase in (0, 1, 2):
+                page.locator(f'[data-wf-step="{phase}"]').click()
+                expected = ['draft']*3 if not phase else ['wait', 'wait', 'done' if phase == 2 else 'wait']
+                check(f'{lang}: shipment review phase {phase}',
+                      cards.locator('.wf-status').all_text_contents() ==
+                      [cards.get_attribute('data-'+key) for key in expected])
             def order_totals():
                 return [int(re.search(r'\d+', item).group()) for item in
                         page.locator('#workflow .order-totals bdi').all_text_contents()]
@@ -468,6 +485,17 @@ def browser_checks(base, baseline_commit=''):
             page.locator(f'#levels [data-level="{level}"]').click()
             check(f'L{level}: selected order path uses the same rate',
                   float(page.locator('#org-hours').get_attribute('data-saving')) == expected_rate)
+        page.goto(base.rstrip('/') + '/workflow-map/?lang=ko#workforce', wait_until='domcontentloaded')
+        for idx, node in enumerate(('ship', 'plan', 'inspect')):
+            page.locator(f'[data-wf-path="{idx}"]').click()
+            check(f'exception check {idx} highlights the correct task',
+                  page.locator('#org-nodes .wf-owner').get_attribute('data-org-pick') == 'node:'+node)
+        page.goto(base.rstrip('/') + '/workflow-map/?lang=ko&view=capacity#capacity', wait_until='domcontentloaded')
+        stats = page.locator('#cp-stats strong')
+        check('same-machine capacity comparison starts at L5',
+              stats.all_text_contents() == ['68.4%', '16.6%', '20.0%'])
+        page.locator('[data-cp-level="1"]').click()
+        check('capacity uses L1 as baseline', stats.all_text_contents() == ['0.0%'] * 3)
         provenance = json.loads((ROOT / 'media/product-20261201/provenance.json').read_text(encoding='utf-8'))
         for key in ('overview_ko', 'overview_en'):
             source = provenance['sources'][key]
@@ -481,6 +509,9 @@ def browser_checks(base, baseline_commit=''):
             fallback.goto(base.rstrip('/') + '/' + lang + '/', wait_until='domcontentloaded')
             check(f'{lang}: order scenario readable without JavaScript',
                   fallback.locator('#workflow .order-summary').is_visible())
+            check(f'{lang}: task evidence available without JavaScript',
+                  fallback.locator('#wf-narration p').last.is_visible() and
+                  fallback.locator('#wf-rows .wf-status:visible').count() == 3)
             check(f'{lang}: six feature panels available without JavaScript',
                   fallback.locator('[role=tabpanel]:visible').count() == 6)
             check(f'{lang}: locale navigation without JavaScript',

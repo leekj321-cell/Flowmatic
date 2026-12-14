@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="ko" dir="ltr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정 기능과 실제 제품 화면."><meta name="color-scheme" content="light">
-<meta name="flowmatic-release" content="2026.12.14-r2-labor-hours"><title>Flowmatic Factory OS | 공정 설계부터 라인 운영까지</title>
+<meta name="description" content="Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정, Workforce의 업무 배정과 검수 화면."><meta name="color-scheme" content="light">
+<meta name="flowmatic-release" content="2026.12.15-r1-workforce"><title>Flowmatic Factory OS | 공정 설계부터 라인 운영까지</title>
 <link rel="canonical" href="https://flowmatic-os.com/ko/">
 <link rel="alternate" hreflang="ko" href="https://flowmatic-os.com/ko/"><link rel="alternate" hreflang="en" href="https://flowmatic-os.com/en/"><link rel="alternate" hreflang="ar" href="https://flowmatic-os.com/ar/">
 <link rel="alternate" hreflang="x-default" href="https://flowmatic-os.com/ko/">
-<meta property="og:title" content="Flowmatic Factory OS | 공정 설계부터 라인 운영까지"><meta property="og:description" content="Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정 기능과 실제 제품 화면.">
+<meta property="og:title" content="Flowmatic Factory OS | 공정 설계부터 라인 운영까지"><meta property="og:description" content="Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정, Workforce의 업무 배정과 검수 화면.">
 <meta property="og:image" content="https://flowmatic-os.com/media/product-20261201/poster-ko.jpg"><meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/flowmatic-home.css?v=2026.12.14-r2-labor-hours">
-<link rel="stylesheet" href="/order-flow.css?v=2026.12.14-r2-labor-hours">
-<script src="/investor-home.js?v=2026.12.14-r2-labor-hours" defer></script>
-<script src="/order-flow.js?v=2026.12.14-r2-labor-hours" defer></script></head>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/flowmatic-home.css?v=2026.12.15-r1-workforce">
+<link rel="stylesheet" href="/order-flow.css?v=2026.12.15-r1-workforce">
+<link rel="stylesheet" href="/workforce.css?v=2026.12.15-r1-workforce">
+<script src="/workforce.js?v=2026.12.15-r1-workforce" defer></script>
+<script src="/investor-home.js?v=2026.12.15-r1-workforce" defer></script>
+<script src="/order-flow.js?v=2026.12.15-r1-workforce" defer></script></head>
 <body><a class="skip" href="#main">본문으로 바로가기</a>
 <header class="site-header"><div class="wrap navigation-wrap"><a class="brand" href="/ko/" aria-label="Flowmatic">
 <img src="/assets/branding/canonical/flowmatic-ci-ko-horizontal.png" alt="Flowmatic" width="220" decoding="async"></a>
@@ -32,7 +34,7 @@
 <details class="video-chapters"><summary>기능별 영상 구간<span aria-hidden="true">+</span></summary><div class="chapter-grid"><button type="button" data-video-time="0" data-chapter><bdi>00:00</bdi><span>생산목표와 공정 재배분</span></button><button type="button" data-video-time="22" data-chapter><bdi>00:22</bdi><span>공정설계·NC 검토</span></button><button type="button" data-video-time="47" data-chapter><bdi>00:47</bdi><span>지그 설계·BOM</span></button><button type="button" data-video-time="66" data-chapter><bdi>01:06</bdi><span>생산계획·공구 비용</span></button><button type="button" data-video-time="74" data-chapter><bdi>01:14</bdi><span>생산·물류·양산이관</span></button><button type="button" data-video-time="98.966667" data-chapter><bdi>01:39</bdi><span>SCADA·셀 동작 모니터링</span></button><button type="button" data-video-time="127.966667" data-chapter><bdi>02:08</bdi><span>형상 변경·측정 보정</span></button><button type="button" data-video-time="141.466667" data-chapter><bdi>02:21</bdi><span>공장 물류 개선 비교</span></button></div></details></figure>
 </div></section>
 <section class="product-section" id="product" aria-labelledby="product-title"><span id="proof" class="anchor-alias"></span><span id="products" class="anchor-alias"></span><span id="demos" class="anchor-alias"></span><span id="journey" class="anchor-alias"></span><span id="problem" class="anchor-alias"></span><div class="wrap">
-<div class="section-heading"><div><p class="eyebrow">CURRENT · 현재 구현 범위</p><h2 id="product-title">업무별 기능과 실행 화면</h2></div><p>기능별로 실제 화면과 산출물을 확인하고, 아래에서 주문량이 바뀔 때의 업무 흐름을 비교할 수 있습니다.</p></div>
+<div class="section-heading"><div><p class="eyebrow">CURRENT · 현재 구현 범위</p><h2 id="product-title">업무별 기능과 실행 화면</h2></div><p>공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Workforce는 출하량이 바뀔 때 필요한 부서별 확인을 관리합니다.</p></div>
 <div class="feature-workspace"><div class="feature-tabs" role="tablist" aria-label="업무별 기능과 실행 화면"><button type="button" role="tab" id="tab-process" data-feature="process" aria-controls="panel-process" aria-selected="true"><span class="tab-index" aria-hidden="true">01</span>공정 설계</button><button type="button" role="tab" id="tab-nc" data-feature="nc" aria-controls="panel-nc" aria-selected="false"><span class="tab-index" aria-hidden="true">02</span>NC·작업표준</button><button type="button" role="tab" id="tab-fixture" data-feature="fixture" aria-controls="panel-fixture" aria-selected="false"><span class="tab-index" aria-hidden="true">03</span>지그·BOM</button><button type="button" role="tab" id="tab-logistics" data-feature="logistics" aria-controls="panel-logistics" aria-selected="false"><span class="tab-index" aria-hidden="true">04</span>생산·물류</button><button type="button" role="tab" id="tab-scada" data-feature="scada" aria-controls="panel-scada" aria-selected="false"><span class="tab-index" aria-hidden="true">05</span>CT·SCADA</button><button type="button" role="tab" id="tab-quality" data-feature="quality" aria-controls="panel-quality" aria-selected="false"><span class="tab-index" aria-hidden="true">06</span>품질·측정 보정</button></div>
 <div class="feature-panels"><article class="feature-panel is-active" id="panel-process"
 role="tabpanel" aria-labelledby="tab-process" tabindex="0">
@@ -89,7 +91,26 @@ role="tabpanel" aria-labelledby="tab-quality" tabindex="0">
 <figure class="feature-figure"><button type="button" class="image-open" data-open-shot="quality" aria-label="화면 확대 · 품질·측정 보정">
 <img src="/media/product-20261201/quality.jpg" alt="제품 형상과 측정값에 따른 보정 대상을 검토하는 Flowmatic 화면" width="1600" height="1000" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">화면 확대 ↗</span></button>
 <figcaption>측정값과 가공 형상을 연결한 보정 검토</figcaption></figure></article></div></div>
-<div class="product-links"><a class="text-link" href="/ko/platform/">플랫폼 구조와 적용 범위 <span aria-hidden="true">↗</span></a></div>
+<div class="product-links"><a class="text-link wf-jump" href="#workforce"><bdi>07 · Workforce</bdi> 부서별 협업 <span aria-hidden="true">↓</span></a><a class="text-link" href="/ko/platform/">플랫폼 구조와 적용 범위 <span aria-hidden="true">↗</span></a></div>
+<section class="workforce" id="workforce" aria-labelledby="wf-title" data-stage="2">
+<div class="section-heading"><div><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span><bdi>07　Workforce</bdi> · 내부 시연</p><h2 id="wf-title">출하 변경 요청과 부서별 확인</h2></div><p>Workforce가 한 문장의 요청을 업무카드로 나눕니다. 요청자가 담당자와 완료 기준을 확인한 뒤 전달합니다.</p></div>
+<div class="wf-demo">
+<div class="wf-request">
+<div class="wf-source"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>영업 요청</div>
+<p>내일 출하량</p><div class="wf-quantity" role="img" aria-label="100개에서 120개로 증량"><bdi>100</bdi><i aria-hidden="true"></i><bdi>120</bdi><small>개</small></div>
+<p class="wf-constraint">다른 고객의 예약 물량은 유지</p>
+<div class="wf-due">회신 기한<strong>오늘 <bdi>16:00</bdi></strong></div>
+</div>
+<div class="wf-route">
+<div class="wf-controls" role="group" aria-label="업무카드 처리 단계" hidden><button type="button" data-wf-step="0" aria-pressed="false" aria-controls="wf-rows wf-narration"><bdi aria-hidden="true">01</bdi>초안 생성</button><button type="button" data-wf-step="1" aria-pressed="false" aria-controls="wf-rows wf-narration"><bdi aria-hidden="true">02</bdi>검토·전달</button><button type="button" data-wf-step="2" aria-pressed="false" aria-controls="wf-rows wf-narration"><bdi aria-hidden="true">03</bdi>결과 검수</button>
+<button type="button" class="wf-play" data-play="시연 재생" data-pause="일시정지" data-repeat="다시 보기"><span aria-hidden="true">▶</span></button></div>
+<ol id="wf-rows" data-draft="초안" data-wait="수락 대기" data-done="검수 완료"><li class="wf-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5M12 12v10M7 5l9 5"/></svg><b>재고</b><span class="wf-task">예약분 제외 후 재고 확인</span><span class="wf-time"><span>예상 공수</span><bdi>30</bdi>분</span><strong class="wf-status">수락 대기</strong></li><li class="wf-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V5h4l1 8 6-5v5l7-5v13zM8 17h1m3 0h1m3 0h1"/></svg><b>생산</b><span class="wf-task">추가 생산 여력 확인</span><span class="wf-time"><span>예상 공수</span><bdi>60</bdi>분</span><strong class="wf-status">수락 대기</strong></li><li class="wf-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6"/></svg><b>품질</b><span class="wf-task">검사 여력 및 출하 조건 확인</span><span class="wf-time"><span>예상 공수</span><bdi>30</bdi>분</span><strong class="wf-status">검수 완료</strong></li></ol>
+<div id="wf-narration" aria-live="off" aria-atomic="true"><p hidden><strong>업무카드 3건</strong> 재고·생산·품질 확인을 분리했습니다. 공수는 각 담당자의 예상 작업 시간입니다.</p><p hidden><strong>담당자 3명에게 전달</strong> 요청자가 담당자와 완료 기준을 확인했습니다. 담당자가 수락하면 해당 공수가 예약됩니다.</p><p ><strong>출하 미확정</strong> 품질 보고 1건을 검수했습니다. 검사 여력은 6개이며 재고·생산 담당자는 아직 요청을 수락하지 않았습니다.</p></div>
+</div></div>
+<div class="wf-footer"><span>시험 데이터 · 한 PC에서 두 사용자로 시연</span><div>
+<a href="/media/workforce/card-draft.jpg" target="_blank" rel="noopener" class="text-link">실제 업무카드 화면 <span aria-hidden="true">↗</span></a>
+<a href="/workflow-map/?lang=ko#workforce" class="text-link">기능맵에서 담당 업무 보기 <span aria-hidden="true">↗</span></a></div></div>
+</section>
 <section class="order-example" id="workflow" aria-labelledby="order-heading">
 <div class="section-heading">
 <div><p class="eyebrow"><span aria-hidden="true" class="brand-square"></span>TARGET · 다품종 가공 · 연간 추정</p><h2 id="order-heading">수주·생산 인력 공수 절감</h2></div>
@@ -117,6 +138,7 @@ role="tabpanel" aria-labelledby="tab-quality" tabindex="0">
 <div class="order-evidence">
 <div class="order-reel" hidden><span>관련 실행 영상</span><button type="button" data-video-time="22" class="text-link"><bdi>00:22</bdi> 공정 설계</button><button type="button" data-video-time="74" class="text-link"><bdi>01:14</bdi> 생산·물류</button><button type="button" data-video-time="99" class="text-link"><bdi>01:39</bdi> CT·SCADA</button></div>
 <div class="order-next"><a class="text-link" href="/workflow-map/?lang=ko" hreflang="ko">전체 기능맵 보기 <span aria-hidden="true">↗</span></a>
+<a class="text-link" href="/workflow-map/?lang=ko#capacity">생산 여력 비교 <span aria-hidden="true">↗</span></a>
 <a class="text-link secondary-link" href="#contact">파일럿 문의 <span aria-hidden="true">↓</span></a></div></div>
 <script id="order-strings" type="application/json">{"badge":"TARGET · 다품종 가공 · 연간 추정","heading":"수주·생산 인력 공수 절감","lead":"Flowmatic이 주문과 생산계획, 실적을 연결해 수량을 다시 입력하고 대조하는 시간을 줄입니다.","tabs":["도입 전","계획 연동","현장 연동"],"play":"재생","pause":"일시정지","again":"다시 보기","select":"진행 단계","counts":["수동 전달","담당 조직"],"units":["회","곳"],"key":["수동","자동"],"teams":["영업","생산관리","생산","생산기술","생산운영","수주·생산운영","반복 주문 관리"],"names":["주문 변경","표준시간","생산계획","작업지시","가공·조립","생산 실적","남은 수량"],"values":["+200개","90초/개","가공 +5시간","1,200개","A라인","800개","400개"],"stages":["공정 설계 · 표준시간","생산·물류 · 일정 검토","CT·SCADA · 현장 확인"],"keep":"납기를 맞추기 어렵거나 새로운 공정이 필요하면 담당자가 판단합니다.","captions":["주문량이 200개 늘면 담당자가 가공 시간을 다시 계산하고, 생산 실적을 받아 남은 수량을 확인합니다.","Flowmatic이 변경 수량과 표준시간으로 생산계획을 갱신합니다. 담당자는 추가 가공 5시간이 납기에 미칠 영향을 검토합니다.","1,200개 중 800개를 가공하면 잔량 400개가 계획에 자동 반영됩니다. 담당자는 납기가 촉박한 주문을 먼저 검토합니다.","확보한 시간으로 생산팀이 반복 주문의 일정과 실적을 함께 관리할 수 있습니다.","영업과 생산이 같은 일정에서 진행 상황을 확인하면, 납기 조정이 필요한 주문에 집중할 수 있습니다.","확보한 시간을 납기 조정과 공정 개선에 쓸 수 있습니다. 여력이 충분하면 한 팀이 반복 주문을 맡을 수도 있습니다.","변경과 예외가 잦아도 실적 집계 시간은 줄어듭니다. 네 부서는 기존 역할을 유지하며 납기와 공정 변경에 대응합니다."],"toggle":"예외가 잦은 경우","scope":"같은 생산량을 기준으로 수주·생산 구간의 연간 인력 공수를 비교했습니다. 현장 연동은 작업지시와 실적, 가공셀 자동화를 가정합니다.","details":"관련 실행 영상","links":["공정 설계","생산·물류","CT·SCADA"],"pilot":"파일럿 문의","full":"전체 기능맵 보기","direct":"업무 흐름","nojs":"다품종 가공 예시에서 도입 전 수주·생산 공수를 100%로 보면 계획 연동 후 54.5%, 현장 연동 후 24.3%가 남습니다. 줄어든 공수는 75.7%입니다. 남은 업무를 함께 맡을지는 현장의 여력에 따라 정합니다.","baseline":"도입 전 공수","remaining":"남은 공수","saving":"공수 절감률","potential":"현장 연동 시 예상 절감률","scale":"도입 전 연간 인력 공수 기준","combine":"남은 업무 분담 예시","separate":"기존 분담으로 보기","basis":"공수 산정 기준","method":"수주 접수부터 잔량 갱신까지 각 업무와 정보 전달에 드는 시간에 연간 횟수를 곱해 합산했습니다. 생산계획과 잔량 갱신에 쓰이는 같은 업무는 한 번만 셉니다. 기능맵의 L1·L2·L5를 비교하며, 예외가 잦은 경우에는 해당 조건의 도입 전 공수를 기준으로 합니다.","limit":"추가 물량 200개를 가공하는 데는 개당 90초, 총 5시간이 필요합니다. 절감률은 자동화로 줄어든 인력 공수를 나타냅니다. 남은 업무를 함께 맡을지는 현장 여력에 따라 정합니다.","savings":{"mixed":[0,45.5,72.3,74.0,75.7],"volatile":[0,44.6,64.6,67.4,70.1]}}</script>
 </section>

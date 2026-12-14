@@ -2100,3 +2100,59 @@ body .topbar .topbar-inner{min-height:61px}
  #org #org-figures b {font-size:11.5px}
  #factory .org-open .level-control .o-next-count{font-size:10.5px}
 }
+
+/* A review is a human decision for a specific exception, not a third kind of automated transfer. */
+#workforce{background:#0d1b28;border-top:1px solid #344454;scroll-margin-top:100px;padding:0 15px 0;font-size:13px}
+#workforce summary{min-height:44px;line-height:1.45;padding:11px 0;color:#ffd36b;cursor:pointer}
+#wf-caption{font-weight:700}
+#wf-prompt{font-weight:500;color:#dbe7f4;margin-left:13px}
+#wf-check-body{padding:1px 0 13px}
+#wf-help,#wf-caution{line-height:1.55;font-size:13px;color:#c1d2e0}
+.wf-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.wf-checks button{background:#172838;color:#d6e5f5;border:1px solid #43566b;border-radius:7px;min-height:46px;display:flex;align-items:center;padding:9px 12px;text-align:left;gap:4px 12px;flex-wrap:wrap;line-height:1.4;font-size:13px}
+.wf-checks button:is(:hover,[aria-pressed=true]){background:#2d2b23;border-color:#ffc457;color:#ffdf94}
+.wf-checks b{font-weight:740}
+.wf-checks em{margin-left:auto;font:600 13px var(--mono)}
+.wf-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px 15px;flex-wrap:wrap}
+#wf-replay{color:#8bcaff;flex:none;line-height:2}
+#org-nodes .o-task.wf-owner{outline:2px solid #ffc457;outline-offset:1px}
+#org-nodes .wf-owner:focus-visible{box-shadow:0 0 0 5px #fff}
+#present #workforce{display:none}
+#capacity{padding:18px 20px;margin-bottom:13px;scroll-margin-top:96px}
+#capacity h3{font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+.cp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#cp-options{display:flex;gap:4px}
+#cp-options button{font-size:14px;font-weight:700;border-radius:5px;min-height:42px;min-width:44px;color:#dceaf8;background:#172a3a;border:1px solid #385169}
+#cp-options button:is([aria-pressed=true],:hover){color:#c4efff;background:#154370;border-color:#6ccaff}
+#cp-basis{margin:2px 0 0;font-size:13px;color:#c3d3e4}
+#cp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#cp-stats div{background:#0e1d2d;padding:14px 16px;border-left:2px solid #65baff}
+#cp-stats span{display:block;color:#e5edf7;line-height:1.35;font-size:14px}
+#cp-stats strong{font-size:28px;font-weight:700;color:#92d3ff;display:block;line-height:1.4;font-variant-numeric:tabular-nums}
+#cp-stats small,#cp-note{font-size:12.5px;color:#b2c5d9;line-height:1.6}
+@media(max-width:1020px){
+ .wf-checks button{display:grid;grid-template-columns:1fr auto;font-size:12px;gap:4px 9px}
+ .wf-checks button span{grid-area:2/1/3/3}
+}
+@media(max-width:720px){
+ #workforce{padding-inline:9px}
+ #wf-prompt{display:block;margin:3px 0 0 16px;font-size:12px}
+ .wf-checks{grid-template-columns:1fr;gap:6px}
+ .wf-checks button{grid-template-columns:1fr 1.65fr auto;padding:7px 9px;gap:6px}
+ .wf-checks button span{grid-area:auto}
+ .wf-checks em{font-size:12px}
+ #wf-help,#wf-caution{font-size:12px}
+ #capacity{padding:15px}
+ #cp-stats{grid-template-columns:1fr;gap:7px}
+ #cp-stats div{display:grid;grid-template-columns:1fr auto;gap:1px 6px;padding:10px}
+ #cp-stats strong{font-size:23px;grid-area:1/2/3/3;align-self:center}
+ #cp-stats small{font-size:12px}
+ #cp-options{width:100%}
+ #cp-options button{flex:1}
+}
+@media(max-width:400px){
+ .wf-checks button{grid-template-columns:1fr auto;padding:6px 9px;gap:1px 7px}
+ .wf-checks button span{grid-area:2/1/3/2}
+ .wf-checks button em{grid-area:1/2/3/3}
+}
+

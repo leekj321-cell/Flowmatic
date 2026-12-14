@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="canonical" href="https://flowmatic-os.com/workflow-map/">
 <title>Flowmatic Factory OS | Manufacturing Function Map</title>
-<link href="map.css?v=b3a5b4feee62" rel="stylesheet">
+<link href="map.css?v=13d550046259" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#factory" data-copy="skip">Skip to the map</a>
@@ -228,6 +228,18 @@
                   <div><div id="org-message" aria-live="polite" aria-atomic="true"></div><span id="org-roles"></span></div>
                   <div class="org-key" id="org-key"></div>
                 </div>
+                <details id="workforce">
+                  <summary><span id="wf-caption"></span><span id="wf-prompt"></span></summary>
+                  <div id="wf-check-body">
+                    <p id="wf-help"></p>
+                    <div class="wf-checks" role="group" aria-labelledby="wf-caption">
+                      <button type="button" data-wf-path="0"></button>
+                      <button type="button" data-wf-path="1"></button>
+                      <button type="button" data-wf-path="2"></button>
+                    </div>
+                    <div class="wf-bottom"><p id="wf-caution"></p><a id="wf-replay" href="/en/#workforce"></a></div>
+                  </div>
+                </details>
                 <details id="org-details">
                   <summary id="org-subtitle"></summary>
                   <div id="org-breakdown"></div>
@@ -360,6 +372,11 @@
       </div>
       <a class="mini-link" href="#assumptions" data-copy="editAssumptions">Model assumptions ↓</a>
     </div>
+    <article class="panel" id="capacity" aria-labelledby="cp-title">
+      <div class="cp-head"><div><h3 id="cp-title"></h3><p id="cp-basis"></p></div>
+        <div id="cp-options" role="group"><button type="button" data-cp-level="1">L1</button><button type="button" data-cp-level="2">L2</button><button type="button" data-cp-level="3">L3</button><button type="button" data-cp-level="4">L4</button><button type="button" data-cp-level="5">L5</button></div></div>
+      <div id="cp-stats" aria-live="polite"></div><p id="cp-note"></p>
+    </article>
     <div class="panel staffing" id="staffing"></div>
     <div class="impact-grid">
       <article class="panel progression">
@@ -405,6 +422,6 @@
 <footer class="container footer"><span>Flowmatic Factory OS</span><a href="#top" class="mini-link" data-copy="top">Back to top ↑</a></footer>
 <noscript>The interactive map requires JavaScript. 대화형 기능 맵을 보려면 JavaScript를 활성화하세요.</noscript>
 <dialog id="film-pop"><button type="button" class="small-button" id="film-close" data-film="shrink"></button></dialog>
-<script src="map.js?v=3aa9f8fd8c1c"></script>
+<script src="map.js?v=f1a5b7143091"></script>
 </body>
 </html>
