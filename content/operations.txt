@@ -1,20 +1,20 @@
 # Shared navigation
-title|업무 이력과 시스템 개선|Work records and system improvements|سجلات العمل وتحسين النظام
-desc|사람이 같은 정보를 다시 확인하는 지점에서 시스템의 누락을 찾습니다. 원인을 고친 효과는 모든 부서의 재확인 공수로 검증합니다.|Repeated checks reveal where information stops. Comparing recheck hours across all teams shows the effect of a repair.|تُظهر المراجعات المتكررة أين ينقطع تدفق المعلومات. ويُقاس أثر الإصلاح بمقارنة ساعات المراجعة لدى جميع الفرق.
+title|반복을 없앤 사람의 실적|Credit for the work people prevent|تقدير من يمنع تكرار العمل
+desc|정보가 끊기는 곳마다 누군가 같은 일을 다시 합니다. 업무카드에서 그 지점을 찾고, 원인을 없애 공장 전체가 아낀 시간을 개선자의 실적으로 기록합니다.|Every break in the flow of information creates work for someone. Trace it through task cards and credit the people who give the factory that time back.|كل انقطاع في تدفق المعلومات يضيف عملًا على أحدهم. تتبّع مصدره في بطاقات المهام وسجّل الوقت الذي وفّره المصنع لمن عالج السبب.
 home|홈페이지로|Back to overview|العودة إلى الصفحة الرئيسية
-sim|설계 시뮬레이션 · 가상 데이터|Design simulation · Sample data|محاكاة تصميمية · بيانات افتراضية
+sim|Team Tasks · 공수 계산기|Team Tasks · Labor calculator|Team Tasks · حاسبة وقت العمل
 reset|초기화|Reset|إعادة ضبط
-brief|현황 취합|Line data|بيانات الخط
-tasks|부서 간 요청|Team Tasks|طلبات الفرق
-improve|원인과 개선 효과|Causes and impact|الأسباب والأثر
+brief|정보의 시차|Data delays|تأخّر البيانات
+tasks|업무의 기여|Work credit|المساهمة في العمل
+improve|개선 실적|Improvement credit|أثر التحسين
 fallback|상황별 계산과 화면 전환에는 자바스크립트가 필요합니다.|Enable JavaScript for interactive calculations.|يلزم تفعيل جافاسكريبت لتشغيل المحاكاة.
 map|제조 기능맵|Manufacturing map|خريطة التصنيع بالإنجليزية
 contact|파일럿 문의|Pilot enquiry|استفسار عن التجربة
-now|현재 구현 범위|Current features|الوظائف الحالية
-scope|Team Tasks 업무카드 배정·수락·완료 보고·검수. 이 페이지의 데이터 연계, 기여율, 일정 조정 및 개선 분석은 설계 예시이며 실제 발송이나 인사 평가는 없습니다.|Team Tasks supports assignment, acceptance, completion reports and review. Data connections, credit shares, scheduling and improvement analysis here are design examples. No requests are sent or personnel rated.|يدعم Team Tasks إسناد المهام وقبولها والإبلاغ عن الإنجاز والمراجعة. ربط البيانات ونسب المساهمة والجدولة وتحليل التحسين أمثلة تصميمية. لا تُرسل طلبات ولا يُقيّم الموظفون.
+now|Flowmatic 업무카드|Flowmatic task cards|بطاقات مهام Flowmatic
+scope|같은 요청이 반복되는 지점을 찾고 개선 전후의 공수를 비교합니다. 검수자가 승인한 순절감은 각 개선자의 ‘내 실적’에 남습니다.|Trace repeated requests and compare labor before and after the change. Each contributor’s record shows their share of verified net time saved.|تتبّع الطلبات المتكررة وقارن وقت العمل قبل التغيير وبعده. يظهر نصيب كل مساهم من صافي الوقت المعتمد في سجل إنجازاته.
 # Line snapshot
-briefTitle|교대 전 생산 현황|Shift briefing|ملخص الوردية
-briefIntro|가공 2라인 · 14시 · A 기종에서 B 기종으로 전환 예정. 재고와 실적이 제때 연결되면 담당자는 누락된 항목만 확인합니다.|Line 2 · 14:00 · Changeover from A to B. Timely stock and output data leave only missing items to check by hand.|الخط الثاني · الساعة 14:00 · انتقال مرتقب من الطراز A إلى B. عندما تصل بيانات المخزون والإنتاج في وقتها يقتصر التحقق اليدوي على البنود الناقصة.
+briefTitle|재고의 여유는 다음 양품이 나올 시간에 달려 있다|The next good part sets the stock buffer you need|موعد خروج القطعة السليمة التالية يحدد مخزون الأمان المطلوب
+briefIntro|오후 2시, 가공 2라인은 A를 마치고 B로 전환합니다. A의 생산 속도가 떨어지면 B의 첫 양품이 늦어집니다. 그 사이에도 B의 재고는 줄어듭니다.|At 2 pm, Line 2 is finishing A before switching to B. If A slows down, the first good B arrives later. In the meantime, stock of B keeps falling.|الساعة الثانية ظهرًا، يستعد الخط الثاني للانتقال من A إلى B. إذا تباطأ إنتاج A تأخّر خروج أول قطعة سليمة من B بينما يستمر استهلاك مخزونها.
 manual|수기 취합|Manual checks|جمع يدوي
 auto|시스템 연계|Connected data|بيانات مترابطة
 normal|정상|On plan|حسب الخطة
@@ -22,7 +22,7 @@ slow|UPH 하락|Lower output|تراجع الإنتاج
 halt|라인 정지|Line stop|توقف الخط
 late|재고 미갱신|Stale stock|سجل قديم
 handCount|직접 취합할 항목|Manual checks|بنود تتطلب تحققاً يدوياً
-countNote|현황표 항목 수입니다. 실제 절감 시간은 별도 측정이 필요합니다.|Counts refer to fields. Time savings require measurement.|العدد لبنود الجدول. يتطلب توفير الوقت قياساً منفصلاً.
+countNote|연결된 항목은 자동으로 채워집니다. 갱신이 끊긴 항목만 직접 확인합니다.|Connected sources fill the report. Only stale entries need a manual check.|تُملأ الخانات من المصادر المتصلة ويقتصر التحقّق اليدوي على البيانات المتأخرة.
 collecting|현황표 작성 중|Collecting line data|جمع بيانات الخط
 clickRows|항목을 선택해 창고, 현장, 생산관리에서 정보를 받습니다.|Select a row to collect data from stores, the line or planning.|اختر بنداً لجمع بيانات المخزن أو الخط أو التخطيط.
 fields|라인 현황표|Line snapshot|حالة الخط
@@ -52,14 +52,14 @@ safetyAt|안전재고 도달|Safety threshold|بلوغ حد الأمان
 firstAt|B 첫 양품|First good B unit|أول وحدة سليمة B
 stockTitle|B 기종 재고 전망|Model B stock outlook|توقعات مخزون B
 recount|실사 수량 반영|Apply physical count|تطبيق الجرد
-recountLabel|B 실사 수량 예시|Sample gross count for B|مثال لجرد B الإجمالي
-stockMethod|실물 수량에서 예약 20개와 보류 8개를 차감합니다. B는 시간당 24개씩 소진되며 첫 양품 전 입고는 없다고 가정합니다.|Deduct 20 reserved and 8 on hold. B is drawn at 24 units per hour with no receipts before the first good unit.|تُخصم 20 وحدة محجوزة و8 معلقة. يُستهلك 24 من B كل ساعة دون استلام قبل أول وحدة سليمة.
+recountLabel|B 실사 수량|Physical count of B|العدّ الفعلي للصنف B
+stockMethod|실사 수량에서 예약 20개와 보류 8개를 뺍니다. B는 첫 양품이 나올 때까지 입고 없이 시간당 24개씩 줄어듭니다.|Deduct 20 reserved units and 8 on hold. Until the first good part arrives, B falls by 24 units per hour with no receipts.|يُخصم من العدد الفعلي 20 قطعة محجوزة و8 معلقة. ينخفض مخزون B بمقدار 24 قطعة في الساعة حتى وصول أول قطعة سليمة.
 method|계산 근거|Calculation basis|أساس الحساب
 lineMath|A 잔량 60개를 최근 한 시간의 양품 속도로 나누고 교체·초품 확인 15분을 더합니다. 계획은 60 UPH, 변경 시작 15:00입니다.|Divide 60 remaining A units by good output over the last hour, then add 15 minutes for setup and inspection. Plan: 60 units per hour, changeover at 15:00.|تُقسم الوحدات الستون المتبقية على معدل الساعة الأخيرة وتُضاف 15 دقيقة للإعداد والفحص. الخطة 60 وحدة في الساعة والتغيير 15:00.
-laborMath|계획 공수 135인·분 ÷ 1인당 순작업 50분을 올림해 3명으로 계산했습니다. 3명 배치 시 부하율은 135 ÷ 150 = 90%입니다. 현장 자격과 동시 작업 조건은 별도로 확인합니다.|135 planned worker-minutes divided by 50 available minutes per person rounds up to 3. With 3 assigned, workload is 135 ÷ 150 = 90%. Check qualifications and concurrent tasks separately.|قسمة 135 دقيقة عمل على 50 دقيقة متاحة للفرد تعطي 3 أفراد بالتقريب للأعلى. العبء 135 ÷ 150 = 90%. تُراجع المؤهلات وتزامن الأعمال بصورة منفصلة.
+laborMath|135인·분을 1인당 순작업 50분으로 나누고 올림하면 3명이 필요합니다. 3명 배치 시 부하율은 135 ÷ 150 = 90%입니다.|135 person-minutes divided by 50 available minutes per person rounds up to three people. Their load is 135 ÷ 150 = 90%.|بقسمة 135 دقيقة عمل على 50 دقيقة متاحة للفرد وتقريب الناتج إلى الأعلى نحتاج إلى 3 أشخاص. نسبة الإشغال 135 ÷ 150 = 90%.
 # Each case has one work ID. "/" separates roles or outputs.
-teamTitle|업무에 드는 시간과 성과의 귀속|Workload and credit for results|عبء العمل ونسبة المساهمة في النتائج
-teamIntro|요청을 수락하면 그만큼 수행 부서의 가용 시간이 줄어듭니다. 실적은 검수한 결과물을 만든 사람에게 돌아갑니다. 요청 전과 검수 후의 상황을 각각 시험할 수 있습니다.|An accepted request uses the receiving team’s available time. Credit follows verified contributions. Scheduling and review can be tested separately.|يستهلك الطلب المقبول من وقت الفريق المنفّذ. وتُنسب النتائج المعتمدة إلى من أنجزها. يمكن تجربة الجدولة والمراجعة كلٌّ على حدة.
+teamTitle|부서를 넘어간 일도 공장의 시간을 쓴다|A handoff still costs the factory time|الوقت الذي يقضيه قسم آخر يظل من وقت المصنع
+teamIntro|한 번의 요청이 여러 사람의 하루를 바꿉니다. 수락한 사람의 일정에서 필요한 시간을 확보하고, 검수한 결과물마다 누가 얼마만큼 기여했는지 남깁니다.|One request can change several people’s day. Reserve time on each person’s schedule when they accept, then credit each reviewed deliverable to its contributors.|طلب واحد قد يغيّر يوم عدة أشخاص. يُحجز وقت كل مشارك عند القبول ثم تُسجّل مساهمته في كل نتيجة بعد اعتمادها.
 cases|불량 개선/실적 확인/자산 실사/시제품 일정/ERP 중량|Defect report/Output checks/Asset audit/Sample run/ERP weights|معالجة العيوب/مراجعة الإنتاج/جرد الأصول/جدول العينة/أوزان ERP
 titles|불량 원인 분석 및 개선대책서/생산실적 반영 확인/정기 유형자산 실사/시제품 후속 공정 일정/ERP 소재·가공 중량 검토|Corrective action report/Output reconciliation/Fixed asset count/Sample production schedule/ERP input and finished weights|تقرير الإجراءات التصحيحية/مطابقة الإنتاج/جرد الأصول/جدول العينة/مراجعة الأوزان في ERP
 senders|품질대응/생산관리/재경/개발/원가|Quality liaison/Planning/Finance/Development/Costing|تنسيق الجودة/التخطيط/المالية/التطوير/التكاليف
@@ -95,71 +95,84 @@ excess|초과|Overload|تجاوز
 cap|기준선 100%|100% capacity|الحد 100%
 tooMuch|{0}의 업무가 {1}시간 초과됩니다. 처리일을 변경하거나 우선순위를 협의합니다.|{0} is {1} h over capacity. Change the date or discuss priorities.|يتجاوز عبء {0} القدرة المتاحة بمقدار {1} س. يلزم تعديل الموعد أو مراجعة الأولويات.
 okLoad|처리 가능한 일정입니다. 담당자가 수락해야 공수가 예약됩니다.|The work fits. Time is reserved only after acceptance.|الوقت كافٍ. تُحجز الساعات بعد قبول المنفذين فقط.
-accept|수락 시연|Simulate acceptance|محاكاة القبول
-accepted|요청을 수락해 추가 공수를 예약한 예시입니다.|Example accepted. The requested hours are now reserved.|في هذا المثال قُبل الطلب وحُجزت الساعات.
+accept|공수 예약|Reserve time|حجز الوقت
+accepted|요청을 수락해 담당자의 작업 시간을 확보했습니다.|The request is accepted and the time is reserved.|قُبل الطلب وحُجز وقت العمل.
 change|다시 조정|Adjust again|إعادة التعديل
 pickTime|부서별 작업 시간 조정|Schedule each handoff|جدولة أعمال الفرق
-sequence|시작 시각을 직접 정합니다. 이 예시는 순차 작업이며 12~13시를 제외하고 18시까지 완료해야 합니다.|Choose each start time. Work runs in sequence, with a break from 12:00 to 13:00 and an 18:00 deadline.|حدّد وقت البدء لكل مهمة بالتسلسل. الاستراحة من 12:00 إلى 13:00 والموعد النهائي 18:00.
+sequence|시작 시각을 정하세요. 앞 공정이 끝나면 다음 공정이 시작됩니다. 점심시간은 12~13시, 마감은 18시입니다.|Choose each start time. Steps run in sequence, with lunch from noon to 1 pm and a 6 pm deadline.|حدّد وقت بدء كل عملية بالتتابع. الاستراحة من الظهر إلى الواحدة والتسليم في السادسة مساءً.
 clash|일정 충돌|Time conflict|تعارض
 overlap|기존 일정과 겹침|Already booked|محجوز مسبقاً
 order|앞 공정 종료 전|Previous operation unfinished|العملية السابقة لم تنته
 hint|가공기술 C의 13시는 이미 예약됐습니다. 14시로 조정할 수 있습니다.|Engineer C is booked at 13:00. Try 14:00.|لدى المهندس C حجز عند 13:00. يمكن اختيار 14:00.
 fix|기존 예약과 선후 공정을 확인합니다.|Check bookings and operation order.|تحقق من الحجوزات وتسلسل العمليات.
 free|충돌이 없습니다. 담당자가 부서 간 합의 후 확정합니다.|No conflicts. The coordinator confirms after the teams agree.|لا تعارض. يعتمد المنسق الجدول بعد اتفاق الفرق.
-confirm|일정 확정 시연|Confirm schedule|اعتماد الجدول
-scheduled|담당자가 직접 일정을 확정한 예시입니다.|The coordinator confirmed this example schedule.|اعتمد المنسق الجدول في هذا المثال.
+confirm|일정 확정|Confirm schedule|اعتماد الجدول
+scheduled|담당자별 작업 시간과 순서가 정해졌습니다.|Each person has a time slot in the agreed sequence.|حُدّد وقت كل مشارك وترتيب العمل.
 creditHead|개인별 기여율|Individual credit|المساهمة الفردية
 creditNote|사전에 합의한 작업별 비중을 검수 후 합산합니다. 단순 전달은 요청 이력에만 남습니다.|Sum the agreed shares of reviewed outputs. Forwarding alone stays in the request history.|تُجمع الحصص المتفق عليها بعد مراجعة النتائج. تُسجّل الإحالة وحدها في سجل الطلب.
-review|결과물 검수 시연|Review outputs|مراجعة النتائج
+review|결과물 검수|Review deliverables|مراجعة النتائج
 all|모두 검수|Verify all|اعتماد الكل
 none|검수 전으로|Clear review|إلغاء الاعتماد
 verified|검수 반영|Verified|معتمد
 pending|보류|Pending|معلّق
 keep|미검수 몫은 보류되며 타인에게 넘어가지 않습니다. 기여율은 개별 업무 안에서만 계산합니다.|Unverified shares remain pending and are never transferred. Percentages apply to this request alone.|تبقى الحصص غير المعتمدة معلّقة ولا تنتقل إلى الآخرين. تنطبق النسب على هذا الطلب وحده.
 record|개인 실적 기록|Individual work record|سجل المساهمات الفردية
-save|CSV 예시 저장|Save sample CSV|حفظ مثال CSV
+save|실적 CSV 저장|Save credit as CSV|حفظ سجل المساهمة بصيغة CSV
 history|요청 이력만 기록|Request history only|سجل طلب فقط
 noProof|검수 결과물 없음|No verified outputs|لا نتائج معتمدة
 # Rework and prevention
-improveTitle|시스템의 빈틈은 사람의 일이 된다|Gaps between systems create work|ثغرات النظام تولّد عملاً إضافياً
-improveIntro|이미 기록한 정보를 다시 묻는다면 입력부터 사용까지 어디서 정보가 끊겼는지 추적합니다. 원인을 고친 뒤에도 같은 확인이 필요한지, 다른 부서에 일이 생겼는지 함께 살핍니다.|When people ask for information already on record, trace it from entry to use. After a repair, check whether the work disappeared or moved to another team.|عند طلب معلومة مسجّلة من قبل، يُتتبّع مسارها من الإدخال إلى الاستخدام. وبعد الإصلاح يُتحقّق من تراجع العمل أو انتقاله إلى فريق آخر.
+improveTitle|매번 누군가 해결해 주면, 원인은 숨어 버린다|A reliable workaround can hide a recurring fault|الحلول اليدوية المتكررة قد تحجب أصل المشكلة
+improveIntro|교대 때마다 같은 수량을 묻고 답하면 오늘 생산은 이어집니다. 업무카드에 쌓인 재요청과 대기, 인계를 따라가면 왜 내일도 같은 전화가 오는지 보입니다.|A call at every shift change keeps production moving today. Follow repeated requests, waits and handoffs in task cards to see why that call will come again tomorrow.|مكالمة عند كل تبديل للوردية تُبقي الإنتاج مستمرًا اليوم. تتبّع الطلبات المتكررة والانتظار والإحالات في بطاقات المهام لتعرف لماذا ستتكرر المكالمة غدًا.
 patterns|실적 반영 지연/ERP 중량 차이|Delayed output data/ERP weight mismatch|تأخر ظهور الإنتاج/اختلاف أوزان ERP
 patternHead|시스템의 빈틈 확인|Trace the system gap|تتبّع الخلل
-obs|확인한 현상|Observed|الملاحظة
-hyp|원인 가설|Hypothesis|السبب المحتمل
-check|담당자 확인|Human review|مراجعة المسؤول
-fixHead|재발 방지안|Preventive action|إجراء وقائي
-feedObs|생산팀이 실적을 등록해도 계획 화면의 수량은 바뀌지 않습니다. 생산관리팀은 교대 때마다 현장에 같은 수량을 다시 묻습니다.|The line reports its output, but the planning screen stays unchanged. Planners ask for the same quantity each shift.|يسجل الفريق الكميات المنتجة لكن شاشة التخطيط لا تتحدث، فيطلب المخططون الأرقام نفسها كل وردية.
-feedHyp|두 화면의 집계 시각이 다르거나 작업장 코드가 일치하지 않아 일부 기록이 제외됐을 가능성이 있습니다.|Different cut-off times or unmatched work centre codes could exclude some records.|قد تؤدي فروق توقيت التجميع أو رموز مراكز العمل غير المتطابقة إلى استبعاد سجلات.
+obs|반복되는 일|Recurring work|العمل المتكرر
+hyp|원인 후보|Possible cause|السبب المحتمل
+check|근거 대조|Check the evidence|مطابقة الأدلة
+fixHead|기준 변경|Change the rule|تعديل القاعدة
+feedObs|현장은 실적을 입력했습니다. 계획표는 그대로입니다. 교대조가 또 전화를 겁니다.|The line logged the output. The plan never changed. The next shift picks up the phone again.|سجّل الخط الكمية وبقيت الخطة كما هي. عند تبديل الوردية يتكرر الاتصال.
+feedHyp|작업장 코드가 다르면 같은 설비의 실적도 계획표에서 빠집니다. 갱신이 늦어져도 같은 일이 벌어집니다.|A station code mismatch can leave output off the plan. A delayed update can look identical.|قد تختفي الكمية من الخطة لاختلاف رمز المحطة. وقد يحدث الشيء نفسه بسبب تأخّر التحديث.
 feedCheck|동일 작업지시의 실적 확정 시각, 전송 이력, 계획 화면의 갱신 시각과 작업장 코드를 대조합니다.|For the same order, compare confirmation, transfer and refresh times along with work centre codes.|تُقارن أوقات التأكيد والنقل وتحديث الشاشة ورموز مراكز العمل لأمر العمل نفسه.
-feedFix|작업장 코드가 원인이면 두 시스템의 코드를 연결하고 누락 건을 표시합니다. 다음 교대부터 계획 화면의 수량을 원본과 대조합니다.|If work centre codes differ, match them across systems and flag missing records. Reconcile the schedule with the source starting next shift.|إذا اختلفت رموز مراكز العمل، تُربط الرموز بين النظامين وتُميّز السجلات الناقصة. تُطابق الخطة مع المصدر بدءاً من الوردية التالية.
+feedFix|코드가 어긋난 작업장을 연결하고 빠진 실적을 표시합니다. 다음 교대에 원장과 계획표가 일치하는지 확인합니다.|Link mismatched station codes and flag missing output. At the next handoff, reconcile the plan against the production record.|اربط رموز المحطات المختلفة وحدّد الكميات المفقودة. طابق الخطة مع سجل الإنتاج عند الوردية التالية.
 wObs|ERP에 소재 1.20 kg, 가공 후 1.35 kg이 등록돼 있습니다. 원가팀이 차이를 발견했습니다.|Costing found 1.20 kg input and 1.35 kg finished weight in ERP.|وجد فريق التكاليف في ERP أن وزن الخامة 1.20 كغ والوزن النهائي 1.35 كغ.
 processKind|단순 절삭/부품 추가 조립|Cutting only/Parts added|قطع فقط/إضافة مكونات
 cutHyp|동일 단품에서 제거 가공만 했다면 단위, 품번 개정, 입력 위치 또는 측정 기준이 다를 수 있습니다.|If only material was removed, units, revisions, field mapping or measurement methods may differ.|إذا أزيلت مادة فقط فقد تختلف الوحدات أو المراجعات أو الحقول أو طريقة القياس.
 cutCheck|같은 단품·개정·단위인지 확인한 뒤 실측값과 승인 기록을 비교합니다. 허용오차를 벗어나면 검토를 요청합니다.|Match part, revision and unit. Compare measured and approved values and flag differences outside tolerance.|تُطابق القطعة والمراجعة والوحدة وتُقارن القياسات بالقيم المعتمدة ويُراجع تجاوز السماحية.
 cutFix|소재보다 무거운 단순 절삭품은 확정 전에 표시합니다. 담당자의 검증과 승인 후 수정합니다.|Flag excess weight before release. A reviewer validates and approves corrections.|يُنبه إلى الوزن الزائد قبل الاعتماد. يتحقق المسؤول من التصحيح ويعتمده.
-assemblyHyp|추가 부품의 중량이 포함된 조립품일 수 있습니다. 소재 단품과의 차이만으로는 오류를 판정할 수 없습니다.|Added parts may explain the increase. The base part alone is an insufficient reference.|قد تفسّر الأجزاء المضافة الزيادة. لا تكفي المقارنة بالخامة للحكم بوجود خطأ.
-assemblyCheck|자재명세서의 부품 중량과 가공 손실을 대조합니다. 예를 들어 1.20 − 0.05 + 0.20 = 1.35 kg이면 수치가 일치합니다.|Reconcile the bill of materials and machining loss. For example, 1.20 − 0.05 + 0.20 = 1.35 kg balances.|تُراجع قائمة المواد وفاقد التشغيل. مثلاً يتطابق الوزن عند 1.20 − 0.05 + 0.20 = 1.35 كغ.
-assemblyFix|단품과 조립품에 서로 다른 검증 규칙을 적용합니다. 근거가 없으면 자동 수정하지 않고 확인을 요청합니다.|Use distinct part and assembly rules. When evidence is missing, ask for confirmation and leave the record unchanged.|تُطبّق قواعد مختلفة للقطع والتجميعات. عند غياب الدليل يُطلب التأكيد دون تعديل السجل.
-shared|업무 수행과 원인 개선의 구분|Work completed and work prevented|تنفيذ العمل والحدّ من تكراره
-sharedNote|건별 대응은 검수한 결과물을 근거로 수행자의 실적으로 인정합니다. 같은 일이 다시 생기지 않도록 시스템을 고친 사람의 기여는 변경 이력과 재발 건수로 따로 확인합니다.|The reviewed output documents who handled the case. A verified change and fewer recurrences document who prevented future work. The number of messages alone cannot establish contribution.|تُوثّق النتيجة المعتمدة مساهمة من عالج الحالة. ويُوثّق سجل التعديل وتراجع تكرار الخلل مساهمة من أصلح السبب. عدد الرسائل وحده لا يثبت المساهمة.
-impact|공장 전체의 재확인 공수|Recheck hours across all teams|وقت إعادة التحقق لدى جميع الفرق
-metricIntro|같은 조건의 업무 100건에서 재확인 건수와 건당 공수를 곱합니다. 같은 건의 재요청은 묶고, 모든 참여자의 작업 시간을 중복 없이 합산합니다.|For 100 comparable records, multiply cases needing a recheck by person-minutes per case. Group follow-ups and count each participant’s time once across all teams.|لكل 100 سجل متماثل، يُضرب عدد الحالات المحتاجة إلى مراجعة في دقائق العمل لكل حالة. تُجمع المتابعات مع الحالة الأصلية ويُحتسب وقت كل مشارك مرة واحدة.
+assemblyHyp|추가한 부품이 절삭으로 줄어든 중량보다 무거우면 조립품은 소재보다 무거워집니다.|An assembly weighs more than the raw part when added components outweigh the material removed.|يزيد وزن التجميع على وزن الخام إذا تجاوز وزن الأجزاء المضافة وزن المادة المزالة.
+assemblyCheck|자재명세서에서 절삭 손실과 추가 부품을 대조합니다. 1.20 − 0.05 + 0.20 = 1.35 kg입니다.|Reconcile the bill of materials with the material removed and parts added. 1.20 − 0.05 + 0.20 = 1.35 kg.|طابق الفاقد والأجزاء المضافة مع قائمة المواد. 1.20 − 0.05 + 0.20 = 1.35 kg.
+assemblyFix|단품은 절삭량으로, 조립품은 부품 구성까지 포함해 검증합니다. 근거가 빠진 항목은 담당자에게 보냅니다.|Check cut parts against stock removal and assemblies against the full parts list. Route gaps in the records to the owner.|تحقّق من القطعة المفردة بكمية المادة المزالة ومن التجميع بقائمة الأجزاء. أرسل السجلات الناقصة إلى المسؤول.
+shared|오늘의 해결과 내일부터의 절감|Today’s fix and tomorrow’s savings|حلّ اليوم ووفر الغد
+sharedNote|해결한 사람은 검수받은 결과물로, 반복을 없앤 사람은 전 부서에서 줄어든 순공수로 기여를 인정받습니다.|A reviewed result earns credit for the task. Verified time saved across all teams earns credit for preventing its return.|تُحتسب النتيجة المعتمدة لمن أنجز المهمة ويُسجَّل صافي الوقت الموفّر في جميع الأقسام لمن منع تكرارها.
+impact|한 번 고쳐서 되찾는 시간|The time one change gives back|الوقت الذي يستعيده المصنع بتغيير واحد
+metricIntro|같은 업무 100건을 놓고 전 부서의 재확인 공수를 비교하세요. 같은 요청에서 오간 답변은 한 건으로 묶습니다.|Compare rechecks across all teams for 100 equivalent records. Count follow-ups on the same request once.|قارن وقت إعادة التحقّق في جميع الأقسام لكل 100 سجل متماثل. تُحسب متابعات الطلب نفسه مرة واحدة.
 rateInputs|재확인 건수/건당 공수(인·분)|Cases rechecked/Person-minutes per case|حالات المراجعة/دقائق العمل لكل حالة
 prior|개선 전|Before|قبل
 after|개선 후|After|بعد
 per100|처리 100건당 공수|Work per 100 transactions|العمل لكل 100 معاملة
 delta|재확인 공수 변화|Change in recheck time|التغيّر في وقت المراجعة
-assumption|가정값으로 계산한 재확인 시간입니다. 개선에 든 비용과 시간은 별도로 검토하며, 기능맵의 절감률에 더하지 않습니다.|Sample recheck hours only. Implementation time and cost require separate review. These figures do not affect the map’s savings estimates.|أوقات المراجعة افتراضية. تُدرس تكاليف الإصلاح ووقته بشكل مستقل ولا تُضاف النتائج إلى الوفورات المقدّرة في الخريطة.
-openTask|연결된 요청 사례|Related request|الطلب المرتبط
+assumption|아래에서 개선에 쓴 시간을 빼고 누가 얼마를 절감했는지 확인하세요.|Deduct the time spent making the change below to see each contributor’s share.|اطرح أدناه وقت تنفيذ التغيير لترى نصيب كل مساهم من الوفر.
+openTask|업무카드 열기|Open task card|فتح بطاقة المهمة
 nextStep|다음 단계|Next|التالي
 feedLink|실적 정보가 끊긴 지점 찾기|Trace the missing update|تتبّع التحديث المفقود
 supply|재고가 기준을 밑돌기 전에 보충 계획을 검토합니다.|Review replenishment before stock falls below target.|تُراجع خطة التوريد قبل انخفاض المخزون.
 recSource|B 실사 반영|B count applied|تم تحديث جرد B
 recheck|원인 확인과 개선|Diagnosis and correction|التشخيص والتصحيح
-compareModes|담당 부서만 변경/원인 개선 가정|Reassignment only/Process fix|نقل العمل فقط/إصلاح السبب
+compareModes|담당 부서만 변경/원인 제거|Change the owner/Remove the cause|تغيير القسم المسؤول/معالجة السبب
 compareLabel|변경 조건|Scenario|سيناريو التغيير
-transferNote|재확인 건수와 건당 시간이 같으면 담당 부서가 바뀌어도 총공수는 그대로입니다.|With the same number and duration of checks, a new owner makes no difference to total hours.|عند ثبات عدد المراجعات ومدتها يبقى مجموع ساعات العمل ثابتاً ولو تغيّر الفريق.
-fixNote|개선 후에도 필요한 확인은 남겨 둡니다. 재확인 공수가 줄고 누락·오류가 늘지 않았는지 같은 기준으로 검증합니다.|Retain necessary controls. Verify that effort fell without an increase in omissions or errors under the same criteria.|تبقى الضوابط الضرورية قائمة. يُتحقق من انخفاض الجهد دون ارتفاع حالات السهو أو الأخطاء وفق المعايير نفسها.
+transferNote|일을 넘겨도 공장 전체의 공수는 그대로입니다.|Moving the work leaves total labor unchanged.|نقل العمل يُبقي إجمالي الوقت كما هو.
+fixNote|필수 검사를 유지하면서 반복 확인에 쓴 시간의 차이를 비교합니다.|Compare repeat checks while keeping all required inspections in place.|قارن وقت إعادة التحقّق مع الإبقاء على الفحوص الإلزامية.
 formula|재확인 건수 × 건당 인·분 ÷ 60|Rechecked cases × person-minutes per case ÷ 60|عدد الحالات × دقائق العمل للحالة ÷ 60
-jumpImpact|공수 비교|Compare hours|مقارنة الساعات
+jumpImpact|실적 계산하기|Calculate credit|حساب المساهمة
+gainHeading|다음 교대가 아낀 시간은 개선자의 실적이 된다|Time the next shift saves goes on the contributor’s record|الوقت الذي توفره الوردية التالية يُسجّل لمن حسّن العمل
+gainIntro|공장 전체가 아낀 시간에서 개선에 쓴 시간을 뺍니다. 품질을 지키고 검수자가 승인한 순절감만 기여율에 따라 한 번씩 반영합니다.|Deduct implementation time from the hours saved across the factory. Once quality holds and a reviewer approves, credit each contributor’s share of the net saving once.|نطرح وقت التنفيذ من الوقت الموفّر في المصنع كله. بعد ثبات الجودة واعتماد المراجع يُسجَّل نصيب كل مساهم من صافي الوفر مرة واحدة.
+cost|개선에 쓴 시간(인·분)|Implementation time (person-minutes)|وقت التنفيذ (دقائق عمل)
+gate|검증 결과|Review outcome|نتيجة التحقّق
+outcomes|품질 유지·승인/오류율 상승/카드 다시 열기|Quality held, approved/Error rate rose/Reopen evidence|ثبات الجودة والاعتماد/ارتفاع نسبة الأخطاء/إعادة فتح بطاقة الإثبات
+gainLabels|순절감/개선자 A · 60%/개선자 B · 40%|Net saving/Contributor A · 60%/Contributor B · 40%|صافي الوفر/المساهم A · 60%/المساهم B · 40%
+minutes|{0}인·분|{0} person-min|{0} دقيقة عمل
+approved|검증 완료 · 순절감 {0}시간을 두 개선자에게 배분했습니다.|Verified · {0} net hours shared between two contributors.|تم الاعتماد وتوزيع صافي الوفر البالغ {0} ساعة على المساهمَين.
+withheld|실적 보류 · 오류율이 오른 원인을 확인하고 다시 측정합니다.|Credit on hold · Investigate the rise in errors and measure again.|تعليق الاعتماد حتى معرفة سبب ارتفاع الأخطاء وإعادة القياس.
+revoked|실적 철회 · 근거 카드를 다시 열면 연결된 실적도 함께 빠집니다.|Credit withdrawn · Reopening the evidence removes both entries.|سُحبت المساهمتان من السجل بعد إعادة فتح بطاقة الإثبات.
+noGain|개선에 쓴 시간까지 회수해야 실적이 생깁니다.|Credit starts once the change has paid back its time.|يبدأ احتساب الإنجاز بعد استرداد وقت التنفيذ.
+sameWork|담당자는 바뀌었지만 공장이 되찾은 시간은 0분입니다.|The owner changed. The factory gained zero minutes.|تغيّر المسؤول وبقي الوقت الموفّر للمصنع صفرًا.
+gainMath|개선 전 − 개선 후 − 개선 투입 (인·분)|Before − After − Implementation (person-minutes)|قبل التحسين، بعده، ثم وقت التنفيذ بالدقائق

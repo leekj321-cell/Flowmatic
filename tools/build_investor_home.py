@@ -87,7 +87,7 @@ def system_gap_example(c):
 <strong><bdi>{total/60:g}</bdi> {e(c['units'])}</strong></li>''')
     return f'''<div class="wf-scenario" id="wf-gap">
 <div class="wf-request"><div><h3>{e(c['problem'])}</h3><p>{e(c['cause'])}</p></div></div>
-<div class="wf-results"><h3>{e(c['metric'])}</h3><ul>{''.join(rows)}</ul><p>{e(c['basis'])}</p></div>
+<div class="wf-results"><h3>{e(c['metric'])}</h3><ul>{''.join(rows)}</ul><p class="wf-equation">{e(c['basis'])}</p></div>
 </div>'''
 
 
@@ -169,7 +169,7 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <h3>{e(f['title'])}</h3><p class="feature-body">{e(f['body'])}</p><ul class="feature-outputs">{outputs}</ul>
 <div class="feature-actions"><button class="text-link" type="button" data-video-time="{f['time']}">{e(ui['watchScene'])} {arrow()}</button>
 <a class="text-link secondary-link" href="{e(f['linkPath'])}">{e(f['linkLabel'])} {arrow()}</a></div>
-<p class="scope-note">{e(f['scope'])}</p></div>
+</div>
 <figure class="feature-figure"><button type="button" class="image-open" data-open-shot="{key}" aria-label="{e(ui['zoom'] + ' · ' + f['tab'])}">
 <img src="{src}" alt="{e(f['alt'])}" width="1600" height="1000" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">{e(ui['zoom'])} ↗</span></button>
 <figcaption>{e(f['caption'])}</figcaption></figure></article>''')
@@ -265,11 +265,11 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.15-r3-operations',
+        'base_release': '2026.12.15-r4-system-gaps',
         'locales': list(COPY), 'content_date': '2026-12-15',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
-        'operations': ['brief','tasks','improve'], 'team_tasks_example': 'system-gaps', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
+        'operations': ['brief','tasks','improve'], 'team_tasks_example': 'verified-improvements', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: compact product homepages generated for KO / EN / AR.')
 

@@ -516,7 +516,22 @@ def browser_checks(base, baseline_commit=''):
             page.locator('[data-fix="1"]').wait_for()
             check(f'{lang}: cause correction matches the homepage comparison',
                   recheck_hours() == ['6', '2', '-4'])
+            def savings():
+                return page.locator('#credits strong bdi').all_text_contents()
+            check(f'{lang}: implementation time and balanced credit', savings() == ['180', '108', '72'])
+            for outcome in (1, 2):
+                page.locator(f'[data-review="{outcome}"]').click()
+                check(f'{lang}: no award for review status {outcome}', savings() == ['180', '0', '0'])
+            page.locator('[data-review="0"]').click()
+            page.locator('#cost').press('End')
+            check(f'{lang}: effort exceeding savings blocks credit', savings() == ['-60', '0', '0'])
+            page.locator('#cost').press('Home')
+            check(f'{lang}: no implementation labor', savings() == ['240', '144', '96'])
+            page.locator('#reset').click()
+            check(f'{lang}: review and expense reset', savings() == ['180', '108', '72'])
             page.locator('[data-fix="0"]').click()
+            check(f'{lang}: no credit from transferring work', savings() == ['0', '0', '0']
+                  and page.locator('#cost').is_disabled())
             check(f'{lang}: changing the owner alone saves no work',
                   recheck_hours() == ['6', '6', '0'] and page.locator('#range2').is_disabled()
                   and page.locator('#range3').is_disabled())
@@ -525,13 +540,14 @@ def browser_checks(base, baseline_commit=''):
                   page.locator('#range2').input_value() == '0' and recheck_hours() == ['0', '0', '0'])
             page.locator('[data-fix="1"]').click()
             check(f'{lang}: independent change can increase the total',
-                  recheck_hours() == ['0', '2', '+2'] and page.locator('#range2').is_enabled())
+                  recheck_hours() == ['0', '2', '+2'] and page.locator('#range2').is_enabled()
+                  and savings() == ['-180', '0', '0'])
             page.locator('#reset').click()
             check(f'{lang}: original recheck assumptions restored', recheck_hours() == ['6', '2', '-4'])
             page.locator('.casenav [href="#erp"]').click()
             page.locator('[data-kind="1"]').click()
             check(f'{lang}: second example uses independent assumptions',
-                  recheck_hours() == ['7.5', '2.5', '-5'])
+                  recheck_hours() == ['7.5', '2.5', '-5'] and savings() == ['240', '144', '96'])
             check(f'{lang}: assembly-specific evidence and responsive sizing',
                   '1.35' in page.locator('.trace').inner_text() and
                   page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))

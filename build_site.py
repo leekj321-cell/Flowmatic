@@ -666,8 +666,8 @@ PRODUCTS = {
         "outcome": {"ko": "Model-free Cycle Intelligence", "en": "Model-free Cycle Intelligence", "ar": "ذكاء دورة بلا نموذج"},
         "card_desc": {"ko": "대상을 선택하고 ROI를 정의한 뒤 사이클을 측정해 손실을 드러냅니다.", "en": "Select a target, define the ROI, measure the cycle, and reveal the loss.", "ar": "حدد الهدف، عرّف ROI، قِس الدورة، واكشف الخسارة."},
         "cta": {"ko": "CT 데모 보기", "en": "View CT demo", "ar": "شاهد عرض CT"},
-        "hero": {"ko": "Select. Define.|Measure. Reveal.", "en": "Select. Define.|Measure. Reveal.", "ar": "حدد. عرّف.|قِس. اكشف."},
-        "hero_body": {"ko": "학습데이터·라벨링·GPU 추론·전용 객체모델 없이 지정 움직임을 추적합니다. CSRT·ROI·결정론적 상태머신이 Cycle Event·Gantt·이상 Cycle 증거영상으로 변환합니다.", "en": "Flowmatic CT does not need training data, labeling, GPU inference, or a custom object model. A user selects the motion that represents the process cycle. CSRT tracking, ROI logic, and a deterministic state machine convert that motion into cycle events, Gantt charts, and abnormal-cycle evidence.", "ar": "لا يحتاج Flowmatic CT إلى بيانات تدريب أو وسم أو استدلال GPU أو نموذج كائن مخصص. يحدد المستخدم الحركة التي تمثل دورة العملية، ثم تحولها CSRT وROI ومنطق الحالة الحتمي إلى أحداث دورة ومخططات Gantt وأدلة دورة غير طبيعية."},
+        "hero": {"ko": "매번 늦는 1초가|교대 내내 쌓입니다.", "en": "A second lost each cycle|adds up all shift.", "ar": "ثانية تضيع في كل دورة|تتراكم طوال الوردية"},
+        "hero_body": {"ko": "영상에서 반복 동작의 시작과 끝을 잡습니다. 길어진 사이클을 골라 그 순간의 영상을 보면 어느 동작에서 시간이 새는지 알 수 있습니다.", "en": "Mark a repeating motion in the video. Compare cycles and replay the longest ones to see which movement took the extra time.", "ar": "حدّد بداية الحركة المتكررة ونهايتها في الفيديو. قارن الدورات وأعد عرض الأطول منها لتعرف الحركة التي استغرقت وقتًا إضافيًا."},
         "steps": {
             "ko": [("01", "기준 영역 관찰", "고정 카메라와 ROI로 반복 위치를 추적합니다."), ("02", "사이클 경계 검출", "움직임 변화에서 시작과 종료를 판정합니다."), ("03", "시간 데이터 생성", "검출 Event를 사이클타임과 공정 타임라인으로 변환합니다.")],
             "en": [("01", "Watch a reference area.", "Observe repeated positions with a fixed camera and ROI."), ("02", "Detect the cycle boundary.", "Detect start and finish from changes in field movement."), ("03", "Build time data.", "Turn detected events into cycle time and a process timeline.")],
@@ -717,8 +717,8 @@ PRODUCTS = {
         "outcome": {"ko": "공구 수명·재고·위치 관리", "en": "Tool life, stock, and location management", "ar": "إدارة عمر الأدوات والمخزون والموقع"},
         "card_desc": {"ko": "공구 식별, 수명, 재고, 위치를 하나의 운영 정보로 묶습니다.", "en": "Keep tool identity, life, stock, and location in one operating record.", "ar": "اجمع هوية الأداة وعمرها ومخزونها وموقعها في سجل تشغيلي واحد."},
         "cta": {"ko": "작동 방식 보기", "en": "See how it works", "ar": "شاهد طريقة العمل"},
-        "hero": {"ko": "공구 식별·공정 매핑·|수명 관리", "en": "Connect every tool|to its process.", "ar": "اربط كل أداة|بعمليتها."},
-        "hero_body": {"ko": "실물 공구의 식별 정보와 공정·수명·재고·위치·사용 상태를 단일 운영 기록으로 관리합니다.", "en": "Identify the physical tool and match the process. Keep life, stock, and location information aligned.", "ar": "عرّف الأداة الفعلية وطابقها مع العملية. حافظ على توافق العمر والمخزون والموقع."},
+        "hero": {"ko": "공구의 남은 수명이|다음 작업을 좌우합니다.", "en": "The next job depends on|the life left in the tool.", "ar": "تعتمد المهمة التالية|على العمر المتبقي للأداة"},
+        "hero_body": {"ko": "공구 한 자루를 어느 공정에서 얼마나 썼는지 연결합니다. 다음 작업에 쓸 수 있는 공구와 먼저 교체할 공구를 구분합니다.", "en": "Trace which operations used each tool and for how long. See which tools can take the next job and which need replacement first.", "ar": "تتبّع استخدام كل أداة ومدّته في كل عملية وحدّد الأدوات الجاهزة للمهمة التالية وتلك التي تحتاج إلى استبدال."},
         "steps": {
             "ko": [("01", "공구 식별", "라벨·사진에서 공구 ID를 추출합니다."), ("02", "공정 매핑", "공구와 공정 기록의 대응 관계를 확인합니다."), ("03", "운영 정보 갱신", "수명·재고·위치·사용 상태를 갱신합니다.")],
             "en": [("01", "Identify the physical tool.", "Read the tool identity from a label or photo."), ("02", "Match it to the process.", "Find and confirm the corresponding process record."), ("03", "Keep the record current.", "Update life, stock, location, and usage together.")],
@@ -743,8 +743,8 @@ PRODUCTS = {
         "outcome": {"ko": "Fleet와 라스트미터 실행", "en": "Fleet and last-meter execution", "ar": "تنفيذ الأسطول وآخر أمتار"},
         "card_desc": {"ko": "자재 요구를 Fleet 배정, 보급 이동, 라인사이드 투입 확인으로 연결합니다.", "en": "Connect material demand to fleet assignment, replenishment movement, and line-side input confirmation.", "ar": "اربط طلب المواد بتوزيع الأسطول وحركة التزويد وتأكيد الإدخال بجانب الخط."},
         "cta": {"ko": "작동 방식 보기", "en": "See how it works", "ar": "شاهد طريقة العمل"},
-        "hero": {"ko": "자재 요구부터|라인 투입 확인까지", "en": "Move material|before the line waits.", "ar": "حرّك المواد|قبل أن ينتظر الخط."},
-        "hero_body": {"ko": "자재 부족 감지, 실행자 배정, 보급 이동, 도킹, 라인사이드 투입 확인을 단일 Event로 추적합니다.", "en": "Detect demand and connect it to operators and the fleet. Close replenishment, docking, and input confirmation before shortage becomes downtime.", "ar": "اكتشف الطلب واربطه بالمشغّلين والأسطول. أغلق التزويد والإرساء وتأكيد الإدخال قبل أن يتحول النقص إلى توقف."},
+        "hero": {"ko": "라인이 멈추기 전에|자재가 도착해야 합니다.", "en": "Materials must arrive|before the line runs out.", "ar": "يجب أن تصل المواد|قبل نفاد مخزون الخط"},
+        "hero_body": {"ko": "라인이 자재를 쓰는 속도와 운반 시간을 대조하면 언제 출발해야 할지 보입니다. 요청부터 배정, 도착과 투입 확인까지 한 흐름으로 추적합니다.", "en": "Compare consumption with travel time to decide when to dispatch. Trace each request through assignment, arrival and loading.", "ar": "قارن معدل الاستهلاك بزمن النقل لتحديد موعد الإرسال. تتبّع كل طلب من الإسناد حتى الوصول والتغذية."},
         "steps": {
             "ko": [("01", "자재 요구 Event 생성", "잔량·CT·소비속도·재고 위치를 자재 요구 Event로 변환합니다."), ("02", "실행자 배정", "사람·AMR·지게차·드론 상태를 기준으로 실행 경로를 선정합니다."), ("03", "라스트미터 종결", "도착·도킹·투입 확인·빈 용기 회수까지 Event 상태를 추적합니다.")],
             "en": [("01", "Detect demand.", "Turn level, CT, consumption speed, and material location into a material-demand event."), ("02", "Assign the agent.", "Use operator, AMR, forklift, and drone state to choose the lower-loss execution path."), ("03", "Close the last meter.", "Track arrival, docking, input confirmation, and empty-container return until the event closes.")],
@@ -843,9 +843,9 @@ PRODUCTS = {
 PRODUCTS = {slug: PRODUCTS[slug] for slug in ("ct", "quality", "nc", "work-standard", "tms", "amr")}
 
 PRODUCTS["ct"]["status_badges"] = {
-    "ko": [("is-demo", "Functional prototype · 현장 검증 중")],
-    "en": [("is-demo", "Functional prototype · field validation ongoing")],
-    "ar": [("is-demo", "نموذج وظيفي · التحقق الميداني مستمر")],
+    "ko": [("is-demo", "CURRENT · 영상으로 사이클 분석")],
+    "en": [("is-demo", "CURRENT · Video cycle analysis")],
+    "ar": [("is-demo", "CURRENT · تحليل الدورة بالفيديو")],
 }
 PRODUCTS["nc"]["status_badges"] = {
     "ko": [("is-demo", "Public browser demo"), ("is-progress", "Desktop functional prototype")],
@@ -915,9 +915,9 @@ PRODUCTS["work-standard"]["status_badges"] = {
 }
 PRODUCTS["tms"]["status_badges"] = {
     lang: [("is-preview", label)] for lang, label in {
-        "ko": "Tool engineering context · development preview",
-        "en": "Tool engineering context · development preview",
-        "ar": "سياق هندسة الأداة · معاينة تطوير",
+        "ko": "PILOT · 공정별 공구 수명",
+        "en": "PILOT · Tool life by operation",
+        "ar": "PILOT · عمر الأداة حسب العملية",
     }.items()
 }
 PRODUCTS["amr"]["display"] = {
@@ -927,26 +927,26 @@ PRODUCTS["amr"]["display"] = {
 }
 PRODUCTS["amr"]["status_badges"] = {
     lang: [("is-preview", label)] for lang, label in {
-        "ko": "AMR = execution actor · safety integration pending",
-        "en": "AMR = execution actor · safety integration pending",
-        "ar": "AMR منفذ · تكامل السلامة قيد التحقق",
+        "ko": "PILOT · 자재 보급 시뮬레이션",
+        "en": "PILOT · Material flow simulation",
+        "ar": "PILOT · محاكاة إمداد المواد",
     }.items()
 }
 
 
 QUALITY_STATUS = {
     "ko": [
-        ("Working prototype", ["불량·손실·우선순위 구조", "개선 Worklist", "효과 확인과 재발 상태"]),
-        ("Evidence / input layer", ["Inspection 증빙", "품목·LOT·원인·기간 문맥"]),
-        ("Integration in progress", ["Inspection 결과 연동", "현장 데이터와 기준단가 provenance 확인"]),
+        ("CURRENT · 개선 과제", ["불량·손실·우선순위 구조", "개선 과제 목록", "효과 확인과 재발 상태"]),
+        ("검사 근거", ["검사 기록", "품목·LOT·원인·기간 문맥"]),
+        ("PILOT · 현장 연동", ["검사 결과 연동", "현장 기록과 기준단가 출처 대조"]),
     ],
     "en": [
-        ("Working prototype", ["Defect, loss, and priority structure", "Improvement worklist", "Effect verification and recurrence state"]),
+        ("CURRENT · Improvement worklist", ["Defect, loss, and priority structure", "Improvement worklist", "Effect verification and recurrence state"]),
         ("Evidence / input layer", ["Inspection evidence", "Item, LOT, cause, and period context"]),
-        ("Integration in progress", ["Inspection-result integration", "Field data and reference-price provenance checks"]),
+        ("PILOT · Integration", ["Inspection-result integration", "Field data and reference-price provenance checks"]),
     ],
     "ar": [
-        ("نموذج عامل", ["بنية العيب والخسارة والأولوية", "قائمة أعمال التحسين", "التحقق من الأثر وحالة التكرار"]),
+        ("CURRENT · مهام التحسين", ["بنية العيب والخسارة والأولوية", "قائمة أعمال التحسين", "التحقق من الأثر وحالة التكرار"]),
         ("طبقة الأدلة والإدخال", ["أدلة Inspection", "سياق الصنف وLOT والسبب والفترة"]),
         ("التكامل قيد التنفيذ", ["تكامل نتائج Inspection", "فحص بيانات الميدان ومصدر السعر المرجعي"]),
     ],
@@ -2029,7 +2029,14 @@ def demo_panel(product: dict, slug: str, lang: str) -> str:
         summary = (web_release.TEXT[lang]["recorded"] + ". " + (web_release.TEXT[lang]["ct_body"] if slug == "ct" else web_release.TEXT[lang]["limits"]))
         return f"""<div class="cell span-4 demo-copy reveal"><p class="eyebrow">{e(LANGS[lang]["product_demo"])}</p><h2 class="section-title semantic-copy" data-fit-min="28" data-fit-text id="demo-title">{lines(title)}</h2><p class="body-large">{e(summary)}</p></div>
 <div class="cell span-8 demo-cell reveal delay-1"><div class="demo-player" data-demo-video data-video-base="{e(product["video"])}" data-video-title="{e(product["name"])} demo"><video aria-label="{e(product["name"])} demo" controls hidden playsinline preload="metadata" poster="{OG_IMAGE_PATHS[lang]}" width="1920" height="1080"></video><div class="video-placeholder" data-video-placeholder><span aria-hidden="true" class="video-icon">▶</span><p><strong>{e(LANGS[lang]["video_unavailable"])}</strong></p></div></div><p class="video-summary">{e(summary)}</p></div>"""
-    scope = {"ko": "현재 개발 범위 · 현장 연동 전", "en": "Current development scope · field integration pending", "ar": "نطاق التطوير الحالي · التكامل الميداني قيد الانتظار"}[lang]
+    scope = {
+        "amr": {"ko": "배차와 운반을 모의 실행하고 현장 투입 전에 차량별 안전 연동을 검증합니다.",
+                "en": "Simulate dispatch and transport, then validate vehicle safety interfaces before deployment.",
+                "ar": "محاكاة الإرسال والنقل والتحقّق من تكامل السلامة لكل مركبة قبل التشغيل الميداني."},
+        "tms": {"ko": "공구 이력과 공정별 사용량을 연결해 교체 시점을 검토합니다.",
+                "en": "Review replacement timing against use by tool and operation.",
+                "ar": "مراجعة وقت الاستبدال حسب سجل استخدام كل أداة وعملية."},
+    }.get(slug, product["description"])[lang]
     eyebrow = product.get("status_badges", {}).get(lang, [("", LANGS[lang]["development_preview"])])[0][1]
     return f"""<div class="cell span-4 demo-copy reveal"><p class="eyebrow">{e(eyebrow)}</p><h2 class="section-title semantic-copy" data-fit-min="28" data-fit-text id="demo-title">{lines(product["outcome"][lang])}</h2><p class="body-large">{e(product["description"][lang])}</p></div>
 <div class="cell span-8 demo-cell reveal delay-1"><div class="development-panel">{status_badges(product, lang)}<h3>{e(product_name(product, lang))}</h3><ul><li><strong>{e(LANGS[lang]["current_scope"])}:</strong> {e(scope)}</li><li><strong>{e(LANGS[lang]["pilot_input"])}:</strong> {e(product["inputs"][lang][0])}</li><li><strong>{e(LANGS[lang]["pilot_result"])}:</strong> {e(product["outputs"][lang][0])}</li></ul><a class="fm-button primary" href="{page_path(lang)}?interest={slug}#contact">{e(LANGS[lang]["pilot"])}</a></div></div>"""
@@ -2040,8 +2047,8 @@ def quality_status_section(lang: str) -> str:
     classes = ["is-implemented", "is-progress", "is-target"]
     for i, (status, items) in enumerate(QUALITY_STATUS[lang]):
         cards.append(f'<article class="cell quality-status-card span-4 {classes[i]} reveal delay-{i+1}"><p class="eyebrow">{e(status)}</p>{ul(items)}</article>')
-    title = {"ko": "작동 프로토타입 · 연동 중 ·|다음 검증", "en": "Working prototype · integration ·|next validation", "ar": "نموذج أولي عامل · تكامل ·|التحقق التالي"}[lang]
-    body = {"ko": "Quality Worklist는 작동하며, Inspection 결과 연동과 현장 기준정보 검증이 다음 단계입니다.", "en": "Quality Worklist is working; Inspection-result integration and field reference-data validation are next.", "ar": "تعمل Quality Worklist، ويأتي بعدها تكامل نتائج Inspection والتحقق من البيانات المرجعية الميدانية."}[lang]
+    title = {"ko": "개선의 기준은|같은 불량의 재발입니다.", "en": "Check the next batch|for the same defect.", "ar": "يتضح أثر التحسين|عند فحص الدفعة التالية"}[lang]
+    body = {"ko": "품목과 LOT를 따라 검사 결과를 대조합니다. 조치 이후 같은 불량이 얼마나 줄었는지 확인하고 다음 개선 순서를 정합니다.", "en": "Compare inspection records by part and lot. Check how often the defect returned after the change to set the next priority.", "ar": "قارن سجلات الفحص حسب القطعة والدفعة. راجع تكرار العيب بعد التغيير لتحديد الأولوية التالية."}[lang]
     return f'<section aria-labelledby="quality-status-title" class="quality-status section-grid"><div class="cell span-12 reveal"><p class="eyebrow">Flowmatic Quality status</p><h2 class="section-title semantic-copy" data-fit-min="34" data-fit-text id="quality-status-title">{lines(title)}</h2><p class="body-large">{e(body)}</p></div>{"".join(cards)}</section>'
 
 

@@ -318,3 +318,14 @@ html[dir=rtl] .hero-lead,html[dir=rtl] .feature-body {word-break:normal}
   .feature-panel,.resource-grid {break-inside:avoid}
   .hero,.resources-section,.contact-section,.product-section {padding-block:24px}
 }
+
+/* The main idea stays on two lines while the film remains visible. */
+html[lang=ko] #hero-title{font-size:clamp(31px,3.75vw,55px)}
+html[lang=en] #hero-title{font-size:clamp(33px,3.6vw,53px)}
+html[lang=ar] #hero-title{font-size:clamp(33px,3.9vw,54px)}
+html[lang=ko] .feature-copy h3,html[lang=ko] .section-heading h2,html[lang=ko] .pilot-copy h2{word-break:keep-all;text-wrap:balance}
+html[lang=ko] .feature-copy h3{line-height:1.32}
+@media(max-width:760px){
+ html[lang] #hero-title{font-size:clamp(31px,9vw,46px)}
+ html[lang=ko] .feature-copy h3{font-size:23px}
+}

@@ -5,7 +5,7 @@ from html import escape as e
 
 COPY = {
     "ko": {
-        "label": "내부 검토",
+        "label": "검토 기준",
         "machining": {
             "title": "설계 조건과 가공계획 검토",
             "body": (
@@ -14,9 +14,7 @@ COPY = {
                 "공정시간 비교를 생산능력 계획에 사용합니다."
             ),
             "scope": (
-                "제품 시연에서 확인한 지원 형상의 소프트웨어 검토 범위입니다. "
-                "실제 제작에 사용할 치구·공구의 최종 선정과 제작도면 검토, "
-                "현장 절삭시험·충돌 검증은 별도로 필요합니다."
+                "가공면과 공구의 위치 관계를 검토한 뒤 치구·공구를 선정합니다. 현장에서는 제작도면 확인과 충돌 검증, 절삭시험을 거쳐 운전 조건을 확정합니다."
             ),
         },
         "quality": {
@@ -26,8 +24,7 @@ COPY = {
                 "APQP 초안에 기록하고 검토합니다."
             ),
             "scope": (
-                "초안 매핑 검토 범위이며, 완성된 검사계획이나 "
-                "자동 개정 동기화를 포함하지 않습니다."
+                "도면이 바뀌면 해당 특성에 연결된 검사 항목부터 다시 확인합니다."
             ),
         },
         "logistics": {
@@ -38,13 +35,12 @@ COPY = {
                 "각 상태를 비교해 병목 후보를 검토합니다."
             ),
             "scope": (
-                "합성 데이터 기반의 내부 검토이며, "
-                "현장 OEE 측정이나 실제 운반 제어를 의미하지 않습니다."
+                "설비가 비어 있던 순간과 운반기가 도착한 순간을 대조하면 다음 배차를 앞당길 지점이 보입니다."
             ),
         },
     },
     "en": {
-        "label": "Internal review",
+        "label": "Review criteria",
         "machining": {
             "title": "Design and machining plan review",
             "body": (
@@ -54,10 +50,7 @@ COPY = {
                 "production-capacity planning."
             ),
             "scope": (
-                "This covers software review of the supported geometry shown in "
-                "the product demonstration. Final fixture and tool selection and "
-                "fabrication drawings for physical use require separate engineering "
-                "review, cutting trials and collision validation."
+                "Check tool access before choosing fixtures and cutters. The site team confirms drawings, checks for collisions and validates operating conditions in a cutting trial."
             ),
         },
         "quality": {
@@ -67,8 +60,7 @@ COPY = {
                 "characteristics are recorded and reviewed in an APQP draft."
             ),
             "scope": (
-                "Scope is draft mapping review; completed inspection plans and "
-                "automatic revision synchronization remain outside this scope."
+                "When a drawing changes, start with the inspection items linked to the affected characteristic."
             ),
         },
         "logistics": {
@@ -79,13 +71,12 @@ COPY = {
                 "movement. These states support review of potential bottlenecks."
             ),
             "scope": (
-                "This is an internal review using synthetic data, not field OEE "
-                "measurement or control of physical handling equipment."
+                "Compare machine idle time with carrier arrivals to see which dispatch to bring forward."
             ),
         },
     },
     "ar": {
-        "label": "مراجعة داخلية",
+        "label": "معايير المراجعة",
         "machining": {
             "title": "مراجعة التصميم وخطة التشغيل",
             "body": (
@@ -94,9 +85,7 @@ COPY = {
                 "وقوائم مواد التصميم. تدعم مقارنة أزمنة العمليات تخطيط الطاقة الإنتاجية."
             ),
             "scope": (
-                "يشمل ذلك مراجعة برمجية للأشكال المدعومة المعروضة في العرض التوضيحي. "
-                "يتطلب الاختيار النهائي للمثبتات والأدوات ورسومات التصنيع للاستخدام الفعلي "
-                "مراجعة هندسية منفصلة، كما يلزم التحقق الميداني من أداء القطع وخلو المسارات من التصادم."
+                "تحقّق من وصول الأداة قبل اختيار المثبت والقاطع. يراجع الفريق الرسومات ويتحقّق من التصادمات ويختبر القطع لاعتماد شروط التشغيل."
             ),
         },
         "quality": {
@@ -106,8 +95,7 @@ COPY = {
                 "وتُراجع ضمن مسودة APQP."
             ),
             "scope": (
-                "يقتصر النطاق على مراجعة روابط المسودة، ولا يشمل خطة فحص مكتملة "
-                "أو مزامنة التعديلات تلقائيًا."
+                "عند تغيير الرسم ابدأ بمراجعة بنود الفحص المرتبطة بالخاصية المعدّلة."
             ),
         },
         "logistics": {
@@ -118,8 +106,7 @@ COPY = {
                 "دون حمولة. تُقارن هذه الحالات لمراجعة مواضع الاختناق المحتملة."
             ),
             "scope": (
-                "هذه مراجعة داخلية ببيانات اصطناعية، وليست قياسًا ميدانيًا لـOEE "
-                "أو تحكمًا في معدات مناولة فعلية."
+                "قارن وقت خمول الآلة بوقت وصول الناقل لمعرفة الرحلة التي ينبغي تقديمها."
             ),
         },
     },

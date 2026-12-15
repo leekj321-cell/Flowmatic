@@ -112,3 +112,12 @@ html[lang=ko] .workforce{word-break:keep-all;overflow-wrap:anywhere}
  .wf-actions a{display:flex;font-size:12px;line-height:1.35;gap:3px;padding:11px 8px}
  .wf-actions a span:last-child{margin:0}
 }
+
+/* Keep the decision and its calculation together. */
+.wf-results .wf-equation{border-inline-start:3px solid #1264d8;padding:7px 12px;background:#f2f7fe;color:#143c6d;font-weight:600}
+.wf-actions a:last-child{background:#1264d8;color:white}
+.wf-actions a:last-child:hover{background:#0e4b9d}
+.wf-actions a:last-child span{color:inherit}
+.wf-footer>span{max-width:690px}
+.wf-footer>div{flex-shrink:0}
+@media(max-width:820px){.wf-footer{align-items:flex-start;flex-direction:column}.wf-footer>div{flex-wrap:wrap}}

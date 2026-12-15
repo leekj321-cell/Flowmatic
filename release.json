@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.15-r4-system-gaps",
+  "release": "2026.12.15-r5-verified-improvements",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.15-r3-operations",
+  "base_release": "2026.12.15-r4-system-gaps",
   "locales": [
     "ko",
     "en",
@@ -27,7 +27,7 @@
     "tasks",
     "improve"
   ],
-  "team_tasks_example": "system-gaps",
+  "team_tasks_example": "verified-improvements",
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

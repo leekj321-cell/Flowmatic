@@ -218,11 +218,11 @@ const copy = {
   intro:['A factory turns raw material into finished goods and delivers them to the customer. Follow the product and the teams behind each step.','공장은 소재를 완제품으로 바꾸고 고객에게 전달합니다. 제품을 따라가며 각 부서가 어떤 정보를 주고받는지 확인하세요.'],
   beforePlan:['Manual planning and stock checks','생산계획·재고를 수기로 관리'],
   afterPlan:['Flowmatic links plans, stock and machines','Flowmatic으로 생산계획·재고·설비 연동'],
-  navExample:['Savings example','절감 예시'],resetPhase:['All stages ×','전체 공정 ×'],
+  navExample:['Calculate savings','절감 계산'],resetPhase:['All stages ×','전체 공정 ×'],
   plainBefore:['A planner sets the schedule','담당자가 직접 계획 수립'],
   plainL4:['Flowmatic proposes a plan for approval','Flowmatic이 제안하고 담당자가 승인'],
   plainL5:['The system acts within agreed limits','승인 범위 안에서 자동 실행'],
-  costContext:['Illustrative annual model for 12 CNCs, two shifts and 250 days. Labor costs, experience requirements and team assignments require site validation.','CNC 12대, 2교대, 연 250일을 가정한 추정치입니다. 실제 인건비와 필요 경력, 업무 통합 범위는 현장에서 검증해야 합니다.'],
+  costContext:['Annual labor model · 12 CNCs, two shifts and 250 production days.','연간 공수 계산 기준 · CNC 12대, 2교대, 연 250일'],
   mapContact:['Pilot inquiry ↗','파일럿 문의 ↗'],
   submissionScope:['Modeled mixed-production factory · 12 CNCs · two shifts · 250 production days per year','다품종 가공 시나리오 · CNC 12대 · 2교대 · 연 250일'],
   submissionOpenMap:['Show this example on the map ↑','이 사례를 기능맵에 적용 ↑'],
@@ -240,10 +240,10 @@ const copy = {
   submissionHoursBasis:['Labor hours','공수 기준'],
   submissionHoursText:['The modeled annual workload falls from about 12,521 to 5,014 hours. This cost calculation rounds the labor reduction to 60.0%, leaving 40.0% of baseline hours.','모델상 연간 공수는 약 12,521시간에서 5,014시간으로 줄어듭니다. 인건비 계산에 공수 절감률을 60.0%로 반올림해 적용하면 기준 공수의 40.0%가 남습니다.'],
   submissionPayBasis:['Experience and hourly pay','경력과 시간당 단가'],
-  submissionPayText:['The routine-work experience target drops from 5 to 2 years. The pay example uses an entry index of 81.8% and a five-year index of 100%. Straight-line interpolation sets the two-year index at 89.1%, a 10.9% lower hourly labor rate at the same paid hours.','정형 업무의 독립 수행에 필요한 경력은 5년에서 2년으로 가정합니다. 급여 지수는 신입 81.8%, 5년 차 100%입니다. 선형 보간한 2년 차 지수는 89.1%로, 동일 유급시간 기준 시간당 인건비가 10.9% 낮아집니다.'],
+  submissionPayText:['The routine-work experience target drops from 5 to 2 years. The pay model uses an entry index of 81.8% and a five-year index of 100%. Straight-line interpolation sets the two-year index at 89.1%, a 10.9% lower hourly labor rate at the same paid hours.','정형 업무를 독립적으로 수행하기까지의 목표 경력은 5년에서 2년으로 줄어듭니다. 급여 지수는 신입 81.8%, 5년 차 100%입니다. 선형 보간한 2년 차 지수는 89.1%로, 동일 유급시간 기준 시간당 인건비가 10.9% 낮아집니다.'],
   submissionCostBasis:['Cost calculation','인건비 계산'],
-  submissionCostText:['Apply the modeled rate to all remaining hours. The rate effect is 40.0% × 10.9% ≈ 4.4 percentage points. Post-deployment cost is 40.0% × 89.1% ≈ 35.6% of baseline, so 100% − 35.6% = 64.4%.','잔여 공수 전체에 가정한 단가를 적용합니다. 직급 단가 효과는 40.0% × 10.9% ≈ 4.4%p입니다. 도입 후 인건비는 40.0% × 89.1% ≈ 기존 대비 35.6%이며, 총 절감률은 100% − 35.6% = 64.4%입니다.'],
-  submissionValidation:['This estimate uses the map’s default mixed-production inputs at Level 1 and the integrated full configuration at Level 3. It assumes validated live data and compatible planning, inventory and cell automation. Site validation is planned. Qualified staff own engineering, quality and safety approvals.','맵의 다품종 기본값에서 도입 전 L1 공장과 Flowmatic Full로 생산을 연동한 L3 공장을 비교한 추정치입니다. 검증된 실시간 데이터와 계획·재고·가공셀 자동화 연동을 전제로 합니다. 현장 검증은 별도 진행하며 생산기술·품질·안전 승인은 자격과 권한을 가진 담당자가 맡습니다.'],
+  submissionCostText:['Apply the modeled rate to all remaining hours. The rate effect is 40.0% × 10.9% ≈ 4.4 percentage points. Post-deployment cost is 40.0% × 89.1% ≈ 35.6% of baseline, so 100% − 35.6% = 64.4%.','잔여 공수에 2년 차 단가를 적용합니다. 직급 단가 효과는 40.0% × 10.9% ≈ 4.4%p입니다. 도입 후 인건비는 40.0% × 89.1% ≈ 기존 대비 35.6%이며, 총 절감률은 100% − 35.6% = 64.4%입니다.'],
+  submissionValidation:['The annual model compares manual planning at L1 with linked planning, inventory and cell operations at L3 for the same product mix. Engineers approve changes to process, quality and safety.','같은 품목 구성에서 수동 계획 중심의 L1과 계획·재고·가공셀이 연동된 L3의 연간 비용을 비교합니다. 공정·품질·안전 변경은 담당 기술자가 승인합니다.'],
   levels:['Smart factory maturity','스마트공장 성숙도'], basis:['Levels ↗','근거 ↗'], configuration:['Flowmatic scope','Flowmatic 적용 범위'],
   factoryMaturity:['Factory automation','공장 자동화 수준'], maturityIntro:['Estimated labor savings','예상 공수 절감률'], prevLong:['vs. previous level','직전 레벨 대비'], prevShort:['vs. prior','직전 대비'], vL1:['vs. L1','L1 대비'],
   productionCase:['Production scenario','생산 시나리오'], flowMap:['Factory flow map','제조 기능과 흐름'],
@@ -262,7 +262,7 @@ const copy = {
   nFunctions:['functions','개 기능'], nFlows:['flows','개 연결'], allAreas:['All areas','전체 영역'],
   map:['Diagram','다이어그램'], time:['Time ledger','공수 내역'], flows:['Connections','연결'], functions:['Functions','기능'], appear:['Map order','맵 순서'], benefit:['Most hours saved','절감 공수 순'],
   allFlows:['All flows','전체 흐름'], info:['Information','정보'], material:['Material','자재'], automatic:['Automatic','자동'], manual:['Manual','수동'], overlayNew:['Added automation','추가 자동화'],
-  level:['Level','레벨'], term:['Technology example','적용 기술 예시'], changed:['New automated handoffs','새로 자동화된 연결'], connection:['Connection','연결'],
+  level:['Level','레벨'], term:['Technology','적용 기술'], changed:['New automated handoffs','새로 자동화된 연결'], connection:['Connection','연결'],
   noneNew:['This configuration adds no newly automated handoffs at this level.','이 레벨에서는 새로 자동화되는 연결이 없습니다.'],
   plus:['Change vs. existing systems at this level','같은 레벨의 기존 공장 대비 효과'], delta:['Change from the prior level','직전 레벨에서 달라진 흐름'],
   role:['Receiving or accountable team','인수·책임 팀'], routineRole:['Modeled team at Level 1','레벨 1 업무 조직'],
@@ -272,11 +272,11 @@ const copy = {
   caseEvents:['Annual events in this case','현재 조건의 연간 건수'], savedTime:['Annual hours recovered','연간 확보 공수'], close:['Clear selection','선택 해제'],
   eventTime:['Human time / event','사람 투입 분/건'], annualHours:['Manual hours / year','사람 투입시간/년'],
   autoLinks:['Automated connections','자동화 연결'], laborSaved:['Estimated labor hours recovered','예상 확보 공수'], perPerson:['Workload per person','1인 처리능력'], equipmentOEE:['Equipment OEE','설비종합효율 OEE'],
-  comparedL1:['vs. pre-deployment (L1)','도입 전(L1) 대비'], modeled:['Modeled','시나리오'], nonClaims:['Illustrative scenario · fixed work mix','예시 시나리오 · 동일 업무 구성'], remaining:['Remaining','잔여'], ftEquivalent:['FTE equivalent','인력 환산'],
+  comparedL1:['vs. pre-deployment (L1)','도입 전(L1) 대비'], modeled:['Modeled','시나리오'], nonClaims:['Same workload across levels','동일 업무량 기준'], remaining:['Remaining','잔여'], ftEquivalent:['FTE equivalent','인력 환산'],
   currently:['Current','현재'], selected:['Selected','선택'], previous:['Prior level','직전 레벨'], differences:['Flowmatic change','Flowmatic 변화'],
   hours:['h','시간'], hoursYear:['h/yr','시간/년'], mins:['min','분'], minutesSaved:['saved / event','절감/건'], occasions:['events/yr','건/년'],
   coreWork:['Remaining work and receiving team','잔여 업무와 인수 팀'], desk:['Dedicated work at Level 1','레벨 1 전담 업무'], workSaved:['Hours recovered and retained','확보·잔여 공수'], residual:['Residual scope','잔여 업무'],
-  reassignYes:['Fits allocated team capacity','인수 팀의 배정 여력 내'], reassignNo:['Needs dedicated coverage or more capacity','전담 운영 또는 인수 여력 보강'], reserveRule:['Capacity test uses the total residual hours from all four desks against each receiving team’s allocated reserve. Validate peak load, shift coverage and authority before changing staffing.','네 전담 업무의 잔여 공수를 인수 팀별로 합산해 배정 여력과 대조합니다. 실제 인력 운영을 변경하기 전에 피크 부하·교대 커버리지·권한을 검증해야 합니다.'],
+  reassignYes:['Fits allocated team capacity','인수 팀의 배정 여력 내'], reassignNo:['Needs dedicated coverage or more capacity','전담 운영 또는 인수 여력 보강'], reserveRule:['Capacity test uses the total residual hours from all four desks against each receiving team’s allocated reserve. Peak demand, shift coverage and decision authority determine whether the new allocation works.','네 전담 업무의 잔여 공수를 인수 팀별로 합산해 배정 여력과 대조합니다. 업무가 몰리는 시간대와 교대조별 담당 권한까지 확인합니다.'],
   play:['Play levels 1–5','레벨 1~5 재생'], pause:['Pause','정지'],
   avail:['Availability','가동률'], performance:['Performance','성능가동률'], yield:['Quality rate','양품률'], equipmentPools:['Recovered loss pools','회복하는 설비 손실'],
   wait:['Setup and coordination stops','셋업·조율 대기'], feed:['Material starvation and handling stops','자재 결품·취급 정지'], speed:['Cycle and bottleneck speed loss','사이클·병목 속도 손실'], scrap:['First-pass quality loss','초도 양품률 손실'],
@@ -302,15 +302,15 @@ const proofCards = [
 ];
 
 const methodCopy = [
-  ['Deployment path. L1 describes the plant before adoption. The example gradually connects planning, inventory and equipment. L4 is a target for integrated decisions. L5 is a goal for autonomous control of validated workflows within approved limits. An individual implementation requires on-site assessment.', '도입 경로. L1 공장에서 시작해 생산계획·재고·설비를 차례로 연결합니다. L4는 대안을 비교하는 통합 최적화가 목표입니다. L5에서는 검증한 업무에 한해 승인 범위 내에서 자율 운전을 목표로 합니다. 실제 공장 수준은 현장 평가가 필요합니다.'],
+  ['Deployment path. L1 describes the plant before adoption. The example gradually connects planning, inventory and equipment. L4 is a target for integrated decisions. L5 is a goal for autonomous control of validated workflows within approved limits. Site integration determines the starting level.', '도입 경로. L1 공장에서 시작해 생산계획·재고·설비를 차례로 연결합니다. L4는 대안을 비교하는 통합 최적화가 목표입니다. L5에서는 검증한 업무에 한해 승인 범위 내에서 자율 운전을 목표로 합니다. 현장의 연동 범위로 출발 단계를 정합니다.'],
   ['Order change. The example totals staff minutes for eight tasks and handoffs for the selected production scenario. The annual labor and cost example separately compares manual planning at L1 with connected production at L3 using the default mixed-model workload.','주문 변경 사례. 선택한 생산 조건에서 수주·재고 변경 1건에 필요한 업무와 인계 8개에 사람이 투입하는 시간을 합산합니다. 초기 연동 사례의 연간 공수와 인건비는 다품종 가공 기본 조건에서 수기로 관리하는 공장(L1)과 생산을 연동한 공장(L3)을 비교합니다.'],
-  ['Comparison bases. L1–L5 describe the factory’s automation capabilities. Existing systems denotes the factory without Flowmatic. Software and Full show how far Flowmatic is integrated. The selected level determines which functions can run. Each pairing models a possible deployment.','비교 기준. L1~L5는 공장의 자동화 수준입니다. ‘기존 시스템’은 Flowmatic을 도입하지 않은 공장이고, Software와 Full은 Flowmatic의 적용 범위를 뜻합니다. 선택한 수준에 따라 연동 가능한 업무가 달라집니다. 각 조합은 시뮬레이션을 위한 가정이며 제품 인증 등급과는 별개입니다.'],
+  ['Comparison bases. L1–L5 describe the factory’s automation capabilities. Existing systems denotes the factory without Flowmatic. Software and Full show how far Flowmatic is integrated. The selected level determines which functions can run. Each pairing models a possible deployment.','비교 기준. L1~L5는 공장의 자동화 수준입니다. ‘기존 시스템’은 Flowmatic을 도입하지 않은 공장이고, Software와 Full은 Flowmatic의 적용 범위를 뜻합니다. 선택한 수준에 따라 연동 가능한 업무가 달라집니다. 각 조합에서 연결 범위에 따라 바뀌는 공수를 계산합니다.'],
   ['Labor savings. Savings (%) = (base hours − current hours) ÷ base hours × 100. The bases are the previous step in the selected comparison, the original L1 plant for total savings, and the same level without Flowmatic for extra savings. Each rate has its own denominator. Do not add the rates.','공수 절감률. 절감률은 (기준 공수 − 현재 공수) ÷ 기준 공수 × 100입니다. 직전 대비는 선택한 비교 방식에서 한 단계 전의 공장, L1 대비는 Flowmatic을 도입하지 않은 L1 공장, 추가 절감률은 같은 레벨의 미도입 공장이 기준입니다. 기준 공수가 다르므로 비율을 합산하지 않습니다.'],
-  ['Maturity. The Korean Smart Factory Level Assessment supplies the Level 1–5 labels. ISA-95 informs the ERP, MES/MOM and control interfaces. This map assigns illustrative automation thresholds per handoff. Actual vendor deployments can span several levels.','성숙도. 국내 스마트공장 수준확인의 레벨 1~5를 적용했습니다. ERP·MES/MOM·설비제어 인터페이스는 ISA-95를 참고했습니다. 각 연결의 자동화 시점은 예시이며, 같은 제품이라도 구축 범위에 따라 수준이 달라집니다.'],
+  ['Maturity. The Korean Smart Factory Level Assessment supplies the Level 1–5 labels. ISA-95 informs the ERP, MES/MOM and control interfaces. The systems connected at each handoff determine when that step can run automatically.','성숙도. 국내 스마트공장 수준확인의 레벨 1~5를 적용했습니다. ERP·MES/MOM·설비제어 인터페이스는 ISA-95를 참고했습니다. 각 인계 단계에 필요한 데이터와 장비가 연결되면 해당 업무의 자동화가 가능합니다.'],
   ['Timing. Functions are the work itself; connections are transfer-only actions such as copying a file, confirming a handoff or carrying a lot. Each has a Level 1 time and an annual event count. The model applies digital-assistance and automation factors plus a residual exception share. Blue is an automatic routine path after its setup or release; exceptions can still require people.','시간. 노드는 실제 업무, 연결은 파일 복사·전달 확인·LOT 운반 같은 인계 작업입니다. 각각 레벨 1 건당 시간과 연간 건수를 두고 디지털 보조·자동화 계수와 예외 잔여분을 적용합니다. 파란색은 설정·승인 이후의 정형 자동 경로이며 예외에는 사람이 개입할 수 있습니다.'],
   ['Productivity. Annual task hours = minutes × annual events ÷ 60. Workload per person = Level 1 reference hours ÷ current hours for the same task mix. FTE is a capacity equivalent based on an editable productive-year assumption. Flowmatic uplift is calculated against the reference factory at the same maturity.','생산성. 연간 업무시간 = 건당 분 × 연간 건수 ÷ 60. 1인 처리능력 배수는 동일 업무 구성의 레벨 1 일반 공장 공수를 현재 공수로 나눕니다. FTE는 수정 가능한 1인 연간 공수 기준의 환산치입니다. Flowmatic 순효과는 같은 레벨의 미도입 공장과 비교해 산출합니다.'],
-  ['Equipment. OEE = availability × performance × first-pass quality. The model recovers distinct slices of wait, feed, speed and scrap losses. These pools are estimated independently from office or operator labor, with no automatic conversion of labor savings to equipment gains.','설비. OEE = 가동률 × 성능가동률 × 초도 양품률. 셋업 대기·자재 공급 정지·속도 손실·폐각 중 회복 가능한 부분을 합산합니다. 설비 손실 풀은 인력 공수와 독립적으로 가정합니다.'],
-  ['Evidence. Estimates use synthetic workloads for a representative machining plant. Flowmatic V30 acceptance covers software and virtual tests described above. Verify the labor and OEE estimates in a site pilot.','근거. 대표 가공공장의 합성 업무량으로 효과를 추정했습니다. Flowmatic V30의 확인 범위는 위에 표시한 소프트웨어·가상 시험입니다. 인력과 OEE 효과는 현장 파일럿에서 검증할 항목입니다.']
+  ['Equipment. OEE = availability × performance × first-pass quality. The model recovers distinct slices of wait, feed, speed and scrap losses. These pools are estimated independently from office or operator labor, with no automatic conversion of labor savings to equipment gains.','설비. OEE = 가동률 × 성능가동률 × 초도 양품률. 셋업 대기·자재 공급 정지·속도 손실·폐각 중 회복 가능한 부분을 합산합니다. 설비 손실과 인력 공수는 독립적으로 계산합니다.'],
+  ['Pilot. Enter the line’s workload, operating hours and losses. Compare the resulting labor and OEE projections with measured performance on the same line.','파일럿. 가공라인의 업무량, 가동 시간과 손실을 입력합니다. 계산한 공수와 OEE를 같은 라인에서 측정한 값과 대조합니다.']
 ];
 
 const sources = [
@@ -1658,8 +1658,8 @@ const moduleGroups=[
  ['orders buy receive raw demand replenish inboundInfo inventoryReturn stockPlan masterPlan',['Production planning · ERP link','생산관리 · ERP 연동'],['Match item, order and inventory records with the existing ERP before calculating shortages.','기존 ERP의 품목·주문·재고 정보를 대조해 부족 수량을 계산합니다.']],
  ['plan improve routingPlan shopReplan feedback downtimeReview',['Production planning · Replanning','생산관리 · 재계획'],['Use verified capacity and loss data to compare schedules. Exceptions go to a planner.','생산능력과 손실 데이터를 반영해 일정을 비교합니다. 예외는 담당자가 판단합니다.']],
  ['mes dispatch orderRelease pickRequest machineInstruction',['Production orders · MES link','작업지시 · MES 연동'],['Match released revisions with orders and machine IDs. Execution requires an on-site interface.','승인한 버전과 지시 수량을 설비별로 연결합니다. 현장 실행에는 설비·MES 연동이 필요합니다.']],
- ['supply pack fg ship putaway linePick sampleMove inspectionStock packStock outbound',['Material flow · Logistics integration','물류 흐름 · 이송 시스템 연동'],['Model the move and destination. Physical transfer requires compatible equipment and on-site validation.','이동 경로와 목적지를 정합니다. 실제 이송에는 연동 가능한 장비와 현장 검증이 필요합니다.']],
- ['cnc unload feed',['Cell digital twin · Robotics','가공셀 디지털트윈 · 로봇 연동'],['Simulate load and unload steps. Physical operation requires cell integration and commissioning.','투입·배출 순서를 모의 실행합니다. 실제 가동에는 로봇과 가공셀 연동 및 시운전이 필요합니다.']],
+ ['supply pack fg ship putaway linePick sampleMove inspectionStock packStock outbound',['Material flow · Logistics integration','물류 흐름 · 이송 시스템 연동'],['Match each route and destination to equipment capabilities.','목적지와 이송 경로를 정하고 연동할 장비의 동작 조건을 대조합니다.']],
+ ['cnc unload feed',['Cell digital twin · Robotics','가공셀 디지털트윈 · 로봇 연동'],['Simulate how the robot loads and unloads the machining cell before commissioning.','시운전 전에 디지털 트윈에서 로봇과 가공셀의 투입·배출 순서를 맞춥니다.']],
  ['wip lotProgress',['Production history · LOT tracking','생산 이력 · LOT 추적'],['Send validated completion events to the scheduler as quantities change.','검증한 LOT 완료 신호를 생산계획으로 전달해 잔여 수량을 갱신합니다.']],
  ['scada kpi maint equipment scadaOEE maintAlert',['SCADA · Operations dashboard','SCADA · 운영 대시보드'],['Map the machine states to events. OEE also needs quantity and quality data.','설비 상태를 이벤트로 기록합니다. 종합설비효율을 계산하려면 생산 수량과 품질 정보도 필요합니다.']],
  ['qa inspect inspectQuality qualityOEE qualityShip',['Quality dashboard · LOT history','품질 대시보드 · LOT 이력'],['Match measurements and decisions with LOTs. Shipping follows the plant’s release rules.','측정값과 검사 판정을 LOT별로 연결합니다. 출하는 현장의 승인 기준을 따릅니다.']],
@@ -2312,7 +2312,7 @@ function orgDetails(d,model){
  };
  const parts=[flow.list.filter(id=>!!nodeById[id]),flow.list.filter(id=>!!edgeById[id])];
  $('org-breakdown').innerHTML='<div class="o-rule"><b>'+tr(['People remain accountable for','담당자에게 남는 일'])+' · '+tr(flow.keep)+'</b><p>'+
-  tr(['Rows group routine work that can share an operating team. They contract only after the required links are automated and applicable capacity checks pass. Actual staffing depends on local operating needs.','행은 함께 운영할 수 있는 정형 업무를 묶은 예시입니다. 필요한 기능과 연결이 자동화되고, 전담 업무가 있는 경우 인수 여력까지 충족해야 합칩니다. 실제 조직 개편과 인원은 별도 판단이 필요합니다.'])+
+  tr(['Tasks can move to one team when automatic handoffs remove duplicate work and the team has capacity for what remains.','인계를 자동화해 중복 업무를 줄이고 남은 일을 맡을 여력이 생기면 한 팀이 여러 업무를 함께 운영할 수 있습니다.'])+
   ' <a href="#assumptions">'+tr(['Capacity settings','인수 여력 설정'])+' ↗</a></p><p>'+tr(['The savings estimate compares annual labor on this path with L1. Each task and handoff counts once, even if the diagram shows the same task twice.','공수 절감률은 위 흐름의 업무와 연결에 드는 연간 공수를 L1과 비교한 추정치입니다. 같은 업무가 두 번 표시되어도 공수는 한 번만 계산합니다.'])+'</p></div>'+
   parts.map((arr,i)=>'<div class="o-record-head"><span>'+(i?tr(['Handoff','연결']):colTitle)+'</span><span>'+tr(['How each task changes','도입 전과 현재 처리 방식'])+'</span><span>'+(i?tr(['Time per handoff','전달 1회당 공수']):owns)+'</span></div>'+arr.map(row).join('')).join('');
 }
@@ -2378,8 +2378,8 @@ function renderReviews(flow) {
      '재고 정보가 늦게 반영되면 현장에서 다시 수량을 세야 합니다. 마지막 갱신 시각을 확인하고 누락된 품목만 실사합니다.'],
     ['A request uses another team’s time. Check available hours first. Credit the people who produced the analysis and verified the corrective action.',
      '업무를 넘겨도 필요한 공수는 남습니다. 수락 전에는 수행 부서의 여력을 확인하고, 검수 후에는 원인을 분석하고 대책을 검증한 사람에게 각각 실적을 인정합니다.'],
-    ['If recorded output never reaches the schedule, planners ask the line again. Trace the missing update and compare recheck hours across all teams after the fix.',
-     '생산실적이 계획에 반영되지 않으면 담당자가 현장에 다시 묻습니다. 업무 이력에서 정보가 끊긴 지점을 찾아 고친 뒤, 모든 부서의 재확인 공수를 합산해 개선 효과를 검증합니다.']
+    ['A new team still has to find the missing output. Once station codes match, the people who fixed the link receive credit for verified net time saved.',
+     '담당 부서가 바뀌어도 누락된 실적은 다시 확인해야 합니다. 작업장 코드를 연결해 재확인을 줄인 사람에게 검증된 순절감 공수를 실적으로 배분합니다.']
   ];
   $('wf-help').textContent=index<0?tr(['Work records show where people bridge gaps between systems. Select a case to locate the work.','업무 이력은 사람이 시스템의 빈틈을 메우는 지점을 보여줍니다. 사례를 선택하면 해당 업무가 강조됩니다.']):tr(notes[index]);
   panel.querySelectorAll('[data-wf-path]').forEach((b,i)=>{
@@ -2388,7 +2388,7 @@ function renderReviews(flow) {
     b.innerHTML='<b>'+tr(card.name)+'</b><span>'+tr(card.check)+'</span>';
   });
   $('wf-caution').textContent=tr([
-    'Design simulation · No additional savings included.','설계 시뮬레이션 · 기존 공수 절감률에 추가로 합산하지 않습니다.'
+    'Task records and annual labor estimates use separate measures.','개인 실적은 순절감 시간으로, 공장 전체 효과는 연간 공수로 비교합니다.'
   ]);
   const fromAr=mapEntry.get('from')==='ar', lang=fromAr?'ar':state.lang;
   const link=$('wf-replay'),open=$('wf-explore');
@@ -2458,7 +2458,7 @@ function orgDraw(model){
  $('org-figures').title=tr(['Each task and handoff contributes to annual labor once. Savings are measured against the same path at L1. Handoffs count manual transfers between teams.','같은 구간의 L1 연간 인력 공수와 비교한 추정치입니다. 각 업무와 정보 전달을 중복 없이 합산하며 수동 전달은 부서 사이의 전달만 셉니다.']);
  const department=tr([count+(count===1?' team':' teams'),count+'개 조직']);
  const roles=count===base?department:tr([base+' → '+department,base+'개 → '+department]);
- $('org-roles').textContent=tr(['If capacity allows · ','여력에 따른 분담 예시 · '])+roles;
+ $('org-roles').textContent=tr(['If capacity allows · ','여력에 따른 업무 분담 · '])+roles;
  $('org-message').textContent=orgCheck(d,model);
  $('org-key').innerHTML=orgLegend(false)+orgLegend(true);
  $('org-board').setAttribute('aria-label',tr(flow.name)+' · '+groups.map(r=>r.name).join(' / '));

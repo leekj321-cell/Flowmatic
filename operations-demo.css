@@ -296,3 +296,24 @@ footer{font-size:13px;color:#455c70;line-height:1.7;padding:13px 0;border-top:va
 #jump-impact{display:none}
 .title h1{text-wrap:balance}
 @media(max-width:860px){#jump-impact{display:inline-flex}.case-links .next{font-size:13px;padding:10px 12px;gap:7px}}
+
+/* Verified net time saved across all departments. */
+.gain{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:16px}
+.gain>div{min-width:0}
+.gain .choices button{line-height:1.42}
+.gain .lever{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 15px}
+.gain .lever input{grid-column:1/-1}
+.gain output{color:var(--blue);font-variant-numeric:tabular-nums}
+.gain .lever input:disabled{opacity:.45;cursor:default}
+#credits{border-radius:11px;padding:23px;color:white;background:var(--navy);font-variant-numeric:tabular-nums}
+.credit-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 16px}
+.credit-figs>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid #385166;padding-bottom:12px}
+.credit-figs span,.credit-math{color:#c9dded;font-size:14px}
+.credit-figs strong{display:block;font-size:16px;font-weight:550}
+.credit-figs strong bdi{font-size:1.5em;font-weight:700}
+.credit-figs>div:first-child strong{font-size:20px;color:#8feaff}
+.verdict{font-size:14px;line-height:1.6;color:#ffe0a3}
+.verdict.earned{color:#83ead5}
+[dir=rtl] .credit-math{text-align:right}
+@media(max-width:860px){.gain{grid-template-columns:1fr;gap:17px}}
+@media(max-width:620px){#credits{padding:17px}.credit-figs strong{font-size:14px}.gain .choices button{font-size:13px;padding:9px 5px}.credit-figs{gap:10px}}

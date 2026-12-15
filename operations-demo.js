@@ -154,10 +154,35 @@ function totals(index){
  const [u,v,x,y]=inputs(index),t1=u*v,t2=x*y,delta=t2-t1;
  const show=h=>hours(Number((h/60).toFixed(2)));
  const work=(label,n,mins)=>`<div class="measure"><span>${label}</span><strong>${show(n*mins)}</strong>
- <small><bdi dir="ltr">${n} × ${mins} ÷ 60</bdi></small></div>`;
+ <small><bdi dir="ltr">${n} × ${mins} = </bdi>${fill('minutes',num(n*mins))}</small></div>`;
  const signed=(delta>0?'+':'')+Number((delta/60).toFixed(2));
  return `<div class="figs">${work(m.prior,u,v)}${work(m.after,x,y)}</div>
  <div class="note"><b>${m.delta}　${fill('hours',num(signed))}</b>${fixes[index]?m.fixNote:m.transferNote}</div>`;
+}
+const decision=m.examples.map(()=>({minutes:60,review:0}));
+function credits(index){
+ const [u,v,x,y]=inputs(index);
+ const {minutes,review}=decision[index];
+ const cost=fixes[index]?minutes:0;
+ const saved=u*v-x*y-cost;
+ const credit=saved>0&&review===0?saved:0;
+ const first=Math.round(credit*0.6);
+ const amounts=[saved,first,credit-first];
+ const info=!fixes[index]?m.sameWork:saved<=0?m.noGain:review===1?m.withheld:review===2?m.revoked:
+  fill('approved',num(Number((saved/60).toFixed(2))));
+ return `<div class="credit-math">${m.gainMath}</div><div class="credit-math" dir="ltr">${u*v} − ${x*y} − ${cost} = ${saved}</div>
+ <div class="credit-figs">${words('gainLabels').map((label,i)=>`<div>
+ <span>${label}</span><strong>${fill('minutes',num(amounts[i]))}</strong></div>`).join('')}</div>
+ <p class="verdict ${credit?'earned':''}">${info}</p>`;
+}
+function creditPanel(index){
+ const {minutes,review}=decision[index],active=fixes[index];
+ return `<section class="box gain" aria-labelledby="credit-title">
+ <div><h2 id="credit-title">${m.gainHeading}</h2><p class="sub">${m.gainIntro}</p>
+ <label class="lever"><span>${m.cost}</span><output for="cost" dir="ltr">${active?minutes:0}</output>
+ <input type="range" id="cost" min="0" max="300" step="5" value="${active?minutes:0}" ${active?'':'disabled'}></label>
+ <div role="group" aria-label="${m.gate}" ${active?'':'hidden'}>${buttons('review',words('outcomes'),review)}</div></div>
+ <div id="credits" aria-live="polite" aria-atomic="true">${credits(index)}</div></section>`;
 }
 function gaps(index){
  const weight=index===1,t=weight?(kind?'assembly':'cut'):'feed';
@@ -173,7 +198,7 @@ function gaps(index){
  <div role="group" aria-label="${m.compareLabel}">${buttons('fix',words('compareModes'),Number(fixes[index]))}</div>
  <div class="levers">${[m.prior,m.after].map((title,j)=>`<fieldset><legend>${title}</legend>${fields[j*2]+fields[j*2+1]}</fieldset>`).join('')}</div>
  <h3>${m.per100}</h3><p class="sub">${m.formula}</p><div id="totals" aria-live="polite" aria-atomic="true">${totals(index)}</div>
- <p class="sub">${m.assumption}</p></section></div>`;
+ <p class="sub">${m.assumption}</p></section></div>${creditPanel(index)}`;
 }
 function render(focus){
  const key=route(), k=caseKeys.indexOf(key), g=preventKeys.indexOf(key);
@@ -189,7 +214,7 @@ function resetBrief(){
 function resetPage(){
  const k=caseKeys.indexOf(route()),g=preventKeys.indexOf(route());
  if(k>=0)states[k]=initial(cases[k]);
- else if(g>=0){measures[g]=m.examples[g].slice();fixes[g]=true;kind=0}
+ else if(g>=0){measures[g]=m.examples[g].slice();fixes[g]=true;decision[g]={minutes:60,review:0};kind=0}
  else {brief.mode=1;brief.condition=1;resetBrief()}
  render();
 }
@@ -197,9 +222,15 @@ $('reset').hidden=false;
 $('reset').onclick=resetPage;
 screen.addEventListener('input',e=>{
  const i=e.target.dataset.range;
- if(i===undefined)return;
  const g=preventKeys.indexOf(route());
  if(g<0||e.target.disabled)return;
+ if(e.target.id==='cost'){
+  decision[g].minutes=e.target.valueAsNumber;
+  e.target.closest('label').querySelector('output').value=e.target.value;
+  $('credits').innerHTML=credits(g);
+  return;
+ }
+ if(i===undefined)return;
  measures[g][i]=e.target.valueAsNumber;
  if(!fixes[g]){
   const paired=$('range'+(Number(i)+2));
@@ -208,6 +239,7 @@ screen.addEventListener('input',e=>{
  }
  e.target.closest('label').querySelector('output').value=e.target.value;
  $('totals').innerHTML=totals(g);
+ $('credits').innerHTML=credits(g);
 });
 screen.addEventListener('change',e=>{
  const el=e.target,k=caseKeys.indexOf(route());
@@ -244,6 +276,9 @@ screen.addEventListener('click',e=>{
  }else if(id==='jump-impact'){
   $('impact-title').focus({preventScroll:true});
   $('impact-title').scrollIntoView({block:'start'});
+ }else if(d.review!==undefined){
+  decision[preventKeys.indexOf(route())].review=+d.review;
+  render(`[data-review="${d.review}"]`);
  }else if(d.fix!==undefined){
   fixes[preventKeys.indexOf(route())]=d.fix==='1';
   render(`[data-fix="${d.fix}"]`);
