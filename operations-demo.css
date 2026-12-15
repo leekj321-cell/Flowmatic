@@ -280,3 +280,19 @@ footer{font-size:13px;color:#455c70;line-height:1.7;padding:13px 0;border-top:va
  .title h1{font-size:20px}
  .casenav a,.choices button{font-size:12px}
 }
+/* Keep the comparison and its units readable in both writing directions. */
+.impact .choices button{line-height:1.45}
+.impact .levers{margin:13px 0}
+.impact .lever{margin:10px 0}
+.impact .lever span{line-height:1.35}
+.impact .lever input:disabled{opacity:.55;cursor:default}
+.impact .figs{margin:10px 0}
+.impact .figs small{color:#455d71;font-size:12px}
+.impact .note b{font-variant-numeric:tabular-nums}
+.impact .sub:last-child{margin-top:12px}
+@media(max-width:620px){.impact .choices button{padding:8px 6px}.impact .figs .measure{padding:10px}}
+.case-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#impact-title{scroll-margin-top:15px}
+#jump-impact{display:none}
+.title h1{text-wrap:balance}
+@media(max-width:860px){#jump-impact{display:inline-flex}.case-links .next{font-size:13px;padding:10px 12px;gap:7px}}

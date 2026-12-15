@@ -1619,11 +1619,23 @@ function showRoute(hash,scroll=true){
     if(sample)sample.open=true;
   }
   if(hash==='#assumptions')$('assumptions').open=true;
-  if(scroll)requestAnimationFrame(()=>{
+  if(!scroll)return;
+  const position=()=>{
     if(!target||target.id==='top')window.scrollTo({top:0,behavior:'instant'});
-    else if(hash==='#team-tasks') $('org').scrollIntoView({block:'start',behavior:'instant'});
+    else if(hash==='#team-tasks'){
+      // Keep the cause and the highlighted workflow in the same viewport when possible.
+      const org=$('org').getBoundingClientRect(), panel=target.getBoundingClientRect();
+      const y=Math.max(org.top-100, Math.min(panel.top-100, panel.bottom-innerHeight+24));
+      window.scrollBy({top:y,behavior:'instant'});
+    }
     else target.scrollIntoView({block:'start',behavior:'instant'});
-  });
+  };
+  if(hash==='#team-tasks'&&document.readyState!=='complete'){
+    // Native fragment positioning can happen after the initial draw.
+    window.addEventListener('load',()=>requestAnimationFrame(()=>{
+      if(['#team-tasks','#workforce'].includes(location.hash)&&target.open)position();
+    }),{once:true});
+  }else requestAnimationFrame(position);
 }
 function gotoSection(hash) {
   if(location.hash===hash)showRoute(hash);
@@ -2344,8 +2356,8 @@ function orgPlaybackButton(){
 // or turn manual exceptions into automated links at a higher level.
 const cardReviews = [
   {flow:'supply',task:'raw',name:['Line data','현황 취합'],check:['Stock records','가용 재고 확인'],ref:'brief'},
-  {flow:'quality',task:'inspect',name:['Team Tasks','부서 간 요청'],check:['Workload and credit','부하율과 기여율'],ref:'tasks'},
-  {flow:'orders',task:'wip',name:['System gaps','시스템의 빈틈'],check:['Missing updates','실적 반영 지연'],ref:'improve'}
+  {flow:'quality',task:'inspect',name:['Team Tasks','부서 간 요청'],check:['Verified contributions','업무 부하와 실적'],ref:'tasks'},
+  {flow:'orders',task:'wip',name:['System gaps','시스템의 빈틈'],check:['Output and schedule','실적 등록과 계획 반영'],ref:'improve'}
 ];
 
 function renderReviews(flow) {
@@ -2359,17 +2371,17 @@ function renderReviews(flow) {
     if (show && i===chosen) el.setAttribute('aria-describedby','wf-help');
     else el.removeAttribute('aria-describedby');
   });
-  $('wf-caption').textContent=tr(['Team Tasks · System gaps','Team Tasks · 시스템의 빈틈']);
-  $('wf-prompt').textContent=tr(['From repeated requests to process fixes','반복 요청의 원인과 개선 지점']);
+  $('wf-caption').textContent='Team Tasks';
+  $('wf-prompt').textContent=tr(['Gaps between systems create work','시스템의 빈틈은 사람의 일이 된다']);
   const notes=[
-    ['Check stock records and their last update before asking the warehouse to recount.',
-     '창고에 다시 묻기 전에 가용 재고의 근거와 마지막 갱신 시각을 확인합니다.'],
-    ['Review the recipient’s workload and credit the people who analysed and verified the defect.',
-     '요청 전 담당자 부하를 확인하고 원인 분석과 효과 검증을 수행한 사람에게 기여를 기록합니다.'],
-    ['When planning asks for output already recorded, compare update times and work centre codes.',
-     '등록한 실적을 다시 묻는다면 생산과 계획 화면의 갱신 시각 및 작업장 코드가 일치하는지 확인합니다.']
+    ['If the stock feed is stale, staff have to count again. Check the last update and recount only the affected items.',
+     '재고 정보가 늦게 반영되면 현장에서 다시 수량을 세야 합니다. 마지막 갱신 시각을 확인하고 누락된 품목만 실사합니다.'],
+    ['A request uses another team’s time. Check available hours first. Credit the people who produced the analysis and verified the corrective action.',
+     '업무를 넘겨도 필요한 공수는 남습니다. 수락 전에는 수행 부서의 여력을 확인하고, 검수 후에는 원인을 분석하고 대책을 검증한 사람에게 각각 실적을 인정합니다.'],
+    ['If recorded output never reaches the schedule, planners ask the line again. Trace the missing update and compare recheck hours across all teams after the fix.',
+     '생산실적이 계획에 반영되지 않으면 담당자가 현장에 다시 묻습니다. 업무 이력에서 정보가 끊긴 지점을 찾아 고친 뒤, 모든 부서의 재확인 공수를 합산해 개선 효과를 검증합니다.']
   ];
-  $('wf-help').textContent=index<0?tr(['Select a step to locate the handoff.','아래 항목을 선택하면 관련 업무가 강조됩니다.']):tr(notes[index]);
+  $('wf-help').textContent=index<0?tr(['Work records show where people bridge gaps between systems. Select a case to locate the work.','업무 이력은 사람이 시스템의 빈틈을 메우는 지점을 보여줍니다. 사례를 선택하면 해당 업무가 강조됩니다.']):tr(notes[index]);
   panel.querySelectorAll('[data-wf-path]').forEach((b,i)=>{
     const card=cardReviews[i];
     b.setAttribute('aria-pressed',String(index===i));

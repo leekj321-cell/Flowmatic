@@ -143,26 +143,37 @@ function snapshot(){
  <div class="bridge">${a('tasks',m.nextStep+' · '+m.tasks)}</div>`;
 }
 // Illustrative inputs are independent of map headcount, savings and OEE.
-let kind=0, measures=[[12,30,6,20],[10,45,5,30]];
+let kind=0;
+const measures=m.examples.map(values=>values.slice());
+const fixes=m.examples.map(()=>true);
+function inputs(index) {
+ const [u,v,x,y]=measures[index];
+ return fixes[index] ? [u,v,x,y] : [u,v,u,v];
+}
 function totals(index){
- const [u,v,x,y]=measures[index],t1=u*v,t2=x*y,delta=t2-t1;
+ const [u,v,x,y]=inputs(index),t1=u*v,t2=x*y,delta=t2-t1;
  const show=h=>hours(Number((h/60).toFixed(2)));
- return `<div class="figs">${stat(m.prior,show(t1))}${stat(m.after,show(t2))}</div>
- <div class="note"><b>${m.delta}　${num((delta>0?'+':'')+Number((delta/60).toFixed(2))) } h</b>${m.assumption}</div>`;
+ const work=(label,n,mins)=>`<div class="measure"><span>${label}</span><strong>${show(n*mins)}</strong>
+ <small><bdi dir="ltr">${n} × ${mins} ÷ 60</bdi></small></div>`;
+ const signed=(delta>0?'+':'')+Number((delta/60).toFixed(2));
+ return `<div class="figs">${work(m.prior,u,v)}${work(m.after,x,y)}</div>
+ <div class="note"><b>${m.delta}　${fill('hours',num(signed))}</b>${fixes[index]?m.fixNote:m.transferNote}</div>`;
 }
 function gaps(index){
  const weight=index===1,t=weight?(kind?'assembly':'cut'):'feed';
- const fields=measures[index].map((v,i)=>`<label class="lever"><span>${words('rateInputs')[i%2]}</span>
- <output for="range${i}" dir="ltr">${v}</output><input id="range${i}" data-range="${i}" type="range" min="${i%2?5:0}" max="${i%2?120:100}" step="${i%2?5:1}" value="${v}"></label>`);
+ const fields=inputs(index).map((v,i)=>`<label class="lever"><span>${words('rateInputs')[i%2]}</span>
+ <output for="range${i}" dir="ltr">${v}</output><input id="range${i}" data-range="${i}" ${i>=2&&!fixes[index]?'disabled':''} type="range" min="${i%2?5:0}" max="${i%2?120:100}" step="${i%2?5:1}" value="${v}"></label>`);
  return heading(m.improveTitle,m.improveIntro)+linkTabs(preventKeys,words('patterns'),index)+
- `<div class="banner diagnosis"><div><span class="kicker">${m.obs}</span><h2>${m[weight?'wObs':'feedObs']}</h2></div>${a(weight?'weight':'output',m.openTask)}</div>
+ `<div class="banner diagnosis"><div><span class="kicker">${m.obs}</span><h2>${m[weight?'wObs':'feedObs']}</h2></div><div class="case-links">${a(weight?'weight':'output',m.openTask)}<button class="next" id="jump-impact" type="button" aria-controls="impact-title">${m.jumpImpact} <span aria-hidden="true">↓</span></button></div></div>
  <div class="cards"><section class="box"><h2>${m.recheck}</h2>
  ${weight?buttons('kind',words('processKind'),kind):''}
  <div class="trace">${['Hyp','Check','Fix'].map((q,i)=>`<div><bdi>0${i+1}</bdi><h3>${[m.hyp,m.check,m.fixHead][i]}</h3><p>${m[t+q]}</p></div>`).join('')}</div>
  ${note(m.shared,m.sharedNote)}</section>
- <section class="box"><h2>${m.impact}</h2><p class="sub">${m.metricIntro}</p>
+ <section class="box impact"><h2 id="impact-title" tabindex="-1">${m.impact}</h2><p class="sub">${m.metricIntro}</p>
+ <div role="group" aria-label="${m.compareLabel}">${buttons('fix',words('compareModes'),Number(fixes[index]))}</div>
  <div class="levers">${[m.prior,m.after].map((title,j)=>`<fieldset><legend>${title}</legend>${fields[j*2]+fields[j*2+1]}</fieldset>`).join('')}</div>
- <h3>${m.per100}</h3><div id="totals" aria-live="polite">${totals(index)}</div></section></div>`;
+ <h3>${m.per100}</h3><p class="sub">${m.formula}</p><div id="totals" aria-live="polite" aria-atomic="true">${totals(index)}</div>
+ <p class="sub">${m.assumption}</p></section></div>`;
 }
 function render(focus){
  const key=route(), k=caseKeys.indexOf(key), g=preventKeys.indexOf(key);
@@ -178,7 +189,7 @@ function resetBrief(){
 function resetPage(){
  const k=caseKeys.indexOf(route()),g=preventKeys.indexOf(route());
  if(k>=0)states[k]=initial(cases[k]);
- else if(g>=0){measures[g]=g?[10,45,5,30]:[12,30,6,20];kind=0}
+ else if(g>=0){measures[g]=m.examples[g].slice();fixes[g]=true;kind=0}
  else {brief.mode=1;brief.condition=1;resetBrief()}
  render();
 }
@@ -188,7 +199,13 @@ screen.addEventListener('input',e=>{
  const i=e.target.dataset.range;
  if(i===undefined)return;
  const g=preventKeys.indexOf(route());
+ if(g<0||e.target.disabled)return;
  measures[g][i]=e.target.valueAsNumber;
+ if(!fixes[g]){
+  const paired=$('range'+(Number(i)+2));
+  paired.value=e.target.value;
+  paired.closest('label').querySelector('output').value=e.target.value;
+ }
  e.target.closest('label').querySelector('output').value=e.target.value;
  $('totals').innerHTML=totals(g);
 });
@@ -224,6 +241,12 @@ screen.addEventListener('click',e=>{
     render();
    },brief.mode?220:640);render();
   }
+ }else if(id==='jump-impact'){
+  $('impact-title').focus({preventScroll:true});
+  $('impact-title').scrollIntoView({block:'start'});
+ }else if(d.fix!==undefined){
+  fixes[preventKeys.indexOf(route())]=d.fix==='1';
+  render(`[data-fix="${d.fix}"]`);
  }else if(d.kind!==undefined){kind=+d.kind;render(`[data-kind="${kind}"]`)}
 });
 window.addEventListener('hashchange',()=>{

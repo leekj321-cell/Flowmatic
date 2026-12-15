@@ -4,14 +4,14 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.15-r3-operations"
+RELEASE = "2026.12.15-r4-system-gaps"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
     "ko": {
         "meta": {
             "title": "Flowmatic Factory OS | 공정 설계부터 라인 운영까지",
-            "description": "Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정, Team Tasks의 업무 배정과 검수 화면.",
+            "description": "Flowmatic의 공정·NC 설계, 지그·BOM, 생산·물류 비교, 영상 기반 CT·SCADA, 품질·측정 보정, Team Tasks의 시스템 개선 시뮬레이션.",
         },
         "nav": [("product", "제품 기능"), ("workflow", "업무 흐름"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
         "hero": {
@@ -28,7 +28,7 @@ COPY = {
         "product": {
             "eyebrow": "CURRENT · 현재 구현 범위",
             "title": "업무별 기능과 실행 화면",
-            "intro": "공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Team Tasks의 부서 간 업무 요청과 검수 과정도 살펴볼 수 있습니다.",
+            "intro": "공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Team Tasks 시뮬레이션에서는 업무 이력으로 시스템의 빈틈을 찾습니다.",
         },
         "features": [
             {
@@ -123,7 +123,7 @@ COPY = {
     "en": {
         "meta": {
             "title": "Flowmatic Factory OS | Process planning and line operations",
-            "description": "Flowmatic Factory OS covers process and NC planning, fixtures, production, logistics, CT, SCADA and quality. Team Tasks coordinates reviews across teams.",
+            "description": "Flowmatic Factory OS covers process and NC planning, fixtures, production, logistics, CT, SCADA and quality. Team Tasks illustrates how work records reveal system gaps.",
         },
         "nav": [("product", "Product"), ("workflow", "Workflow"), ("resources", "Resources"), ("contact", "Pilot inquiry")],
         "hero": {
@@ -138,7 +138,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · Implementation scope", "title": "Product capabilities and screens",
-            "intro": "Product screens cover planning through quality review. Team Tasks covers cross-team requests and the review of completed work.",
+            "intro": "Product screens cover planning through quality review. The Team Tasks simulation traces recurring work to gaps between systems.",
         },
         "features": [
             {
@@ -232,7 +232,7 @@ COPY = {
     "ar": {
         "meta": {
             "title": "Flowmatic Factory OS | تخطيط العمليات وتشغيل خطوط الإنتاج",
-            "description": "تخطيط العمليات وNC وتجهيزات التثبيت والإنتاج واللوجستيات ومراقبة الجودة في Flowmatic، وتوزيع المهام ومراجعة نتائجها عبر Team Tasks.",
+            "description": "تخطيط العمليات وNC وتجهيزات التثبيت والإنتاج واللوجستيات ومراقبة الجودة في Flowmatic، ومحاكاة كشف ثغرات النظام في Team Tasks.",
         },
         "nav": [("product", "وظائف المنتج"), ("workflow", "سير العمل"), ("resources", "المواد التعريفية"), ("contact", "استفسار عن التجربة")],
         "hero": {
@@ -246,7 +246,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · نطاق التنفيذ الحالي", "title": "وظائف المنتج وشاشات التشغيل",
-            "intro": "تغطي شاشات المنتج مراحل التخطيط حتى مراجعة الجودة. يدعم Team Tasks طلب العمل من فرق أخرى ومراجعة النتائج.",
+            "intro": "تغطي شاشات المنتج مراحل التخطيط حتى مراجعة الجودة. توضح محاكاة Team Tasks كيف تكشف سجلات العمل ثغرات النظام.",
         },
         "features": [
             {

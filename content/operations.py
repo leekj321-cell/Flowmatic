@@ -3,6 +3,10 @@ from html import escape as e
 from pathlib import Path
 import json
 
+# Rechecks per 100 records and person-minutes per recheck, before and after.
+# The homepage and the adjustable comparison use the very same assumptions.
+RECHECK_EXAMPLES = ((12, 30, 6, 20), (10, 45, 5, 30))
+
 def messages(lang):
     result = {}
     col = ('ko', 'en', 'ar').index(lang)
@@ -12,6 +16,7 @@ def messages(lang):
         key, *values = line.split('|')
         assert len(values) == 3 and all(values) and key not in result, key
         result[key] = values[col]
+    result['examples'] = RECHECK_EXAMPLES
     return result
 
 def build_operations(root, lang, release):

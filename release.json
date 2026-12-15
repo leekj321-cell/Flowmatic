@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.15-r3-operations",
+  "release": "2026.12.15-r4-system-gaps",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.15-r2-team-tasks",
+  "base_release": "2026.12.15-r3-operations",
   "locales": [
     "ko",
     "en",
@@ -27,7 +27,7 @@
     "tasks",
     "improve"
   ],
-  "team_tasks_example": "cross-team-credit",
+  "team_tasks_example": "system-gaps",
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

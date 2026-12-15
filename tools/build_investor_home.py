@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from content.product_home import COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
 from content.workforce import COPY as WORKFORCE, SCREEN as WORKFORCE_SCREEN
-from content.operations import build_operations
+from content.operations import build_operations, RECHECK_EXAMPLES
 from content.product_tour import COPY as TOUR_COPY, MEDIA, MOVIE
 
 FEATURE_IDS = ('process', 'nc', 'fixture', 'logistics', 'scada', 'quality')
@@ -73,6 +73,24 @@ def order_example(lang):
 </section>"""
 
 
+def system_gap_example(c):
+    """Counterfactual nominal transfer at fixed volume and effort. No HR or savings data."""
+    before, minutes, after, revised = RECHECK_EXAMPLES[0]
+    cases = [(before, minutes), (before, minutes), (after, revised)]
+    scale = max(count * duration for count, duration in cases) or 1
+    rows = []
+    for name, (count, duration) in zip(c['variants'], cases):
+        total = count * duration
+        rows.append(f'''<li data-person-minutes="{total}">
+<span><b>{e(name)}</b><small><bdi>{count}</bdi>{e(c['countUnit'])} × <bdi>{duration}</bdi>{e(c['timeUnit'])}</small></span>
+<span class="wf-track" aria-hidden="true"><i style="width:{100*total/scale:.4f}%"></i></span>
+<strong><bdi>{total/60:g}</bdi> {e(c['units'])}</strong></li>''')
+    return f'''<div class="wf-scenario" id="wf-gap">
+<div class="wf-request"><div><h3>{e(c['problem'])}</h3><p>{e(c['cause'])}</p></div></div>
+<div class="wf-results"><h3>{e(c['metric'])}</h3><ul>{''.join(rows)}</ul><p>{e(c['basis'])}</p></div>
+</div>'''
+
+
 def workforce_example(lang):
     """Expose the inputs and three states as static HTML, then enhance playback."""
     c = WORKFORCE[lang]
@@ -89,15 +107,21 @@ def workforce_example(lang):
         parts.append(f'''<div class="wf-view" id="wf-card-{phase}"><h3>{e(c['labels'][phase])}</h3>
 <ul>{''.join(rows)}</ul><p>{e(c['message'][phase])}</p></div>''')
     demos=''.join(f'<a href="/{lang}/operations/#{key}"><span>{e(label)}</span>{arrow()}</a>' for label,key in zip(c['go'],('brief','tasks','improve')))
+    switch=''.join(f'<button type="button" data-wf-case="{i}" aria-controls="{target}" aria-pressed="{str(i==0).lower()}">{e(label)}</button>'
+                   for i,(target,label) in enumerate(zip(('wf-gap','wf-assignment'),c['switch'])))
     return f'''<section class="workforce" id="team-tasks" aria-labelledby="wf-title" data-stage="0">
 <span id="workforce" class="anchor-alias" aria-hidden="true"></span>
 <div class="section-heading"><div><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span><bdi>07　Team Tasks</bdi> · {e(c['badge'])}</p><h2 id="wf-title">{e(c['heading'])}</h2></div><p>{e(c['intro'])}</p></div>
 <div class="wf-demo">
+<div class="wf-switch" role="group" aria-label="{e(c['switchName'])}" hidden>{switch}</div>
+{system_gap_example(c)}
+<div class="wf-scenario" id="wf-assignment">
 <div class="wf-request"><div><p>{e(c['route'])}</p><h3>{e(c['task'])}</h3></div>
 <div><p>{e(c['effort'])}</p><strong><bdi>6</bdi> {e(c['units'])}</strong></div><small>{e(c['detail'])}</small></div>
 <div class="wf-body"><div class="wf-controls" role="group" aria-label="{e(c['nav'])}" hidden>{labels}
 <button type="button" class="wf-play" data-play="{e(c['play'][0])}" data-pause="{e(c['play'][1])}" data-repeat="{e(c['play'][2])}"><span aria-hidden="true">▶</span></button></div>
 <div id="wf-example" aria-live="off">{''.join(parts)}</div></div>
+</div>
 <div class="wf-actions">{demos}</div></div>
 <div class="wf-footer"><span>{e(c['scope'])}</span><div>
 <a class="text-link" href="{WORKFORCE_SCREEN}" target="_blank" rel="noopener">{e(c['proof'])} {arrow()}</a>
@@ -241,11 +265,11 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.15-r2-team-tasks',
+        'base_release': '2026.12.15-r3-operations',
         'locales': list(COPY), 'content_date': '2026-12-15',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
-        'operations': ['brief','tasks','improve'], 'team_tasks_example': 'cross-team-credit', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
+        'operations': ['brief','tasks','improve'], 'team_tasks_example': 'system-gaps', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: compact product homepages generated for KO / EN / AR.')
 

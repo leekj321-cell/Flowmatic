@@ -8,6 +8,9 @@
   const player = controls.querySelector('.wf-play');
   const views = [...box.querySelectorAll('.wf-view')];
   const narration = box.querySelector('#wf-example');
+  const switcher = box.querySelector('.wf-switch');
+  const examples = [...switcher.querySelectorAll('[data-wf-case]')];
+  const assignment = document.getElementById('wf-assignment');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let stage = 0;
   let playing = !reduce.matches && 'IntersectionObserver' in window;
@@ -20,7 +23,7 @@
     player.title = label;
     player.setAttribute('aria-label', label);
     player.firstElementChild.textContent = playing ? 'Ⅱ' : stage === 2 ? '↻' : '▶';
-    if (playing && visible && !document.hidden)
+    if (!assignment.hidden && playing && visible && !document.hidden)
       timer = setTimeout(() => show(stage + 1), 4800);
   }
 
@@ -35,6 +38,17 @@
     });
     update();
   }
+  function selectExample(active) {
+    examples.forEach(button => {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    });
+    update();
+  }
+  examples.forEach(button => button.addEventListener('click', () => selectExample(button)));
+  selectExample(examples[0]);
+  switcher.hidden = false;
   stages.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
   player.addEventListener('click', () => {
     playing = !playing;

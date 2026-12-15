@@ -156,6 +156,9 @@ def static_checks():
               '100 → 120' not in demo.get_text() and
               demo.select_one('a[href$="#team-tasks"]') and
               doc.select_one('#workflow a[href$="#capacity"]'))
+        check(f'{lang}: same recheck effort before and after reassignment',
+              [row.get('data-person-minutes') for row in doc.select('#wf-gap li')]
+              == ['360', '360', '120'])
         flow = doc.select_one('#product #workflow')
         check(f'{lang}: workflow navigation and location',
               doc.select_one('nav a[href="#workflow"]') and flow is not None and
@@ -398,12 +401,21 @@ def browser_checks(base, baseline_commit=''):
             page.emulate_media(reduced_motion='reduce')
             check(f'{lang}: reduced-motion scroll behavior', page.evaluate(
                 'getComputedStyle(document.documentElement).scrollBehavior') == 'auto')
+            check(f'{lang}: system gap is the first illustration',
+                  page.locator('#wf-gap').is_visible() and page.locator('#wf-assignment').is_hidden()
+                  and page.locator('#wf-gap li strong bdi').all_text_contents() == ['6', '6', '2'])
+            page.locator('[data-wf-case="1"]').click()
             for phase, expected in enumerate((['75% → 125%', '50% → 75%'],
                                               ['37.5% → 87.5%', '50% → 75%'],
                                               ['80%', '20%', '0%'])):
                 page.locator(f'[data-wf-step="{phase}"]').click()
                 check(f'{lang}: workload and credit phase {phase}',
                       page.locator('.wf-view:visible .wf-val').all_text_contents() == expected)
+            page.locator('[data-wf-case="0"]').click()
+            check(f'{lang}: examples switch without losing review state',
+                  page.locator('#wf-gap').is_visible() and
+                  page.locator('#wf-assignment').is_hidden() and
+                  page.locator('#team-tasks').get_attribute('data-stage') == '2')
             def order_totals():
                 return [int(re.search(r'\d+', item).group()) for item in
                         page.locator('#workflow .order-totals bdi').all_text_contents()]
@@ -496,8 +508,30 @@ def browser_checks(base, baseline_commit=''):
             page.locator('#apply').click()
             check(f'{lang}: stock forecast uses recount', '124' in page.locator('.banner p').inner_text())
             page.locator('[data-pane="improve"]').click()
+            def recheck_hours():
+                return page.locator('#totals .measure strong bdi, #totals .note bdi').all_text_contents()
+            page.locator('#jump-impact').click()
+            check(f'{lang}: phone shortcut focuses the effort comparison',
+                  page.locator('#impact-title').evaluate('(element)=>document.activeElement===element && element.getBoundingClientRect().top<innerHeight'))
+            page.locator('[data-fix="1"]').wait_for()
+            check(f'{lang}: cause correction matches the homepage comparison',
+                  recheck_hours() == ['6', '2', '-4'])
+            page.locator('[data-fix="0"]').click()
+            check(f'{lang}: changing the owner alone saves no work',
+                  recheck_hours() == ['6', '6', '0'] and page.locator('#range2').is_disabled()
+                  and page.locator('#range3').is_disabled())
+            page.locator('#range0').press('Home')
+            check(f'{lang}: linked rechecks remain equal at zero',
+                  page.locator('#range2').input_value() == '0' and recheck_hours() == ['0', '0', '0'])
+            page.locator('[data-fix="1"]').click()
+            check(f'{lang}: independent change can increase the total',
+                  recheck_hours() == ['0', '2', '+2'] and page.locator('#range2').is_enabled())
+            page.locator('#reset').click()
+            check(f'{lang}: original recheck assumptions restored', recheck_hours() == ['6', '2', '-4'])
             page.locator('.casenav [href="#erp"]').click()
             page.locator('[data-kind="1"]').click()
+            check(f'{lang}: second example uses independent assumptions',
+                  recheck_hours() == ['7.5', '2.5', '-5'])
             check(f'{lang}: assembly-specific evidence and responsive sizing',
                   '1.35' in page.locator('.trace').inner_text() and
                   page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
@@ -522,6 +556,7 @@ def browser_checks(base, baseline_commit=''):
             page.locator('#team-tasks[open]').wait_for()
             check(f'{fragment}: mapped tasks open and link back to Team Tasks',
                   'Team Tasks' in page.locator('#wf-caption').inner_text() and
+                  '시스템의 빈틈은 사람의 일이 된다' in page.locator('#wf-prompt').inner_text() and
                   page.locator('#wf-replay').get_attribute('href') == '/ko/#team-tasks')
         for idx, node in enumerate(('raw', 'inspect', 'wip')):
             page.locator(f'[data-wf-path="{idx}"]').click()
@@ -547,6 +582,7 @@ def browser_checks(base, baseline_commit=''):
             check(f'{lang}: order scenario readable without JavaScript',
                   fallback.locator('#workflow .order-summary').is_visible())
             check(f'{lang}: task evidence available without JavaScript',
+                  fallback.locator('#wf-gap').is_visible() and
                   fallback.locator('#wf-card-2 p').is_visible() and
                   fallback.locator('.wf-view:visible').count() == 3 and
                   fallback.locator('#wf-card-2 .wf-val').all_text_contents() == ['80%', '20%', '0%'])

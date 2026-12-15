@@ -2105,7 +2105,7 @@ body .topbar .topbar-inner{min-height:61px}
 #team-tasks{background:#0d1b28;border-top:1px solid #344454;scroll-margin-top:100px;padding:0 15px 0;font-size:13px}
 #team-tasks summary{min-height:44px;line-height:1.45;padding:11px 0;color:#ffd36b;cursor:pointer}
 #wf-caption{font-weight:700}
-#wf-prompt{font-weight:500;color:#dbe7f4;margin-left:13px}
+#wf-prompt{font-weight:700;color:#f4f9ff;font-size:15px;margin-left:13px}
 #wf-check-body{padding:1px 0 13px}
 #wf-help,#wf-caution{line-height:1.55;font-size:13px;color:#c1d2e0}
 .wf-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -2136,7 +2136,7 @@ body .topbar .topbar-inner{min-height:61px}
 }
 @media(max-width:720px){
  #team-tasks{padding-inline:9px}
- #wf-prompt{display:block;margin:3px 0 0 16px;font-size:12px}
+ #wf-prompt{display:block;margin:4px 0 0 16px;font-size:14px;line-height:1.5}
  .wf-checks{grid-template-columns:1fr;gap:6px}
  .wf-checks button{grid-template-columns:1fr 1.65fr auto;padding:7px 9px;gap:6px}
  .wf-checks button span{grid-area:auto}
