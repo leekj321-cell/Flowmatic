@@ -2156,3 +2156,8 @@ body .topbar .topbar-inner{min-height:61px}
  .wf-checks button em{grid-area:1/2/3/3}
 }
 
+
+#wf-explore{color:#94e5ff;font-weight:700;line-height:2}
+.wf-bottom>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 17px}
+#team-tasks .wf-checks button{justify-content:flex-start}
+#team-tasks .wf-checks button span{overflow-wrap:anywhere}

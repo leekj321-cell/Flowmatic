@@ -1600,7 +1600,7 @@ function usePreset(level){
   setComparison(false);
 }
 function showRoute(hash,scroll=true){
-  if(hash==='#workforce')hash='#team-tasks'; // Keep shared shipment review links working.
+  if(hash==='#workforce')hash='#team-tasks'; // Preserve older bookmarks.
   const target=hash&&/^#[a-z0-9-]+$/.test(hash)?$(hash.slice(1)):null;
   const nav=hash==='#submission-impact'||hash==='#landing'?'#submission-impact':hash==='#pilot'?'#pilot':
     ['#impact','#capacity','#workflow-tests','#assumptions','#method','#results'].includes(hash)?'#impact':'#factory';
@@ -2343,9 +2343,9 @@ function orgPlaybackButton(){
 // Sample card reviews are annotations. They do not replace the work ledger
 // or turn manual exceptions into automated links at a higher level.
 const cardReviews = [
-  {flow:'delivery', task:'ship', name:['Inventory','재고'], check:['Reserved stock','예약분 제외'], time:30},
-  {flow:'orders', task:'plan', name:['Production','생산'], check:['Available capacity','추가 생산 여력'], time:60},
-  {flow:'quality', task:'inspect', name:['Quality','품질'], check:['Inspection capacity','검사 여력'], time:30}
+  {flow:'supply',task:'raw',name:['Line data','현황 취합'],check:['Stock records','가용 재고 확인'],ref:'brief'},
+  {flow:'quality',task:'inspect',name:['Team Tasks','부서 간 요청'],check:['Workload and credit','부하율과 기여율'],ref:'tasks'},
+  {flow:'orders',task:'wip',name:['System gaps','시스템의 빈틈'],check:['Missing updates','실적 반영 지연'],ref:'improve'}
 ];
 
 function renderReviews(flow) {
@@ -2359,27 +2359,33 @@ function renderReviews(flow) {
     if (show && i===chosen) el.setAttribute('aria-describedby','wf-help');
     else el.removeAttribute('aria-describedby');
   });
-  $('wf-caption').textContent=tr(['Team Tasks · Staff review','Team Tasks · 담당자 확인']);
-  $('wf-prompt').textContent=tr(['Shipment change 100 → 120','출하 변경 100개 → 120개']);
-  $('wf-help').textContent=tr([
-    'Select a check to highlight the relevant task in amber. The arrows still describe routine work.',
-    '카드를 누르면 담당자가 확인할 업무에 노란 테두리가 표시됩니다. 화살표는 정형 업무의 자동화 상태입니다.'
-  ]);
+  $('wf-caption').textContent=tr(['Team Tasks · System gaps','Team Tasks · 시스템의 빈틈']);
+  $('wf-prompt').textContent=tr(['From repeated requests to process fixes','반복 요청의 원인과 개선 지점']);
+  const notes=[
+    ['Check stock records and their last update before asking the warehouse to recount.',
+     '창고에 다시 묻기 전에 가용 재고의 근거와 마지막 갱신 시각을 확인합니다.'],
+    ['Review the recipient’s workload and credit the people who analysed and verified the defect.',
+     '요청 전 담당자 부하를 확인하고 원인 분석과 효과 검증을 수행한 사람에게 기여를 기록합니다.'],
+    ['When planning asks for output already recorded, compare update times and work centre codes.',
+     '등록한 실적을 다시 묻는다면 생산과 계획 화면의 갱신 시각 및 작업장 코드가 일치하는지 확인합니다.']
+  ];
+  $('wf-help').textContent=index<0?tr(['Select a step to locate the handoff.','아래 항목을 선택하면 관련 업무가 강조됩니다.']):tr(notes[index]);
   panel.querySelectorAll('[data-wf-path]').forEach((b,i)=>{
     const card=cardReviews[i];
     b.setAttribute('aria-pressed',String(index===i));
-    b.innerHTML='<b>'+tr(card.name)+'</b><span>'+tr(card.check)+'</span><em>'+card.time+tr([' min','분'])+'</em>';
+    b.innerHTML='<b>'+tr(card.name)+'</b><span>'+tr(card.check)+'</span>';
   });
   $('wf-caution').textContent=tr([
-    'Internal demo · Estimated minutes per card. Only the quality report was verified. No extra savings are counted.',
-    '내부 시연 · 카드별 예상 공수입니다. 품질 보고만 검수했으며, 공수 절감률에는 별도로 더하지 않습니다.'
+    'Design simulation · No additional savings included.','설계 시뮬레이션 · 기존 공수 절감률에 추가로 합산하지 않습니다.'
   ]);
-  const link=$('wf-replay'), fromAr=mapEntry.get('from')==='ar';
-  link.href='/'+(fromAr?'ar':state.lang)+'/#team-tasks';
-  link.lang=fromAr?'ar':state.lang;
-  link.textContent=fromAr?'عرض بطاقات المهام ↗':tr(['Task card demo ↗','업무카드 시연 보기 ↗']);
+  const fromAr=mapEntry.get('from')==='ar', lang=fromAr?'ar':state.lang;
+  const link=$('wf-replay'),open=$('wf-explore');
+  link.href='/'+lang+'/#team-tasks';
+  link.lang=open.lang=lang;
+  link.textContent=fromAr?'العودة إلى الصفحة الرئيسية ↗':tr(['Team Tasks overview ↗','홈페이지 요약 ↗']);
+  open.href='/'+lang+'/operations/#'+(cardReviews[index]?.ref||'tasks');
+  open.textContent=fromAr?'فتح المحاكاة ↗':tr(['Explore this case ↗','관련 사례 체험 ↗']);
 }
-
 // Same product mix and ideal cycle time. Capacity and hours per unit
 // are reciprocal views of the same OEE ratio, never additive gains.
 function renderCapacity({baseline,active}) {

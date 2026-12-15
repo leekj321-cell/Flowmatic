@@ -4,7 +4,7 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.15-r2-team-tasks"
+RELEASE = "2026.12.15-r3-operations"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
@@ -28,7 +28,7 @@ COPY = {
         "product": {
             "eyebrow": "CURRENT · 현재 구현 범위",
             "title": "업무별 기능과 실행 화면",
-            "intro": "공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Team Tasks에서는 출하량 변경에 따른 부서별 업무를 배정하고 결과를 검수합니다.",
+            "intro": "공정 설계부터 품질 검토까지 실제 화면과 산출물을 확인할 수 있습니다. Team Tasks의 부서 간 업무 요청과 검수 과정도 살펴볼 수 있습니다.",
         },
         "features": [
             {
@@ -138,7 +138,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · Implementation scope", "title": "Product capabilities and screens",
-            "intro": "Product screens cover planning through quality review. Team Tasks coordinates the checks required when a shipment changes.",
+            "intro": "Product screens cover planning through quality review. Team Tasks covers cross-team requests and the review of completed work.",
         },
         "features": [
             {
@@ -246,7 +246,7 @@ COPY = {
         },
         "product": {
             "eyebrow": "CURRENT · نطاق التنفيذ الحالي", "title": "وظائف المنتج وشاشات التشغيل",
-            "intro": "تغطي شاشات المنتج مراحل التخطيط حتى مراجعة الجودة. ينسّق Team Tasks مهام التحقق بين الفرق عند تغيّر كمية الشحنة.",
+            "intro": "تغطي شاشات المنتج مراحل التخطيط حتى مراجعة الجودة. يدعم Team Tasks طلب العمل من فرق أخرى ومراجعة النتائج.",
         },
         "features": [
             {

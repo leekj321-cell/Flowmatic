@@ -6,8 +6,8 @@
   const controls = box.querySelector('.wf-controls');
   const stages = [...controls.querySelectorAll('[data-wf-step]')];
   const player = controls.querySelector('.wf-play');
-  const rows = box.querySelector('#wf-rows');
-  const narration = box.querySelector('#wf-narration');
+  const views = [...box.querySelectorAll('.wf-view')];
+  const narration = box.querySelector('#wf-example');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let stage = 0;
   let playing = !reduce.matches && 'IntersectionObserver' in window;
@@ -31,11 +31,7 @@
     box.dataset.stage = String(index);
     stages.forEach((btn, i) => {
       btn.setAttribute('aria-pressed', String(index === i));
-      narration.children[i].hidden = i !== index;
-    });
-    rows.querySelectorAll('.wf-status').forEach((badge, i) => {
-      badge.textContent = !index ? rows.dataset.draft :
-        index === 2 && i === 2 ? rows.dataset.done : rows.dataset.wait;
+      views[i].hidden = i !== index;
     });
     update();
   }
@@ -49,12 +45,12 @@
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
-    }, {rootMargin:'-12% 0px -12% 0px'}).observe(rows);
+    }, {rootMargin:'-12% 0px -12% 0px'}).observe(narration);
   } else visible = true;
   document.addEventListener('visibilitychange', update);
   reduce.addEventListener?.('change', () => {
     if (reduce.matches) { playing = false; update(); }
   });
   controls.hidden = false;
-  show(reduce.matches ? 2 : 0);
+  show(0);
 })();

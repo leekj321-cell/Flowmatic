@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.15-r2-team-tasks",
+  "release": "2026.12.15-r3-operations",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.15-r1-workforce",
+  "base_release": "2026.12.15-r2-team-tasks",
   "locales": [
     "ko",
     "en",
@@ -22,7 +22,12 @@
     "scada",
     "quality"
   ],
-  "team_tasks_example": "shipment-review",
+  "operations": [
+    "brief",
+    "tasks",
+    "improve"
+  ],
+  "team_tasks_example": "cross-team-credit",
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

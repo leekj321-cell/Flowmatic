@@ -151,7 +151,9 @@ def static_checks():
               doc.select_one('a[href="#team-tasks"]') is not None)
         check(f'{lang}: task card demonstration and deep links', demo is not None and
               len(demo.select('[data-wf-step]')) == 3 and
-              [i.text for i in demo.select('.wf-time bdi')] == ['30', '60', '30'] and
+              [i.text for i in demo.select('#wf-card-2 .wf-val')] == ['80%', '20%', '0%'] and
+              len(demo.select('.wf-actions a')) == 3 and
+              '100 → 120' not in demo.get_text() and
               demo.select_one('a[href$="#team-tasks"]') and
               doc.select_one('#workflow a[href$="#capacity"]'))
         flow = doc.select_one('#product #workflow')
@@ -396,13 +398,12 @@ def browser_checks(base, baseline_commit=''):
             page.emulate_media(reduced_motion='reduce')
             check(f'{lang}: reduced-motion scroll behavior', page.evaluate(
                 'getComputedStyle(document.documentElement).scrollBehavior') == 'auto')
-            cards = page.locator('#wf-rows')
-            for phase in (0, 1, 2):
+            for phase, expected in enumerate((['75% → 125%', '50% → 75%'],
+                                              ['37.5% → 87.5%', '50% → 75%'],
+                                              ['80%', '20%', '0%'])):
                 page.locator(f'[data-wf-step="{phase}"]').click()
-                expected = ['draft']*3 if not phase else ['wait', 'wait', 'done' if phase == 2 else 'wait']
-                check(f'{lang}: shipment review phase {phase}',
-                      cards.locator('.wf-status').all_text_contents() ==
-                      [cards.get_attribute('data-'+key) for key in expected])
+                check(f'{lang}: workload and credit phase {phase}',
+                      page.locator('.wf-view:visible .wf-val').all_text_contents() == expected)
             def order_totals():
                 return [int(re.search(r'\d+', item).group()) for item in
                         page.locator('#workflow .order-totals bdi').all_text_contents()]
@@ -473,6 +474,33 @@ def browser_checks(base, baseline_commit=''):
             for route in ('nc', 'ct', 'platform', 'work-standard'):
                 response = context.request.get(base.rstrip('/') + f'/{lang}/{route}/')
                 check(f'{lang}: {route} proof route served', response.ok and '<html' in response.text().lower())
+            page.emulate_media(reduced_motion='reduce')
+            page.set_viewport_size({'width': 360, 'height': 800})
+            page.goto(base.rstrip('/') + '/' + lang + '/operations/#tasks', wait_until='load')
+            check(f'{lang}: operations route starts with blocked overload',
+                  page.locator('#accept').is_disabled() and
+                  page.locator('#credit .member strong').all_text_contents() == ['80%', '20%', '0%'])
+            page.locator('#move').click()
+            check(f'{lang}: later date available', page.locator('#accept').is_enabled())
+            page.locator('[data-proof="0"]').click()
+            check(f'{lang}: pending work is not reassigned',
+                  page.locator('#credit .member strong').all_text_contents() == ['35%', '20%', '0%'])
+            page.locator('.casenav [href="#sample"]').click()
+            page.locator('[data-time="2"]').wait_for()
+            check(f'{lang}: overlapping slot cannot be confirmed', page.locator('#accept').is_disabled())
+            page.locator('[data-time="2"]').select_option('4')
+            check(f'{lang}: coordinator resolves conflict', page.locator('#accept').is_enabled())
+            page.locator('[data-pane="brief"]').click()
+            page.locator('[data-situation="3"]').click()
+            check(f'{lang}: stale record requires count', page.locator('#count').is_visible())
+            page.locator('#apply').click()
+            check(f'{lang}: stock forecast uses recount', '124' in page.locator('.banner p').inner_text())
+            page.locator('[data-pane="improve"]').click()
+            page.locator('.casenav [href="#erp"]').click()
+            page.locator('[data-kind="1"]').click()
+            check(f'{lang}: assembly-specific evidence and responsive sizing',
+                  '1.35' in page.locator('.trace').inner_text() and
+                  page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
         # Derive the homepage data from the same labor ledger as the expandable map.
         page.emulate_media(reduced_motion='reduce')
         page.set_viewport_size({'width': 390, 'height': 844})
@@ -495,9 +523,9 @@ def browser_checks(base, baseline_commit=''):
             check(f'{fragment}: mapped tasks open and link back to Team Tasks',
                   'Team Tasks' in page.locator('#wf-caption').inner_text() and
                   page.locator('#wf-replay').get_attribute('href') == '/ko/#team-tasks')
-        for idx, node in enumerate(('ship', 'plan', 'inspect')):
+        for idx, node in enumerate(('raw', 'inspect', 'wip')):
             page.locator(f'[data-wf-path="{idx}"]').click()
-            check(f'exception check {idx} highlights the correct task',
+            check(f'operations example {idx} highlights the correct task',
                   page.locator('#org-nodes .wf-owner').get_attribute('data-org-pick') == 'node:'+node)
         page.goto(base.rstrip('/') + '/workflow-map/?lang=ko&view=capacity#capacity', wait_until='domcontentloaded')
         stats = page.locator('#cp-stats strong')
@@ -519,8 +547,9 @@ def browser_checks(base, baseline_commit=''):
             check(f'{lang}: order scenario readable without JavaScript',
                   fallback.locator('#workflow .order-summary').is_visible())
             check(f'{lang}: task evidence available without JavaScript',
-                  fallback.locator('#wf-narration p').last.is_visible() and
-                  fallback.locator('#wf-rows .wf-status:visible').count() == 3)
+                  fallback.locator('#wf-card-2 p').is_visible() and
+                  fallback.locator('.wf-view:visible').count() == 3 and
+                  fallback.locator('#wf-card-2 .wf-val').all_text_contents() == ['80%', '20%', '0%'])
             check(f'{lang}: six feature panels available without JavaScript',
                   fallback.locator('[role=tabpanel]:visible').count() == 6)
             check(f'{lang}: locale navigation without JavaScript',
