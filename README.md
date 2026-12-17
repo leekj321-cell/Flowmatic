@@ -4,12 +4,12 @@ Static Flowmatic website for GitHub Pages and `flowmatic-os.com`.
 
 ## Current public homepage
 
-The public homepage follows the **owner-directed compact product homepage** (`2026.12.01-r1-product-home`), recorded in `release.json`. The 2026-12-01 request replaces mixed older material, Imagination messaging and the long product-scroll layout with actual functions and current product evidence across Korean, English and Arabic.
+The public homepage follows the **owner-directed compact product homepage** (`2026.12.18-r1-cowork`), recorded in `release.json`. The 2026-12-01 request replaces mixed older material, Imagination messaging and the long product-scroll layout with actual functions and current product evidence across Korean, English and Arabic.
 
 The four primary sections are:
 
 1. `hero`: function-led headline and current product film.
-2. `product`: six selectable tabs for process planning, NC/work instructions, fixtures/BOM, production/logistics, CT/SCADA and quality/measurement correction.
+2. `product`: six selectable tabs for process planning, NC/work instructions, fixtures/BOM, production/logistics, CT/SCADA and quality/measurement correction. Co-work connects capacity to approval, workload and retained improvements.
 3. `resources`: current overview PDFs, NC/CT proof links and module-adoption status.
 4. `contact`: the scoped one-product/one-line, 8-week US$10,000 paid pilot proposal, three application steps and inquiry form.
 
@@ -59,13 +59,21 @@ The current homepage evidence includes:
 - Korean master: `media/product-tour/Flowmatic_Product_Tour_KO_20261201_Master.mp4`.
 - English film: `media/product-tour/Flowmatic_V28_Quality_Restored_EN_20261126.mp4`, used by the English and Arabic pages.
 - Six feature captures and source provenance under `media/product-20261201/`.
-- Localized overview PDFs under `media/briefs/`.
+- Localized overview PDFs under `media/briefs/`. Run `python tools/build_cowork_brief.py` only when the brief or media change. The print step uses Chromium, the approved production fonts and `content/overview.txt`. It also records the assets in the provenance manifest. Review all three outputs before publishing.
+- The localized Co-work examples use `content/cowork.txt`, `cowork.js` and `cowork.css`. The standalone delivery film in `media/cowork/` has English audio and three WebVTT tracks. The delivery and workload calculations are illustrative. Only the Thursday-start allocation cases have internal test coverage in the product.
 - Public NC 3D browser demo and CT product demonstration.
 - Existing Machining, Quality, Operations and Logistics detail routes.
 
 Production/logistics comparisons are modeled results, and the SCADA example uses rendered camera input processed by actual state-tracking software. Fixture component assembly/fabrication details remain under development; measurement-correction proposals require review. Module dashboard selection and handover preparation remain anonymous, module-level evidence and do not establish a full-platform customer deployment or revenue.
 
 The work-instruction example uses actual STEP geometry and linked planned NC. The public PDF is the first nine pages of a 21-page product export; page content is preserved, internal engineering appendices are omitted, and source STEP files are not published. The overview and orientation previews are rendered from that excerpt. Historical PDF links serve the same current excerpt. Cutting, collision clearance and shop-floor approval remain unverified.
+
+## Co-work review examples · 2026-12-18
+
+- `#co-work` opens the delivery example. Bookmarks `#team-tasks` and `#workforce` remain valid. `#cw-capacity`, `#wf-gap` and `#wf-assignment` select the other views.
+- The 123-second English film is a fictional schedule comparison with localized WebVTT. The 12-hour manual response and ten-second draft measure different scopes. The three permitted calendars each contain three 6,000-piece slots. Only the Thursday-start calendar reflects the internal allocation exercise. No equipment command or shipment is issued.
+- The independent cell and working-time examples use 4,000 minutes/week, 3,840 minutes machining and ten changes, and the mixed-production L4 order workload of 538.3 staff hours/year. They are not measured customer results.
+- The December 2026 Misk Launchpad Cohort 10 graduation is recorded separately from dashboard selection. The four-week machining assessment is distinct from the standard eight-week pilot.
 
 ## Branding
 

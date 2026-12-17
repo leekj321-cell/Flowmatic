@@ -50,6 +50,10 @@ PRODUCT_DIRS = (
     "media/product-20261018", "media/product-20261020", "media/product-20261102",
 )
 PDF_FILES = (
+    "media/briefs/Flowmatic_Overview_KO_20261218.pdf",
+    "media/briefs/Flowmatic_Overview_EN_20261218.pdf",
+    "media/briefs/Flowmatic_Overview_AR_20261218.pdf",
+
     "media/product-20261102/step-work-standard.pdf",
     "media/product-20261020/synthetic-work-standard.pdf",
     "media/product-20261102/synthetic-work-standard.pdf",

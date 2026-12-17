@@ -4,16 +4,16 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.15-r5-verified-improvements"
+RELEASE = "2026.12.18-r1-cowork"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
     "ko": {
         "meta": {
             "title": "Flowmatic Factory OS | 사람이 찾은 답을 공장의 표준으로",
-            "description": "Flowmatic Factory OS로 공정 설계와 생산 실적을 연결합니다. 가공·물류 병목과 시스템의 빈틈을 찾고, 개선으로 줄인 공수를 검증해 기여자에게 기록합니다.",
+            "description": "Flowmatic Factory OS로 공정 설계와 생산 실적을 연결합니다. Co-work로 가공·물류 병목과 시스템의 빈틈을 찾고, 개선으로 줄인 공수를 검증해 기여자에게 기록합니다.",
         },
-        "nav": [("product", "제품 기능"), ("workflow", "업무 흐름"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
+        "nav": [("product", "제품 기능"), ("co-work", "Co-work"), ("workflow", "업무 흐름"), ("resources", "소개자료"), ("contact", "파일럿 문의")],
         "hero": {
             "kicker": "Flowmatic Factory OS",
             "h1": ["사람이 찾은 답을", "공장의 표준으로."],
@@ -92,7 +92,7 @@ COPY = {
             "adoptionTitle": "불량률 모니터 모듈 채택",
             "adoptionBody": "한 제조기업이 Flowmatic 불량률 모니터를 정규 품질 대시보드로 채택했습니다.",
             "items": [
-                {"title": "제품 소개서", "body": "핵심 기능과 적용 범위를 정리한 1페이지 자료", "label": "PDF 보기", "path": "/media/briefs/Flowmatic_Overview_KO_20261129.pdf"},
+                {"title": "제품 소개서", "body": "생산능력과 납기 판단, 파일럿 범위를 한 장에 정리", "label": "PDF 보기", "path": "/media/briefs/Flowmatic_Overview_KO_20261218.pdf"},
                 {"title": "NC 브라우저 체험", "body": "샘플 또는 로컬 NC 파일의 경로·이론시간 검토", "label": "체험 열기", "path": "/ko/nc/"},
                 {"title": "작업영상 CT 분석", "body": "반복 사이클·작업 구간 분석 시연", "label": "기능 보기", "path": "/ko/ct/"},
             ],
@@ -102,7 +102,7 @@ COPY = {
             "eyebrow": "PILOT · 고객 환경 검증",
             "title": "공장이 매일 잃는 시간, 한 라인에서 되찾기",
             "body": "현장에서 매일 되풀이되는 손실 하나를 고릅니다. 같은 물량을 만들면서 준비 시간과 재작업이 얼마나 줄었는지, 품질은 지켰는지 확인합니다. 절감액과 투입 비용으로 다음 라인 도입을 결정합니다.",
-            "price": "US$10,000", "duration": "8주", "scope": "유료 파일럿 · 1품목 · 1개 라인 · 일정과 산출물은 현장과 함께 정합니다.",
+            "price": "US$10,000", "duration": "8주", "scope": "유료 파일럿 · 1품번 · 1개 라인 · 일정과 산출물은 현장과 함께 정합니다.",
             "steps": [
                 ("기준 확정", "도면과 설비 기록에서 비교할 품목과 생산 조건을 정합니다."),
                 ("원인 개선", "반복 손실이 생기는 공정이나 정보 전달 지점을 바꿉니다."),
@@ -117,7 +117,7 @@ COPY = {
             "submit": "문의 보내기", "sending": "전송 중…", "success": "문의가 접수되었습니다.",
             "error": "전송하지 못했습니다. 이메일로 문의해 주세요.", "mailLabel": "이메일로 문의",
         },
-        "footer": "공정·가공·생산·품질을 연결하는 제조 운영 소프트웨어",
+        "footer": "공정·생산·품질과 부서 간 의사결정을 잇는 제조 운영 소프트웨어",
         "ui": {"menu": "메뉴", "close": "닫기", "zoom": "화면 확대", "skip": "본문으로 바로가기", "watchScene": "영상에서 보기"},
     },
     "en": {
@@ -125,7 +125,7 @@ COPY = {
             "title": "Flowmatic Factory OS | Today’s fix, tomorrow’s standard",
             "description": "Connect engineering decisions to production records with Flowmatic Factory OS. Trace bottlenecks and recurring work, verify time saved and credit the people who made the change.",
         },
-        "nav": [("product", "Product"), ("workflow", "Workflow"), ("resources", "Resources"), ("contact", "Pilot inquiry")],
+        "nav": [("product", "Product"), ("co-work", "Co-work"), ("workflow", "Workflow"), ("resources", "Resources"), ("contact", "Pilot inquiry")],
         "hero": {
             "kicker": "Flowmatic Factory OS",
             "h1": ["Today’s fix,", "tomorrow’s standard."],
@@ -202,7 +202,7 @@ COPY = {
             "adoptionTitle": "Defect-rate monitoring module selected",
             "adoptionBody": "A manufacturer selected the Flowmatic defect monitor as its standard quality dashboard.",
             "items": [
-                {"title": "Product overview", "body": "One page covering core capabilities and application scope", "label": "View PDF", "path": "/media/briefs/Flowmatic_Overview_EN_20261129.pdf"},
+                {"title": "Product overview", "body": "Capacity, delivery decisions and pilot scope in one page", "label": "View PDF", "path": "/media/briefs/Flowmatic_Overview_EN_20261218.pdf"},
                 {"title": "NC browser demo", "body": "Path review and theoretical time for sample or local NC files", "label": "Open demo", "path": "/en/nc/"},
                 {"title": "Cycle-time analysis", "body": "Product demonstration of repeated cycles and work intervals", "label": "View feature", "path": "/en/ct/"},
             ],
@@ -211,7 +211,7 @@ COPY = {
         "pilot": {
             "eyebrow": "PILOT · Customer-environment validation", "title": "Give one line back the time it loses every day",
             "body": "Compare preparation time, rework and quality at the same volume. Weigh the savings against implementation cost before extending the change to another line.",
-            "price": "US$10,000", "duration": "8 weeks", "scope": "Paid pilot · One part · One line · Agree on milestones and deliverables with the site team.",
+            "price": "US$10,000", "duration": "8 weeks", "scope": "Paid pilot · One part number · One line · Agree on milestones and deliverables with the site team.",
             "steps": [
                 ("Set the baseline", "Select a part and comparable production conditions from drawings and equipment records."),
                 ("Address the cause", "Change the operation or handoff behind the recurring loss."),
@@ -226,7 +226,7 @@ COPY = {
             "submit": "Send inquiry", "sending": "Sending…", "success": "Inquiry received.",
             "error": "The inquiry could not be sent. Please contact Flowmatic by email.", "mailLabel": "Contact by email",
         },
-        "footer": "Manufacturing software connecting processes, machining, production and quality",
+        "footer": "Manufacturing software linking engineering, production, quality and decisions across teams",
         "ui": {"menu": "Menu", "close": "Close", "zoom": "Enlarge screen", "skip": "Skip to content", "watchScene": "Watch this scene"},
     },
     "ar": {
@@ -234,7 +234,7 @@ COPY = {
             "title": "Flowmatic Factory OS | حلّ اليوم يصبح معيار الغد",
             "description": "يربط Flowmatic Factory OS تصميم العمليات بسجلات الإنتاج لتحديد الاختناقات والعمل المتكرر والتحقق من الوقت الموفّر وتسجيل مساهمة أصحاب التحسين.",
         },
-        "nav": [("product", "وظائف المنتج"), ("workflow", "سير العمل"), ("resources", "المواد التعريفية"), ("contact", "استفسار عن التجربة")],
+        "nav": [("product", "وظائف المنتج"), ("co-work", "Co-work"), ("workflow", "سير العمل"), ("resources", "المواد التعريفية"), ("contact", "استفسار عن التجربة")],
         "hero": {
             "kicker": "Flowmatic Factory OS", "h1": ["حلّ اليوم يصبح", "معيار الغد."],
             "lead": "قد يعود العيب صباحًا بعد أن عالجه فنّي الوردية الليلية إذا بقي الحل في خبرته وحده. يربط Flowmatic القياسات بهندسة القطعة ومسارات الأدوات ليعدّل المهندس معايير التشغيل ويتحقّق من النتيجة في القطعة التالية.",
@@ -310,7 +310,7 @@ COPY = {
             "adoptionTitle": "اختيار وحدة مراقبة معدلات العيوب",
             "adoptionBody": "اعتمدت شركة تصنيع وحدة مراقبة نسبة العيوب من Flowmatic لوحةً قياسية لمتابعة الجودة.",
             "items": [
-                {"title": "نبذة عن المنتج", "body": "صفحة واحدة بالإنجليزية تلخص الوظائف الأساسية ونطاق التطبيق", "label": "عرض PDF", "path": "/media/briefs/Flowmatic_Overview_EN_20261129.pdf"},
+                {"title": "نبذة عن المنتج", "body": "ملخص بالعربية للتخطيط وقرارات التسليم ونطاق التجربة", "label": "عرض PDF", "path": "/media/briefs/Flowmatic_Overview_AR_20261218.pdf"},
                 {"title": "تجربة NC في المتصفح", "body": "مراجعة المسار والزمن النظري لملف عينة أو ملف NC محلي", "label": "فتح التجربة", "path": "/ar/nc/"},
                 {"title": "تحليل زمن الدورة", "body": "عرض للمنتج يوضح تحليل الدورات المتكررة وفترات العمل", "label": "عرض الوظيفة", "path": "/ar/ct/"},
             ],
@@ -319,7 +319,7 @@ COPY = {
         "pilot": {
             "eyebrow": "PILOT · تحقق في بيئة العميل", "title": "استعد الوقت الذي يفقده خط الإنتاج كل يوم",
             "body": "تُقارن أوقات التحضير وإعادة العمل والجودة عند حجم إنتاج ثابت. تحدّد الوفورات وتكاليف التطبيق جدوى التوسع إلى خط آخر.",
-            "price": "US$10,000", "duration": "8 أسابيع", "scope": "تجربة مدفوعة · قطعة واحدة · خط واحد · يُتفق على المواعيد والمخرجات مع فريق المصنع.",
+            "price": "US$10,000", "duration": "8 أسابيع", "scope": "تجربة مدفوعة · صنف واحد · خط واحد · يُتفق على المواعيد والمخرجات مع فريق المصنع.",
             "steps": [
                 ("تحديد خط الأساس", "اختيار القطعة وظروف الإنتاج للمقارنة من الرسومات وسجلات المعدات."),
                 ("معالجة السبب", "تعديل العملية أو نقطة انتقال المعلومات التي يتكرر عندها الفاقد."),

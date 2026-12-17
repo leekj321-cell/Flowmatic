@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from content import cowork
 from content.product_home import COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
 from content.workforce import COPY as WORKFORCE, SCREEN as WORKFORCE_SCREEN
 from content.operations import build_operations, RECHECK_EXAMPLES
@@ -62,7 +63,7 @@ def order_example(lang):
 <button type="button" class="text-link order-share" aria-controls="order-flow-diagram order-story" aria-pressed="false">{e(copy['combine'])}</button>
 <label class="order-alternative"><input type="checkbox" autocomplete="off"><span>{e(copy['toggle'])}</span></label></div>
 </article>
-<div class="order-foot"><p class="order-boundary">{e(copy['scope'])}</p>
+<div class="order-foot"><p class="order-boundary">{e(cowork.copy(lang)['scopes'])}</p>
 <details class="order-basis"><summary>{e(copy['basis'])}</summary><p>{e(copy['method'])}</p><p>{e(copy['limit'])}</p></details></div>
 <div class="order-evidence">
 <div class="order-reel" hidden><span>{e(copy['details'])}</span>{scenes}</div>
@@ -93,6 +94,7 @@ def system_gap_example(c):
 
 def workforce_example(lang):
     """Expose the inputs and three states as static HTML, then enhance playback."""
+    b = cowork.copy(lang)
     c = WORKFORCE[lang]
     route = {'ko':'ko','en':'en','ar':'en&amp;from=ar'}[lang]
     labels = ''.join(f'<button type="button" data-wf-step="{i}" aria-pressed="{str(i==0).lower()}" aria-controls="wf-card-{i}">{e(t)}</button>' for i,t in enumerate(c['steps']))
@@ -107,13 +109,16 @@ def workforce_example(lang):
         parts.append(f'''<div class="wf-view" id="wf-card-{phase}"><h3>{e(c['labels'][phase])}</h3>
 <ul>{''.join(rows)}</ul><p>{e(c['message'][phase])}</p></div>''')
     demos=''.join(f'<a href="/{lang}/operations/#{key}"><span>{e(label)}</span>{arrow()}</a>' for label,key in zip(c['go'],('brief','tasks','improve')))
-    switch=''.join(f'<button type="button" data-wf-case="{i}" aria-controls="{target}" aria-pressed="{str(i==0).lower()}">{e(label)}</button>'
-                   for i,(target,label) in enumerate(zip(('wf-gap','wf-assignment'),c['switch'])))
+    modes = [(2,'cw-supply'), (3,'cw-capacity'), (0,'wf-gap'), (1,'wf-assignment')]
+    switch = ''.join(f'<button type="button" data-wf-case="{i}" aria-controls="{target}" aria-pressed="{str(i==2).lower()}">{e(label)}</button>'
+                     for (i,target),label in zip(modes,b['tabs'].split('/')))
     return f'''<section class="workforce" id="team-tasks" aria-labelledby="wf-title" data-stage="0">
-<span id="workforce" class="anchor-alias" aria-hidden="true"></span>
-<div class="section-heading"><div><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span><bdi>07　Team Tasks</bdi> · {e(c['badge'])}</p><h2 id="wf-title">{e(c['heading'])}</h2></div><p>{e(c['intro'])}</p></div>
+<span id="co-work" class="anchor-alias" aria-hidden="true"></span><span id="workforce" class="anchor-alias" aria-hidden="true"></span>
+<div class="section-heading"><div><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span><bdi>07　Co-work</bdi> · {e(c['badge'])}</p><h2 id="wf-title">{e(c['heading'])}</h2></div><p>{e(b['intro'])}</p></div>
 <div class="wf-demo">
 <div class="wf-switch" role="group" aria-label="{e(c['switchName'])}" hidden>{switch}</div>
+{cowork.supply(lang)}
+{cowork.capacity(lang)}
 {system_gap_example(c)}
 <div class="wf-scenario" id="wf-assignment">
 <div class="wf-request"><div><p>{e(c['route'])}</p><h3>{e(c['task'])}</h3></div>
@@ -202,6 +207,8 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <link rel="stylesheet" href="/order-flow.css?v={RELEASE}">
 <link rel="stylesheet" href="/workforce.css?v={RELEASE}">
 <script src="/workforce.js?v={RELEASE}" defer></script>
+<link rel="stylesheet" href="/cowork.css?v={RELEASE}">
+<script src="/cowork.js?v={RELEASE}" defer></script>
 <script src="/investor-home.js?v={RELEASE}" defer></script>
 <script src="/order-flow.js?v={RELEASE}" defer></script></head>
 <body><a class="skip" href="#main">{e(ui['skip'])}</a>
@@ -226,7 +233,7 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="section-heading"><div><p class="eyebrow">{e(product['eyebrow'])}</p><h2 id="product-title">{e(product['title'])}</h2></div><p>{e(product['intro'])}</p></div>
 <div class="feature-workspace"><div class="feature-tabs" role="tablist" aria-label="{e(product['title'])}">{tabs}</div>
 <div class="feature-panels">{''.join(panels)}</div></div>
-<div class="product-links"><a class="text-link wf-jump" href="#team-tasks"><bdi>07　Team Tasks</bdi> · {e(WORKFORCE[lang]['jump'])} <span aria-hidden="true">↓</span></a><a class="text-link" href="{e(resources['platformPath'])}">{e(resources['platformLabel'])} {arrow()}</a></div>
+<div class="product-links"><a class="text-link wf-jump" href="#team-tasks"><bdi>07　Co-work</bdi> · {e(cowork.copy(lang)['jump'])} <span aria-hidden="true">↓</span></a><a class="text-link" href="{e(resources['platformPath'])}">{e(resources['platformLabel'])} {arrow()}</a></div>
 {workforce_example(lang)}
 {order_example(lang)}
 </div></section>
@@ -234,11 +241,12 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="section-heading"><div><p class="eyebrow">{e(resource_eyebrow)}</p><h2 id="resources-title">{e(resources['title'])}</h2></div><p>{e(resources['intro'])}</p></div>
 <div class="resource-grid">{''.join(resource_cards)}</div>
 <div class="adoption-proof"><div class="proof-mark" aria-hidden="true">✓</div><div><h3>{e(resources['adoptionTitle'])}</h3><p>{e(resources['adoptionBody'])}</p></div><span class="proof-tag">{e(adoption_label)}</span></div>
+{cowork.program(lang)}
 </section>
-<section class="contact-section" id="contact" aria-labelledby="contact-title">{''.join(f'<span id="{key}" class="anchor-alias"></span>' for key in ['adoption', 'pilot', 'company'])}<div class="wrap">
+<section class="contact-section" id="contact" aria-labelledby="contact-title">{''.join(f'<span id="{key}" class="anchor-alias"></span>' for key in ['adoption', 'pilot'])}<div class="wrap">
 <div class="contact-grid"><div class="pilot-copy"><p class="eyebrow">{e(pilot['eyebrow'])}</p><h2 id="contact-title">{e(pilot['title'])}</h2><p class="pilot-lead">{e(pilot['body'])}</p>
 <div class="pilot-facts"><span>{e(pilot['duration'])}</span><strong><bdi>{e(pilot['price'])}</bdi></strong></div><p class="pilot-scope">{e(pilot['scope'])}</p>
-<ol class="pilot-steps">{pilot_steps}</ol><p class="pilot-buyers">{e(pilot['buyers'])}</p>
+<ol class="pilot-steps">{pilot_steps}</ol>{cowork.validation(lang)}<p class="pilot-buyers">{e(pilot['buyers'])}</p>
 <a class="contact-email" href="mailto:contact@flowmatic-os.com"><bdi>contact@flowmatic-os.com</bdi> {arrow()}</a></div>
 <div class="contact-card"><h3>{e(contact['title'])}</h3><p>{e(contact['text'])}</p>
 <form action="https://formspree.io/f/xojgorkl" method="post" data-contact-form data-sending="{e(contact['sending'])}" data-success="{e(contact['success'])}" data-failed="{e(contact['error'])}">
@@ -265,11 +273,11 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.15-r4-system-gaps',
-        'locales': list(COPY), 'content_date': '2026-12-15',
+        'base_release': '2026.12.15-r5-verified-improvements',
+        'locales': list(COPY), 'content_date': '2026-12-18',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
-        'operations': ['brief','tasks','improve'], 'team_tasks_example': 'verified-improvements', 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
+        'operations': ['brief','tasks','improve'], 'cowork_examples': ['supply', 'capacity', 'prevention', 'contribution'], 'film_seconds': 123, 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: compact product homepages generated for KO / EN / AR.')
 

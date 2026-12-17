@@ -226,7 +226,7 @@ const copy = {
   mapContact:['Pilot inquiry ↗','파일럿 문의 ↗'],
   submissionScope:['Modeled mixed-production factory · 12 CNCs · two shifts · 250 production days per year','다품종 가공 시나리오 · CNC 12대 · 2교대 · 연 250일'],
   submissionOpenMap:['Show this example on the map ↑','이 사례를 기능맵에 적용 ↑'],
-  submissionLabor:['Total labor hours saved','총 인력공수 절감'],
+  submissionLabor:['All modeled tasks · L1 → L3 · Estimated hours saved','전체 업무 추정 공수 절감 · L1 → L3'],
   submissionExperience:['Experience for routine work','정형 업무 필요 경력'],
   submissionExperienceValue:['5 → 2 years','5년 → 2년'],
   submissionExperienceDelta:['60% lower requirement','필요 경력 60% 저감'],
@@ -507,6 +507,7 @@ function setupCopies() {
   const back=$('order-back');
   back.href=home+'#workflow';
   const fromArabic=mapEntry.get('from')==='ar';
+  $('arabic-scope').hidden=!fromArabic;
   back.lang=fromArabic?'ar':state.lang;
   back.dir=fromArabic?'rtl':'ltr';
   back.textContent=fromArabic?'→ العودة إلى سير الطلب بالعربية':tr(['← Back to the order workflow','← 주문 업무 흐름으로 돌아가기']);
@@ -2356,7 +2357,7 @@ function orgPlaybackButton(){
 // or turn manual exceptions into automated links at a higher level.
 const cardReviews = [
   {flow:'supply',task:'raw',name:['Line data','현황 취합'],check:['Stock records','가용 재고 확인'],ref:'brief'},
-  {flow:'quality',task:'inspect',name:['Team Tasks','부서 간 요청'],check:['Verified contributions','업무 부하와 실적'],ref:'tasks'},
+  {flow:'quality',task:'inspect',name:['Co-work','부서 간 요청'],check:['Verified contributions','업무 부하와 실적'],ref:'tasks'},
   {flow:'orders',task:'wip',name:['System gaps','시스템의 빈틈'],check:['Output and schedule','실적 등록과 계획 반영'],ref:'improve'}
 ];
 
@@ -2371,7 +2372,7 @@ function renderReviews(flow) {
     if (show && i===chosen) el.setAttribute('aria-describedby','wf-help');
     else el.removeAttribute('aria-describedby');
   });
-  $('wf-caption').textContent='Team Tasks';
+  $('wf-caption').textContent='Co-work';
   $('wf-prompt').textContent=tr(['Gaps between systems create work','시스템의 빈틈은 사람의 일이 된다']);
   const notes=[
     ['If the stock feed is stale, staff have to count again. Check the last update and recount only the affected items.',
@@ -2394,7 +2395,7 @@ function renderReviews(flow) {
   const link=$('wf-replay'),open=$('wf-explore');
   link.href='/'+lang+'/#team-tasks';
   link.lang=open.lang=lang;
-  link.textContent=fromAr?'العودة إلى الصفحة الرئيسية ↗':tr(['Team Tasks overview ↗','홈페이지 요약 ↗']);
+  link.textContent=fromAr?'العودة إلى الصفحة الرئيسية ↗':tr(['Co-work overview ↗','홈페이지 요약 ↗']);
   open.href='/'+lang+'/operations/#'+(cardReviews[index]?.ref||'tasks');
   open.textContent=fromAr?'فتح المحاكاة ↗':tr(['Explore this case ↗','관련 사례 체험 ↗']);
 }
@@ -2414,8 +2415,8 @@ function renderCapacity({baseline,active}) {
   $('cp-basis').textContent=tr(['Model estimate','모델 추정'])+' · '+tr(cases[state.case].name)+' · L1 → L'+state.level+' '+tr(modes[state.mode].name);
   $('cp-stats').innerHTML=stats.map(([title,val,detail])=>'<div><span>'+title+'</span><strong>'+(val===null?'—':pct(val))+'</strong><small>'+detail+'</small></div>').join('');
   $('cp-note').textContent=tr([
-    'Machine hours and output capacity both follow the OEE change. The model holds the product mix and ideal cycle time constant. The Team Tasks demo contributes no extra savings.',
-    '제품 구성과 표준 가공시간을 고정했습니다. 설비 시간과 시간당 생산능력은 같은 설비종합효율 변화를 반영합니다. Team Tasks 시연 효과는 별도로 더하지 않습니다.'
+    'Machine hours and output capacity both follow the OEE change. The model holds the product mix and ideal cycle time constant. The Co-work demo contributes no extra savings.',
+    '제품 구성과 표준 가공시간을 고정했습니다. 설비 시간과 시간당 생산능력은 같은 설비종합효율 변화를 반영합니다. Co-work 시연 효과는 별도로 더하지 않습니다.'
   ]);
 }
 

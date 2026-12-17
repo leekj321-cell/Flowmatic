@@ -145,8 +145,8 @@ def static_checks():
                 check('ko: no duplicate default caption over burned-in text',
                       not film.select('track[default]'))
         demo = doc.select_one('#product #team-tasks')
-        check(f'{lang}: Team Tasks branding and original bookmark',
-              demo is not None and 'Team Tasks' in demo.get_text(' ', strip=True) and
+        check(f'{lang}: Co-work branding and original bookmark',
+              demo is not None and 'Co-work' in demo.get_text(' ', strip=True) and
               'Workforce' not in text and demo.select_one('#workforce.anchor-alias') is not None and
               doc.select_one('a[href="#team-tasks"]') is not None)
         check(f'{lang}: task card demonstration and deep links', demo is not None and
@@ -401,7 +401,35 @@ def browser_checks(base, baseline_commit=''):
             page.emulate_media(reduced_motion='reduce')
             check(f'{lang}: reduced-motion scroll behavior', page.evaluate(
                 'getComputedStyle(document.documentElement).scrollBehavior') == 'auto')
-            check(f'{lang}: system gap is the first illustration',
+            check(f'{lang}: delivery scenario and caption language', page.locator('#cw-supply').is_visible()
+                  and page.locator('#cw-film track[default]').get_attribute('srclang')==lang)
+            cw_data=json.loads(page.locator('#cw-copy').text_content())
+            scope_summary=page.locator('.order-boundary').inner_text()
+            check(f'{lang}: distinguish annual effort estimates', all(p in scope_summary for p in ('75.7%', '70.1%', '60%','L3','L5')))
+            for tick, expected_keys in enumerate((('zero','zero','short'),('zero','one','short'),('one','two','short'))):
+                page.locator(f'[data-start="{tick}"]').click()
+                for n,expected_key in zip((12000,18000,24000), expected_keys):
+                    page.locator(f'[data-qty="{n}"]').click()
+                    planned_overtime = {12000:[0,0,1],18000:[0,1,2],24000:[0,1,2]}[n][tick]
+                    expected_short = cw_data['extra'].split('/')[planned_overtime] + ' · ' + cw_data['short']
+                    check(f'{lang}: overtime {tick}, on hold {n}',
+                          page.locator('.cw-answer').get_attribute('data-overtime')==str(planned_overtime) and
+                          page.locator('.cw-slot[data-kind="extra"]').count()==planned_overtime and
+                          (n != 24000 or page.locator('.cw-answer strong').inner_text() == expected_short))
+                    check(f'{lang}: first slot {tick}, on hold {n}',
+                          page.locator('.cw-answer').get_attribute('data-state')==expected_key and
+                          sum(int(x.replace(',','')) for x in page.locator('.cw-slot bdi').all_text_contents())==n)
+            page.locator('[data-wf-case="3"]').click()
+            for field, values in [('cell',[(15,'+10'),(16,'0'),(17,'-10'),(30,'-140')]),('team',[(620,'+81.7'),(500,'-38.3')])]:
+                for n,expected_balance in values:
+                    page.locator(f'[data-{field}="{n}"]').click()
+                    check(f'{lang}: {field} at {n}',page.locator(f'#cw-{field}-result bdi').inner_text().split()[0]==expected_balance)
+            page.locator('button[data-cell="16"]').click()
+            result=page.locator('#cw-cell-result')
+            check(f'{lang}: equality permits changeover with no spare time',
+                  result.get_attribute('data-state')=='neutral' and result.locator('span').inner_text()==cw_data['passcell'])
+            page.locator('[data-wf-case="0"]').click()
+            check(f'{lang}: system gap preserves the reassignment comparison',
                   page.locator('#wf-gap').is_visible() and page.locator('#wf-assignment').is_hidden()
                   and page.locator('#wf-gap li strong bdi').all_text_contents() == ['6', '6', '2'])
             page.locator('[data-wf-case="1"]').click()
@@ -570,8 +598,8 @@ def browser_checks(base, baseline_commit=''):
         for fragment in ('workforce', 'team-tasks'):
             page.goto(base.rstrip('/') + '/workflow-map/?lang=ko#' + fragment, wait_until='domcontentloaded')
             page.locator('#team-tasks[open]').wait_for()
-            check(f'{fragment}: mapped tasks open and link back to Team Tasks',
-                  'Team Tasks' in page.locator('#wf-caption').inner_text() and
+            check(f'{fragment}: mapped tasks open and link back to Co-work',
+                  'Co-work' in page.locator('#wf-caption').inner_text() and
                   '시스템의 빈틈은 사람의 일이 된다' in page.locator('#wf-prompt').inner_text() and
                   page.locator('#wf-replay').get_attribute('href') == '/ko/#team-tasks')
         for idx, node in enumerate(('raw', 'inspect', 'wip')):
@@ -585,7 +613,7 @@ def browser_checks(base, baseline_commit=''):
         page.locator('[data-cp-level="1"]').click()
         check('capacity uses L1 as baseline', stats.all_text_contents() == ['0.0%'] * 3)
         provenance = json.loads((ROOT / 'media/product-20261201/provenance.json').read_text(encoding='utf-8'))
-        for key in ('overview_ko', 'overview_en'):
+        for key in ('overview_ko', 'overview_en', 'overview_ar'):
             source = provenance['sources'][key]
             response = context.request.get(base.rstrip('/') + '/' + source['path'])
             check('served brochure matches reviewed file: ' + key,

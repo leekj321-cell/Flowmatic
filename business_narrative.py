@@ -3,9 +3,10 @@ from html import escape as e
 from bs4 import BeautifulSoup
 # Detail pages retain their last approved release marker until their content changes.
 # The product-first homepage has an independent brand-copy release.
-RELEASE = '2026.12.15-r5-verified-improvements'
+RELEASE = '2026.12.18-r1-cowork'
 from content.product_cases import render_cases, COPY as CASE_COPY
 from content.review_scope import render_review_scope
+from content.cowork_detail import continuity
 from pathlib import Path
 import json
 DECLARATION='|'.join(json.loads((Path(__file__).parent/'homepage-declaration.json').read_text())['lines'])
@@ -16,7 +17,7 @@ text('hero','보유설비와 데이터로,|제조업무를 시스템화합니다
 text('promise','반복 확인을 줄이고,|경험이 회사에 남게.','Less repeated checking.|Experience that stays with the business.','تكرار أقل في التحقق،|وخبرة تبقى داخل الشركة.')
 text('note','사용 가능한 설비와 자료는 살리고, 사람이 이어오던 생산·품질·관리 업무에 필요한 프로그램을 더합니다.','Keep usable equipment and information. Add software that helps people prepare, review and manage production.','نستفيد من المعدات والمعلومات القابلة للاستخدام، ونضيف برامج تدعم العاملين في الإنتاج والجودة والإدارة.')
 text('explore','제품 살펴보기','Explore the products','تعرّف على المنتجات')
-text('consult','데모 요청','Request a demo','اطلب عرضًا توضيحيًا')
+text('consult','파일럿 문의','Discuss a pilot','مناقشة تجربة تطبيقية')
 text('run','공구 경로 3D로 보기','View the toolpath in 3D','اعرض مسار الأداة ثلاثي الأبعاد')
 text('nav',['제품', '제품 시연', '플랫폼', '회사', '데모 요청'],['Products', 'Demos', 'Platform', 'Company', 'Request a demo'],['المنتجات', 'العروض', 'المنصة', 'الشركة', 'اطلب عرضًا'])
 text('problem','자료가 있어도, 업무를 이어받으려면 다시 확인해야 합니다.','The files exist. Taking over the work still means asking again.','الملفات موجودة، لكن تسلّم العمل لا يزال يتطلب السؤال من جديد.')
@@ -137,6 +138,7 @@ def configure(site):
         head=site['meta_head'](lang,slug,'Flowmatic | '+page_title.replace('|',' '),description or x['intro'],path)
         head=head.replace('</head>',f'<link rel="stylesheet" href="/business-narrative.css?v={RELEASE}"><link rel="stylesheet" href="/product-cases.css?v={RELEASE}"></head>')
         if slug=='nc':head=head.replace('</head>','<link rel="stylesheet" href="/nc-viewer-3d.css?v=2.1"></head>')
+        body = body.replace('</section>', '</section>'+continuity(lang,slug),1)
         return f'<!doctype html><html lang="{lang}" dir="{site["LANGS"][lang]["dir"]}">{head}<body class="bn-page" data-lang="{lang}" data-static-lang="true">{site["header"](lang,slug)}<main id="main">{body}</main>{site["footer"](lang)}<script src="{site["SCRIPT_SRC"]}"></script>{extra}</body></html>'
     def workflow(lang):
         t=COPY[lang]
@@ -225,6 +227,8 @@ def configure(site):
         soup=BeautifulSoup(html,'html.parser')
         for node in soup.select('.component-context'):node.decompose()
         for node in soup.select('.detail-animation-head .eyebrow'):node.string={'ko':'작동 원리','en':'How it works','ar':'آلية العمل'}[lang]
+        first = soup.select_one('main > section')
+        if first: first.insert_after(BeautifulSoup(continuity(lang,slug),'html.parser'))
         return str(soup)
     site['home_page']=home;site['intelligence_page']=intelligence;site['product_page']=product
     site['notes']=lambda: '# Website release '+RELEASE+'\n\nOwner-selected B: square Mondrian section frames, 12px content cards and 8px controls. Home sequence: company declaration and actual product preview -> actual demos -> role-specific work examples -> four product domains -> compact platform summary -> pilot -> company -> demo request. Full original scroll composition remains on the platform detail page. Legacy home fragment links remain available.\n\nNC is a scoped machining component, not the company proposition. WEB-019 / RT-022: canonical first-screen English declaration is the primary three-line H1 in all locales. WEB-020 / RT-023: original operational animation belongs only to the Operations page, with an illustrative integration boundary. Original animation scripts, render functions, viewer and video bytes are unchanged.\n\nRequest a demo uses the existing contact endpoint with optional preferred time/time zone. No owner booking-calendar URL was supplied or found; submission requests follow-up and does not confirm a reservation.\n\nValidation expectations changed only for the owner-approved home order, contact CTA, Korean term and relocation of the complete assembly to the platform page. Review: author content review and browser regression, not independent Strategy Office sign-off or native Arabic proofreading.\n'

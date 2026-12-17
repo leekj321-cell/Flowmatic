@@ -1,0 +1,46 @@
+# Korean | English | Arabic. Literal copy only.
+intro|검사 결과가 생산계획에 반영되지 않으면 누군가는 다시 확인해야 합니다. Flowmatic이 기록을 대조하고, Co-work는 예외만 담당자에게 보냅니다. 반복을 없앤 사람에게는 절감 공수를 기록합니다.|When an inspection result is missing from the plan, someone has to check again. Flowmatic compares records. Co-work sends exceptions for review and credits the people who prevent repeat work.|إذا غابت نتيجة الفحص عن خطة الإنتاج، يضطر أحدهم إلى التحقّق مجدداً. يقارن Flowmatic السجلات، ويحيل Co-work الحالات الاستثنائية إلى المسؤولين ويسجّل الوقت الموفّر لمن عالج سبب التكرار.
+tabs|납기 대응/설비·팀 통합/반복 원인/업무 기여율|Delivery risk/Cell and team capacity/Repeat work/Work credit|مخاطر التسليم/طاقة الخلية والفريق/تكرار العمل/نسبة المساهمة في العمل
+jump|납기와 특근을 바꾸는 승인 시점|How approval timing affects overtime|تأثير توقيت الموافقة في العمل الإضافي
+title|승인이 늦어지면 토요일 근무가 늘어난다|A late decision can add two Saturday shifts|قد يضيف تأخّر القرار ورديتين يوم السبت
+story|A공장의 누설 검사기가 멈췄습니다. B공장이 유럽 물량을 맡으면 C공장이 북미 부족분을 채워야 합니다. Flowmatic이 고객사 승인을 받은 공장과 남은 교대를 대조합니다.|A leak tester fails at Plant A. If Plant B covers Europe, Plant C must fill the gap for North America. Flowmatic checks which plants the customer has approved and which shifts are open.|تعطّل جهاز اختبار التسرّب في المصنع A. إذا تولّى المصنع B طلبية أوروبا، فعلى المصنع C تعويض النقص في طلبية أمريكا الشمالية. يقارن Flowmatic المصانع المعتمدة لدى العميل بالورديات المتاحة.
+hold|검사 대기 수량(개)|Parts on hold|عدد القطع بانتظار الفحص
+start|C공장 첫 가용일|First day available at Plant C|أول يوم متاح في المصنع C
+days|월요일/목요일/금요일/토 주간/토 야간/부족분|Mon/Thu/Fri/Sat day/Sat night/Shortfall|الاثنين/الخميس/الجمعة/السبت نهاراً/السبت ليلاً/العجز
+calendar|교대당 6,000개 · 최대 3교대|6,000 parts per shift · Up to 3 shifts|6,000 قطعة لكل وردية · ثلاث ورديات كحد أقصى
+zero|평일 생산으로 충당 · 추가 특근 승인 없음|Weekday production covers the order. No overtime approval needed.|يكفي الإنتاج خلال أيام الأسبوع ولا تلزم موافقة على عمل إضافي.
+one|토요일 주간 1교대 · 책임자에게 배정 승인 카드 1건|Saturday day shift · One allocation request for manager approval|وردية السبت النهارية · طلب اعتماد توزيع واحد للمسؤول
+two|토요일 주·야간 2교대 · 특근 배정 검토 필요|Two Saturday shifts · Day and night overtime requires review|ورديتان يوم السبت · مراجعة العمل الإضافي نهاراً وليلاً
+short|6,000개 부족 · 물류팀에 대체 운송·배정 검토 요청|6,000 parts short · Logistics must review delivery alternatives|عجز قدره 6,000 قطعة · إحالة بدائل التسليم إلى فريق اللوجستيات
+extra|평일 3교대/토요일 주간 1교대 포함/토요일 주·야간 2교대 포함|3 weekday shifts/Includes Saturday day shift/Includes both Saturday shifts|ثلاث ورديات خلال الأسبوع/تشمل وردية السبت النهارية/تشمل ورديتي السبت
+film|납기 시뮬레이션 · 영어 음성|Delivery simulation · English audio|محاكاة التسليم · صوت إنجليزي
+limit|영상의 12시간은 수동 대응 경과시간, 10초는 계획안 작성시간을 가정한 값입니다. 설비 전환과 출하는 모의 장면입니다.|The film assumes 12 hours for the manual response and 10 seconds to draft a proposal. Machine changeover and shipping are simulated.|يفترض الفيلم 12 ساعة للاستجابة اليدوية و10 ثوانٍ لإعداد المقترح. تغيير إعدادات المعدات والشحن مشاهد محاكاة.
+rule|영상의 18,000개는 월요일에 시작하면 월·목·금에, 금요일에 시작하면 금요일과 토요일 주·야간에 생산합니다. 월·금 시작은 모의 일정입니다. 목요일 시작 조건에서만 12,000·18,000·24,000개에 따른 배정, 승인 기록과 물류 이관을 내부 시험했습니다.|For 18,000 parts, the film compares Mon/Thu/Fri with Fri and two Saturday shifts. Both schedules are simulations. Internal tests covered allocation, approval records and escalation to Logistics only for Thursday starts at 12,000, 18,000 and 24,000 parts.|يقارن الفيلم بين إنتاج 18,000 قطعة أيام الاثنين والخميس والجمعة وإنتاجها يوم الجمعة وفي ورديتين يوم السبت. هذان الجدولان للمحاكاة فقط. اقتصر الاختبار الداخلي للتوزيع وتسجيل الموافقة والإحالة إلى فريق اللوجستيات على البدء يوم الخميس بكميات 12 و18 و24 ألف قطعة.
+guide|시뮬레이션 조건과 검증 범위|Assumptions and test scope|الافتراضات ونطاق الاختبار
+caphead|한 셀에 두 품번, 한 팀에 두 업무|Two part numbers in one cell. Two workflows in one team.|صنفان في خلية واحدة، ومهمتان لفريق واحد
+caplead|한 셀에 두 품번을 모으려면 전환할 시간이 남아야 합니다. 한 팀이 납기와 잔량 관리를 함께 맡으려면 예외를 처리할 여력이 있어야 합니다.|Combining parts requires time for changeovers. Combining order tracking and delivery updates requires time for exceptions.|يتطلب جمع صنفين في خلية واحدة وقتاً لتغيير التجهيزات. ويحتاج الفريق الذي يتابع الكميات المتبقية ومواعيد التسليم إلى وقت لمعالجة الاستثناءات.
+cell|CNC 셀 · 피크 주|CNC cell · Peak week|خلية CNC · أسبوع الذروة
+team|현장운영팀 · 연간|Operations team · Annual workload|فريق التشغيل · عبء العمل السنوي
+celltext|가용 4,000분 중 가공에 3,840분을 씁니다. 기종을 10번 바꿀 때 초품 승인까지 걸리는 시간을 비교합니다.|Machining uses 3,840 of 4,000 available minutes. Each of ten changeovers includes first-piece approval.|يستهلك التشغيل الميكانيكي 3,840 دقيقة من أصل 4,000 دقيقة متاحة. يشمل كل تغيير من التغييرات العشرة اعتماد القطعة الأولى.
+teamtext|혼류 생산 L4 모형에서 납기와 잔량 등 일상 업무를 넘겨받는 데 연간 538.3인시가 필요합니다.|In the mixed-production L4 model, taking on routine order updates requires 538.3 staff hours a year.|في نموذج الإنتاج المختلط عند المستوى L4، تتطلب متابعة الطلبات الروتينية 538.3 ساعة عمل سنوياً.
+celllabel|전환 1회당 시간|Minutes per changeover|دقائق لكل تغيير
+teamlabel|추가 업무에 쓸 수 있는 연간 인시|Annual staff hours available|ساعات عمل الفريق المتاحة سنوياً
+cunit|분|min|دقيقة
+tunit|인시|h|ساعة عمل
+surplus|여유|spare|فائض
+deficit|부족|short|عجز
+neutral|여유 없음|at capacity|بلا هامش
+passcell|두 품번 수용 가능|Both part numbers fit|يمكن استيعاب الصنفين
+failcell|전환시간 단축 또는 기존 셀 분리 유지|Shorten changeovers or keep separate cells|تقليص وقت التغيير أو الإبقاء على خليتين منفصلتين
+passteam|일상 업무 인수 가능|Routine updates fit|يمكن استيعاب المتابعة الروتينية
+failteam|기존 분담 유지|Keep responsibilities split|الإبقاء على توزيع المهام
+caution|서로 다른 두 모의 계산입니다. 실제 통합 전 운반 지연과 교대별 업무 집중을 확인합니다. 신규 공정 승인은 생산기술, 초품 판정은 품질 담당자에게 남습니다.|Two separate estimates. Check transport delays and peak shift workloads on site. Engineering approves new processes and Quality releases the first piece.|تقديران منفصلان. يلزم التحقق ميدانياً من تأخر النقل وذروة عبء كل وردية. تعتمد الهندسة العمليات الجديدة ويعتمد فريق الجودة القطعة الأولى.
+scopes|수주 접수부터 잔량 갱신까지의 연간 공수 절감 추정치는 다품종 가공 75.7%, 예외가 잦을 때 70.1%입니다(L1 → L5). 기능맵의 약 60%는 CNC 12대 공장의 전체 업무를 비교한 값입니다(L1 → L3).|From order entry to open-quantity updates, estimated annual staff time falls 75.7% for mixed production or 70.1% with frequent exceptions (L1 to L5). The map’s roughly 60% covers all modeled work at a 12-CNC plant (L1 to L3).|من تسجيل الطلب إلى تحديث الكمية المتبقية، يُقدّر انخفاض ساعات عمل الفريق السنوية بنسبة 75.7% للإنتاج المختلط و70.1% عند كثرة الاستثناءات من L1 إلى L5. أما نسبة 60% التقريبية فتشمل جميع الأعمال في نموذج مصنع يضم 12 آلة CNC من L1 إلى L3.
+misk|사업화 프로그램 이력|Startup program|برنامج ريادة الأعمال
+grad|미스크 런치패드 10기 졸업|Misk Launchpad · Cohort 10 Graduate|التخرّج من الدفعة العاشرة لبرنامج مسك لانش باد
+stamp|2026년 12월|December 2026|ديسمبر 2026
+more|필요 자료와 성공 기준|Data and success criteria|البيانات ومعايير النجاح
+four|가공라인 단기 검증 · 별도 4주 제안|Machining line · Separate four-week option|خط تشغيل ميكانيكي · خيار مستقل لأربعة أسابيع
+samples|표준 파일럿은 도면, 생산 실적, 설비 이벤트와 검사 이력으로 시작합니다. 교대·인원·생산 조건을 맞춰 개선 전후를 비교합니다.|The standard pilot uses drawings, output records, equipment events and inspection history. Comparisons match shift, staffing and production conditions.|تعتمد التجربة القياسية على الرسومات وسجلات الإنتاج وأحداث المعدات ونتائج الفحص. تُقارن النتائج في ظروف متماثلة من حيث الوردية والعمالة والإنتاج.
+out|산출물은 공정별 사이클·대기 분석, 개선 전후 성과표, 기존 MES·SCADA 확장안과의 비용·공수 비교표입니다.|Deliverables include cycle and wait times by operation, before-and-after KPIs and a cost and effort comparison with extending MES or SCADA.|تشمل المخرجات تحليل أزمنة الدورة والانتظار لكل عملية، ومقارنة الأداء قبل التحسين وبعده، ومقارنة التكلفة وساعات العمل مع توسيع نظام MES أو SCADA.
+target|한 교대의 데이터로 연결 가능성을 먼저 확인합니다. 개선안 1건의 성공 기준 예시는 계획 가동시간당 양품 수 5% 이상 증가와 초검 불량률 유지 또는 감소입니다. 착수 전에 현장과 목표를 합의합니다.|One shift of sample data establishes feasibility. A proposed test for one change is at least 5% more good parts per planned hour with no increase in the first-pass defect rate. The site agrees on targets before work begins.|تُراجع بيانات وردية واحدة للتحقق من إمكان التنفيذ. معيار مقترح لتغيير واحد هو زيادة القطع السليمة في الساعة المخططة بنسبة 5% على الأقل من دون ارتفاع نسبة العيوب في الفحص الأول. تُحدَّد الأهداف مع المصنع قبل البدء.

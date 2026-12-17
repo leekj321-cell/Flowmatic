@@ -1,0 +1,17 @@
+heading|생산 여력과 납기를 함께 판단하는 기준|Production capacity and delivery risk|الطاقة الإنتاجية ومخاطر تأخّر التسليم
+sub|부품 형상에서 공정·지그·NC를 검토하고 설비와 물류의 병목을 찾습니다. 계획이 바뀌면 Co-work가 승인할 일과 담당자를 연결합니다.|Engineers check processes, fixtures and NC paths against part geometry, then compare line capacity and material flow. Co-work routes plan changes to the people who can approve them.|يراجع المهندسون العمليات وتجهيزات التثبيت ومسارات التشغيل وفق هندسة القطعة، ثم يقارنون طاقة الخط وتدفّق المواد. يحيل Co-work تغييرات الخطة إلى أصحاب صلاحية الاعتماد.
+line|공정 재배분과 물류 경로 변경|Rebalancing a cell and its material flow|إعادة توزيع العمليات وتحسين مسارات النقل
+model|내부 시뮬레이션 · 2026.11|Internal simulation · Nov 2026|محاكاة داخلية · نوفمبر 2026
+metrics|연간 생산량(개)/병목 사이클(초)/지게차 이동거리(연간 km)|Parts per year/Bottleneck cycle (s)/Forklift travel (km per year)|القطع المنتجة سنوياً/زمن دورة عنق الزجاجة (ثانية)/مسافة الرافعة الشوكية (كم سنوياً)
+metricnote|같은 설비에서 공정을 재배분하고 운반 동선을 바꾼 모형의 전후 비교입니다. 실제 효과는 현장 데이터로 검증합니다.|Model comparison with the same equipment, revised operations and new transport routes. Actual gains require site validation.|مقارنة لنموذج يستخدم المعدات نفسها مع إعادة توزيع العمليات وتغيير مسارات النقل. تُقاس النتائج الفعلية ميدانياً.
+scene|승인 시점에 따라 달라지는 토요일 근무|How an approval changes the Saturday schedule|أثر توقيت الموافقة في ورديات السبت
+story|검사 대기 18,000개를 다른 공장에서 보완하는 사례입니다. 한 교대에 6,000개씩 생산하면 세 번의 교대가 필요합니다.|A leak test holds up 18,000 parts. A backup plant needs three shifts at 6,000 parts each to cover the order.|تنتظر 18,000 قطعة اختبار التسرّب. يحتاج المصنع البديل إلى ثلاث ورديات لإنتاج 6,000 قطعة في كل وردية.
+days|월/목/금/토 주간/토 야간|Mon/Thu/Fri/Sat day/Sat night|الاثنين/الخميس/الجمعة/السبت نهاراً/السبت ليلاً
+shift|생산 시작일/월요일/목요일/금요일|First slot/Monday/Thursday/Friday|بداية الإنتاج/الاثنين/الخميس/الجمعة
+conditions|별도 모의 사례 · 평일 한 교대를 놓칠 때마다 토요일 근무가 한 교대씩 늘어납니다. 목요일 시작안은 배정 검토와 승인 기록까지 내부 시험했습니다.|Separate scenario. Each lost weekday slot adds one Saturday shift. Internal tests covered allocation review and approval records for the Thursday start.|سيناريو مستقل. كل وردية تُفقد خلال الأسبوع تضيف وردية يوم السبت. شمل الاختبار الداخلي مراجعة التوزيع وتسجيل الموافقة عند البدء يوم الخميس.
+who|한 제조기업이 불량률 모니터를 정규 품질 대시보드로 채택했습니다. 현재 인계를 준비하고 있습니다.|A manufacturer selected the defect monitor as its standard quality dashboard. Handover is in preparation.|اختارت شركة تصنيع وحدة رصد العيوب لوحةً قياسية للجودة، ويجري التحضير لتسليمها.
+pilot|유료 파일럿 · 1품번 · 1개 라인|Paid pilot · One part number · One line|تجربة مدفوعة · صنف واحد · خط واحد
+weeks|8주|8 weeks|8 أسابيع
+pilotbody|도면, 생산 실적, 설비 기록과 검사 이력을 바탕으로 개선안 한 건을 시험합니다. 계획 가동시간당 양품 수, 불량률과 투입 공수를 비교해 다음 라인 도입을 판단합니다.|Use drawings, output records, machine events and inspection history to test one change. Compare good parts per planned hour, defect rate and staff time before expansion.|تُستخدم الرسومات وسجلات الإنتاج والمعدات والفحص لاختبار تغيير واحد. يُقارن عدد القطع السليمة في الساعة المخططة ونسبة العيوب وساعات العمل قبل التوسّع.
+status|모듈 채택|Module adoption|اعتماد الوحدة
+more|납기 시뮬레이션 열기|Explore the schedule|فتح المحاكاة

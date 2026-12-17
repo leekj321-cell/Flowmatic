@@ -2,7 +2,7 @@
 title|반복을 없앤 사람의 실적|Credit for the work people prevent|تقدير من يمنع تكرار العمل
 desc|정보가 끊기는 곳마다 누군가 같은 일을 다시 합니다. 업무카드에서 그 지점을 찾고, 원인을 없애 공장 전체가 아낀 시간을 개선자의 실적으로 기록합니다.|Every break in the flow of information creates work for someone. Trace it through task cards and credit the people who give the factory that time back.|كل انقطاع في تدفق المعلومات يضيف عملًا على أحدهم. تتبّع مصدره في بطاقات المهام وسجّل الوقت الذي وفّره المصنع لمن عالج السبب.
 home|홈페이지로|Back to overview|العودة إلى الصفحة الرئيسية
-sim|Team Tasks · 공수 계산기|Team Tasks · Labor calculator|Team Tasks · حاسبة وقت العمل
+sim|Co-work · 공수 계산기|Co-work · Labor calculator|Co-work · حاسبة وقت العمل
 reset|초기화|Reset|إعادة ضبط
 brief|정보의 시차|Data delays|تأخّر البيانات
 tasks|업무의 기여|Work credit|المساهمة في العمل

@@ -1047,6 +1047,7 @@ def meta_head(
 <link rel="manifest" href="/site.webmanifest?v={BRAND_VERSION}">
 <link rel="stylesheet" href="{stylesheet_href}">
 <link rel="stylesheet" href="/web-refresh.css?v={web_release.RELEASE}">
+<link rel="stylesheet" href="/detail-cowork.css?v={web_release.RELEASE}">
 <meta name="flowmatic-release" content="{web_release.RELEASE}">
 </head>"""
 
@@ -1054,8 +1055,9 @@ def meta_head(
 def header(lang: str, slug: str) -> str:
     t = LANGS[lang]
     home = page_path(lang)
-    labels = web_release.TEXT[lang]["nav"]
-    targets = [home+"#products", home+"#demos", page_path(lang, "platform"), home+"#company", home+"#contact"]
+    from content.product_home import COPY
+    labels = [label for _,label in COPY[lang]['nav']]
+    targets = [home+"#"+key for key,_ in COPY[lang]['nav']]
     nav_html = "".join(f'<a href="{target}">{e(label)}</a>' for target, label in zip(targets, labels))
     ci = f'{BRAND_PATH}/canonical/flowmatic-ci-ko-horizontal.png' if lang == "ko" else f'{BRAND_PATH}/canonical/flowmatic-ci-global-horizontal.svg'
     lang_html = "".join(
@@ -1074,11 +1076,12 @@ def header(lang: str, slug: str) -> str:
 
 
 def footer(lang: str) -> str:
+    from content.product_home import COPY
     h = HOME[lang]
     ci = f'{BRAND_PATH}/canonical/flowmatic-ci-ko-horizontal.png' if lang == "ko" else f'{BRAND_PATH}/canonical/flowmatic-ci-global-horizontal.svg'
     return f"""<footer class="site-footer">
 <a aria-label="Flowmatic home" class="footer-brand" href="{page_path(lang)}#hero"><img alt="Flowmatic" class="wr-corporate-ci" src="{ci}" width="220"></a>
-<p>{e(h["support"])}</p>
+<p>{e(COPY[lang]["footer"])}</p>
 <div class="footer-links"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><a href="{page_path(lang)}#hero">{e(LANGS[lang]["home"])}</a></div>
 <small>© 2026 Flowmatic · {web_release.RELEASE[:10]}</small>
 </footer>"""

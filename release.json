@@ -1,13 +1,13 @@
 {
-  "release": "2026.12.15-r5-verified-improvements",
+  "release": "2026.12.18-r1-cowork",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.15-r4-system-gaps",
+  "base_release": "2026.12.15-r5-verified-improvements",
   "locales": [
     "ko",
     "en",
     "ar"
   ],
-  "content_date": "2026-12-15",
+  "content_date": "2026-12-18",
   "homepage_sections": [
     "hero",
     "product",
@@ -27,7 +27,13 @@
     "tasks",
     "improve"
   ],
-  "team_tasks_example": "verified-improvements",
+  "cowork_examples": [
+    "supply",
+    "capacity",
+    "prevention",
+    "contribution"
+  ],
+  "film_seconds": 123,
   "workflow_example": "repeat-order",
   "function_map": "/workflow-map/"
 }

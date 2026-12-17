@@ -26,18 +26,53 @@
       "render_variant": "Verified PC master, also used in the current promotional-material set."
     },
     "overview_ko": {
-      "path": "media/briefs/Flowmatic_Overview_KO_20261129.pdf",
-      "sha256": "adbe6239c9f56a3bc481b68a30a8e47d4f09f738ab26427d013fc9d414b60052",
-      "bytes": 822847,
-      "original_filename": "Flowmatic_B2B_Outreach_OnePager_v37_KO_20261129.pdf",
-      "pages": 1
+      "path": "media/briefs/Flowmatic_Overview_KO_20261218.pdf",
+      "sha256": "2395550d9fc829f14adb628a15d967a127fdf8cc74233d6229183f7c6555c864",
+      "bytes": 939892,
+      "pages": 1,
+      "language": "ko"
     },
     "overview_en": {
-      "path": "media/briefs/Flowmatic_Overview_EN_20261129.pdf",
-      "sha256": "1ff4dd05fae41ae8ba36d4ee7e19c673f93cbd6710e19f27118ea8deff3161a7",
-      "bytes": 599141,
-      "original_filename": "Flowmatic_B2B_Outreach_OnePager_v37_EN_20261129.pdf",
-      "pages": 1
+      "path": "media/briefs/Flowmatic_Overview_EN_20261218.pdf",
+      "sha256": "606efe71c9187d11b1c62a2999e5fff134accb088d1b369593fd33ab05aee340",
+      "bytes": 426611,
+      "pages": 1,
+      "language": "en"
+    },
+    "overview_ar": {
+      "path": "media/briefs/Flowmatic_Overview_AR_20261218.pdf",
+      "sha256": "7e0090ecddeb90f9478c7040549e141b7a409d85055647c9ddcd875ab5201bf0",
+      "bytes": 430684,
+      "pages": 1,
+      "language": "ar"
+    },
+    "cowork_film": {
+      "path": "media/cowork/just-in-time.mp4",
+      "sha256": "c2ce471918737be0cd5376746419e2ec0f4e4b0bd0c879b23143765397c88370",
+      "bytes": 13706707,
+      "duration_seconds": 123,
+      "width": 1080,
+      "height": 1080,
+      "source_sha256": "b05e305616aac96401754c37ffd4c9b9cf3012a12210fd3834dd0c9fa817da54",
+      "description": "Fictional allocation and delivery example. Separate from the recorded product tour."
+    },
+    "cowork_captions_ko": {
+      "path": "media/cowork/ko.vtt",
+      "sha256": "2922b66375a49d171735bc23ceb359e7160ef321ab7a7c5ae015af800202485c",
+      "bytes": 4219,
+      "language": "ko"
+    },
+    "cowork_captions_en": {
+      "path": "media/cowork/en.vtt",
+      "sha256": "6a81e3b4d89dd01cbad0e75d22ef6ee669044bd83e95f032af1607708238e44d",
+      "bytes": 3345,
+      "language": "en"
+    },
+    "cowork_captions_ar": {
+      "path": "media/cowork/ar.vtt",
+      "sha256": "323a3b15eae78b009ef6c2ddafa1b66362ddac66d83ff8619e7504be23648d43",
+      "bytes": 4955,
+      "language": "ar"
     }
   },
   "captures": [
@@ -160,5 +195,6 @@
     "confidential_identifiers_found": false,
     "source_files_copied_byte_for_byte": true,
     "original_english_film_preserved": true
-  }
+  },
+  "overview_update": "2026-12-18"
 }
