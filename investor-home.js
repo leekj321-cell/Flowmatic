@@ -136,12 +136,18 @@
     }
   });
 
-  const form = document.querySelector('[data-contact-form]');
-  form.addEventListener('submit', async event => {
+  function openMeetingRequest() {
+    if (location.hash === '#voov') document.getElementById('voov').open = true;
+  }
+  addEventListener('hashchange', openMeetingRequest);
+  openMeetingRequest();
+
+  async function sendInquiry(event) {
+    const form = event.currentTarget;
     event.preventDefault();
     if (!form.reportValidity()) return;
     const submit = form.querySelector('button[type=submit]');
-    const status = form.querySelector('.form-status');
+    const status = form.querySelector('[role=status]');
     if (submit.disabled) return;
     submit.disabled = true;
     status.textContent = form.dataset.sending;
@@ -160,6 +166,9 @@
       clearTimeout(timer);
       submit.disabled = false;
     }
+  }
+  document.querySelectorAll('[data-contact-form], [data-meeting-request]').forEach(form => {
+    form.addEventListener('submit', sendInquiry);
   });
   document.documentElement.classList.add('js');
   addEventListener('hashchange', followFeatureLink);

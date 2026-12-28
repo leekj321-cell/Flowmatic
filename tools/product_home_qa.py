@@ -192,6 +192,17 @@ def static_checks():
         check(f'{lang}: language switcher preserves all locales',
               {node['href'] for node in doc.select('[data-lang-link]')} ==
               {'/ko/', '/en/', '/ar/'})
+        schedule = doc.select_one('#meetings a.meeting-choice')
+        check(f'{lang}: meeting button and localized Google schedule',
+              doc.select_one('#hero a[href="#meetings"]') is not None and schedule is not None and
+              schedule['href'].startswith('https://calendar.google.com/calendar/appointments/schedules/') and
+              schedule['href'].endswith('?hl=' + lang))
+        request = doc.select_one('#voov form[data-meeting-request]')
+        check(f'{lang}: VooV request and email alternative', request is not None and
+              request.get('action') == CONTACT and request.get('method') == 'post' and
+              request.select_one('input[name=platform][value="VooV Meeting"]') is not None and
+              request.select_one('input[name=preferred_time_and_zone][required]') is not None and
+              request.select_one('a[href^="mailto:contact@flowmatic-os.com?"]') is not None)
         form = doc.select_one('form[data-contact-form]')
         check(f'{lang}: preserved contact endpoint and inputs', form is not None and
               form.get('action') == CONTACT and all(doc.find(id='contact-' + key)
@@ -492,6 +503,19 @@ def browser_checks(base, baseline_commit=''):
                 if not success:
                     check(f'{lang}: failed form preserves visitor input',
                           page.locator('#contact-email').input_value() == 'qa@example.invalid')
+                calls.clear()
+                meeting = page.locator('[data-meeting-request]')
+                if not meeting.is_visible():
+                    page.locator('#voov summary').click()
+                page.locator('#meeting-name').fill('Website QA')
+                page.locator('#meeting-email').fill('qa@example.invalid')
+                page.locator('#meeting-time').fill('Monday 21:30 KST')
+                meeting.locator('button[type=submit]').click()
+                page.wait_for_function('!document.querySelector("[data-meeting-request] button[type=submit]").disabled')
+                expected = meeting.get_attribute('data-success' if success else 'data-failed')
+                check(f'{lang}: intercepted VooV request {"success" if success else "failure"}',
+                      calls == ['POST'] and meeting.locator('[role=status]').inner_text() == expected and
+                      page.locator('#meeting-time').input_value() == ('' if success else 'Monday 21:30 KST'))
                 page.unroute(CONTACT, intercept)
             # Verify real media seeking once per locale, including the Korean master.
             movie = page.locator('#product-film source').get_attribute('src')

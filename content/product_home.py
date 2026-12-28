@@ -4,7 +4,8 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.18-r1-cowork"
+RELEASE = "2026.12.28-r1-meetings"
+BOOKING_PAGE = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sxTbnB0KBXDiENk4TJk1i5R3Zk5gnscLYGLdW8jp31AC7aFrbJqFMFCm7TMMWvHtaG-yhrLe4"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
@@ -19,7 +20,7 @@ COPY = {
             "h1": ["사람이 찾은 답을", "공장의 표준으로."],
             "lead": "밤새 잡은 불량이 아침에 다시 나옵니다. 해법이 사람에게만 남았기 때문입니다. Flowmatic은 측정값을 도면과 공구 경로에 연결합니다. 기술자가 가공 기준을 고치고 다음 제품에서 효과를 확인합니다.",
             "primary": "작동 원리 보기",
-            "secondary": "파일럿 문의",
+            "secondary": "미팅 예약",
             "filmTitle": "제품 실행 영상",
             "filmMeta": "공정 설계 · 지그 · 생산·물류 · SCADA · 측정 보정",
             "filmNote": "한 부품의 공정 설계부터 라인 배치 비교와 측정 보정까지",
@@ -111,6 +112,15 @@ COPY = {
             "audience": "주요 사용자: 생산기술·공정기술·품질·라인 운영",
             "buyers": "도입 검토: 공장장·제조 담당 임원·대표",
         },
+        "meeting": {
+            "title": "30분 화상 미팅",
+            "book": "원하는 시간을 예약하면 이메일로 접속 링크를 받습니다.",
+            "request": "희망 시간을 보내면 이메일로 일정을 조율합니다.",
+            "hours": "한국시간 기준 월~금 21:30부터 다음 날 02:00까지 가능합니다. 주말에도 일부 시간이 열려 있습니다.",
+            "when": "희망 날짜·시간 및 시간대", "topic": "미팅 주제 (선택)",
+            "submit": "VooV 미팅 요청하기", "email": "이메일로 요청하기",
+            "success": "요청을 접수했습니다. 일정과 접속 링크는 이메일로 안내드립니다.",
+        },
         "contact": {
             "title": "첫 라인 선정하기", "text": "반복해서 시간과 비용이 새는 공정을 알려 주세요.",
             "company": "회사 / 이름", "email": "이메일", "message": "대상 품목·라인 / 검토할 업무",
@@ -130,7 +140,7 @@ COPY = {
             "kicker": "Flowmatic Factory OS",
             "h1": ["Today’s fix,", "tomorrow’s standard."],
             "lead": "A defect fixed on the night shift returns in the morning when the solution stays with one person. Flowmatic links measurements to geometry and toolpaths. Engineers can update the process and check the next part.",
-            "primary": "See how it works", "secondary": "Discuss a pilot",
+            "primary": "See how it works", "secondary": "Book a meeting",
             "filmTitle": "Product demonstration",
             "filmMeta": "English interface · Process planning · Fixtures · Production · SCADA · Measurement review",
             "filmNote": "From part geometry to line simulation and dimensional correction",
@@ -220,6 +230,15 @@ COPY = {
             "audience": "Primary users: manufacturing engineering, process engineering, quality and line operations",
             "buyers": "Adoption owners: plant managers, manufacturing executives and CEOs",
         },
+        "meeting": {
+            "title": "30-minute video meeting",
+            "book": "Choose a time and get the meeting link by email.",
+            "request": "Suggest a time for confirmation by email.",
+            "hours": "Monday to Friday, 21:30 to 02:00 the next day in Korea (UTC+9). Some weekend times are also available.",
+            "when": "Preferred date, time and time zone", "topic": "Meeting topic (optional)",
+            "submit": "Request a VooV meeting", "email": "Request by email",
+            "success": "Request received. Look for a separate email with the confirmed time and meeting link.",
+        },
         "contact": {
             "title": "Choose a starting line", "text": "Identify a recurring loss of time or money on the line.",
             "company": "Company / name", "email": "Email", "message": "Product or line / workflow for review",
@@ -238,7 +257,7 @@ COPY = {
         "hero": {
             "kicker": "Flowmatic Factory OS", "h1": ["حلّ اليوم يصبح", "معيار الغد."],
             "lead": "قد يعود العيب صباحًا بعد أن عالجه فنّي الوردية الليلية إذا بقي الحل في خبرته وحده. يربط Flowmatic القياسات بهندسة القطعة ومسارات الأدوات ليعدّل المهندس معايير التشغيل ويتحقّق من النتيجة في القطعة التالية.",
-            "primary": "كيف يعمل النظام", "secondary": "مناقشة تجربة تطبيقية",
+            "primary": "كيف يعمل النظام", "secondary": "حجز اجتماع",
             "filmTitle": "عرض تشغيل المنتج",
             "filmMeta": "واجهة وترجمة إنجليزية · العمليات والتثبيت والإنتاج وSCADA والقياسات",
             "filmNote": "من هندسة القطعة إلى محاكاة الخط وتصحيح الأبعاد",
@@ -327,6 +346,15 @@ COPY = {
             ],
             "audience": "المستخدمون: هندسة التصنيع والعمليات والجودة وتشغيل الخطوط",
             "buyers": "مسؤولو التبني: مديرو المصانع وقيادات التصنيع والرؤساء التنفيذيون",
+        },
+        "meeting": {
+            "title": "اجتماع فيديو لمدة 30 دقيقة",
+            "book": "اختر موعدًا لتلقي رابط الاجتماع عبر البريد الإلكتروني.",
+            "request": "اقترح موعدًا لتأكيده عبر البريد الإلكتروني.",
+            "hours": "من الاثنين إلى الجمعة، من 21:30 إلى 02:00 من صباح اليوم التالي بتوقيت كوريا (UTC+9). تتوفر أيضًا بعض المواعيد في عطلة نهاية الأسبوع.",
+            "when": "التاريخ والوقت المفضّلان والمنطقة الزمنية", "topic": "موضوع الاجتماع (اختياري)",
+            "submit": "طلب اجتماع عبر VooV", "email": "طلب عبر البريد الإلكتروني",
+            "success": "تم استلام الطلب. ستصلك رسالة منفصلة بالموعد المؤكد ورابط الاجتماع.",
         },
         "contact": {
             "title": "اختيار خط البداية", "text": "حدّد العملية التي تستهلك وقت فريقك وموارده باستمرار.",

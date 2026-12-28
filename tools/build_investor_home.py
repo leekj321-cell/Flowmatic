@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from content import cowork
-from content.product_home import COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
+from content.product_home import BOOKING_PAGE, COPY, RELEASE, ORDER_FLOW, ORDER_SAVINGS
 from content.workforce import COPY as WORKFORCE, SCREEN as WORKFORCE_SCREEN
 from content.operations import build_operations, RECHECK_EXAMPLES
 from content.product_tour import COPY as TOUR_COPY, MEDIA, MOVIE
@@ -134,6 +134,31 @@ def workforce_example(lang):
 </section>'''
 
 
+def meeting_options(lang):
+    meeting = COPY[lang]['meeting']
+    contact = COPY[lang]['contact']
+    return f'''<div class="meeting-options" id="meetings">
+<h3>{e(meeting['title'])}</h3>
+<a class="meeting-choice" href="{e(BOOKING_PAGE)}?hl={lang}" target="_blank" rel="noopener noreferrer">
+<span><strong><bdi>Google Meet</bdi></strong><small>{e(meeting['book'])}</small></span>{arrow()}</a>
+<details id="voov"><summary class="meeting-choice">
+<span><strong><bdi>VooV Meeting</bdi> · <bdi lang="zh-Hans">腾讯会议</bdi></strong><small>{e(meeting['request'])}</small></span>
+<span class="meeting-chevron" aria-hidden="true">↓</span></summary>
+<form action="https://formspree.io/f/xojgorkl" method="post" data-meeting-request data-sending="{e(contact['sending'])}" data-success="{e(meeting['success'])}" data-failed="{e(contact['error'])}">
+<input type="hidden" name="language" value="{lang}"><input type="hidden" name="_subject" value="Flowmatic VooV meeting request">
+<input type="hidden" name="platform" value="VooV Meeting">
+<p class="meeting-hours" id="meeting-hours">{e(meeting['hours'])}</p>
+<div class="form-row"><div><label for="meeting-name">{e(contact['company'])}</label><input id="meeting-name" name="name" autocomplete="section-meeting organization" maxlength="180" required></div>
+<div><label for="meeting-email">{e(contact['email'])}</label><input id="meeting-email" name="email" type="email" dir="ltr" autocomplete="section-meeting email" maxlength="254" required></div></div>
+<label for="meeting-time">{e(meeting['when'])}</label><input id="meeting-time" name="preferred_time_and_zone" aria-describedby="meeting-hours" maxlength="240" required>
+<label for="meeting-topic">{e(meeting['topic'])}</label><input id="meeting-topic" name="topic" maxlength="400">
+<div class="honeypot" aria-hidden="true"><label for="meeting-website">Website</label><input id="meeting-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<button class="btn btn-primary" type="submit">{e(meeting['submit'])}{arrow()}</button>
+<p class="meeting-status" role="status" aria-live="polite"></p>
+<a class="text-link" href="mailto:contact@flowmatic-os.com?subject=Flowmatic%20VooV%20meeting%20request">{e(meeting['email'])} {arrow()}</a>
+</form></details></div>'''
+
+
 def build_home(lang):
     c = COPY[lang]
     hero, product, resources = c['hero'], c['product'], c['resources']
@@ -221,7 +246,7 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="hero-copy"><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span>{e(hero['kicker'])}</p>
 <h1 id="hero-title">{''.join(f'<span>{e(line)}</span>' for line in hero['h1'])}</h1>
 <p class="hero-lead">{e(hero['lead'])}</p>
-<div class="actions"><a class="btn btn-primary" href="#product">{e(hero['primary'])}<span aria-hidden="true">↓</span></a><a class="btn" href="#contact">{e(hero['secondary'])}{arrow()}</a></div>
+<div class="actions"><a class="btn btn-primary" href="#product">{e(hero['primary'])}<span aria-hidden="true">↓</span></a><a class="btn" href="#meetings">{e(hero['secondary'])}<span aria-hidden="true">↓</span></a></div>
 <p class="hero-audience">{e(pilot['audience'])}</p></div>
 <figure class="film-card" id="product-demo"><div class="film-heading"><span>{e(hero['filmTitle'])}</span><bdi>02:35</bdi></div>
 <video id="product-film" controls playsinline preload="none" poster="{poster}" aria-label="{e(hero['filmTitle'])}" width="1920" height="{1320 if lang == 'ko' else 1200}">
@@ -248,7 +273,8 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="pilot-facts"><span>{e(pilot['duration'])}</span><strong><bdi>{e(pilot['price'])}</bdi></strong></div><p class="pilot-scope">{e(pilot['scope'])}</p>
 <ol class="pilot-steps">{pilot_steps}</ol>{cowork.validation(lang)}<p class="pilot-buyers">{e(pilot['buyers'])}</p>
 <a class="contact-email" href="mailto:contact@flowmatic-os.com"><bdi>contact@flowmatic-os.com</bdi> {arrow()}</a></div>
-<div class="contact-card"><h3>{e(contact['title'])}</h3><p>{e(contact['text'])}</p>
+<div class="contact-card">{meeting_options(lang)}
+<h3>{e(contact['title'])}</h3><p>{e(contact['text'])}</p>
 <form action="https://formspree.io/f/xojgorkl" method="post" data-contact-form data-sending="{e(contact['sending'])}" data-success="{e(contact['success'])}" data-failed="{e(contact['error'])}">
 <input type="hidden" name="language" value="{lang}"><input type="hidden" name="_subject" value="Flowmatic pilot inquiry">
 <div class="form-row"><div><label for="contact-name">{e(contact['company'])}</label><input id="contact-name" name="name" autocomplete="organization" maxlength="180" required></div>
@@ -273,8 +299,8 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.15-r5-verified-improvements',
-        'locales': list(COPY), 'content_date': '2026-12-18',
+        'base_release': '2026.12.18-r1-cowork',
+        'locales': list(COPY), 'content_date': '2026-12-28',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
         'operations': ['brief','tasks','improve'], 'cowork_examples': ['supply', 'capacity', 'prevention', 'contribution'], 'film_seconds': 123, 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',
