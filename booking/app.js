@@ -51,7 +51,7 @@ taken:'لم يعد الموعد متاحًا. يرجى اختيار وقت آخ�
 }};
 const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
 const query=new URLSearchParams(location.search), browserLang=navigator.language.split('-')[0];
-const lang=[query.get('lang'),browserLang,'en'].find(l=>Object.hasOwn(strings,l)), t=strings[lang];
+const lang=[query.get('lang'),browserLang,'en'].find(l=>Object.prototype.hasOwnProperty.call(strings,l)), t=strings[lang];
 const loc=({zh:'zh-CN',ko:'ko-KR',ar:'ar-EG',en:'en-US'})[lang]+'-u-ca-gregory-nu-latn';
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -74,7 +74,13 @@ function localDay(ms){
 }
 const dateLabel=ms=>fmt(ms,{weekday:'short',month:'short',day:'numeric'});
 const tm=ms=>fmt(ms,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const offset=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:'longOffset'}).formatToParts(ms).find(p=>p.type==='timeZoneName').value;
+function offset(ms){
+ for(const name of ['longOffset','short']){
+   try{return new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:name}).formatToParts(ms).find(p=>p.type==='timeZoneName').value}
+   catch{}
+ }
+ return zone;
+}
 const monthIndex=date=>Number(date.slice(0,4))*12+Number(date.slice(5,7))-1;
 function say(message='',retry=false){$('info').textContent=message;$('retry').hidden=!retry;}
 function platform(c){
@@ -156,7 +162,14 @@ async function server(payload){
 async function load(){
  const seq=++serial;
  try{
-  const d=await server();
+  let d;
+  try{d=await server()}
+  catch{
+    if(seq!==serial||state!=='pick'||submitting) return;
+    await new Promise(resolve=>setTimeout(resolve,600));
+    if(seq!==serial||state!=='pick'||submitting) return;
+    d=await server();
+  }
   if(seq!==serial||state==='done'||submitting)return;
   if(!Array.isArray(d.slots)||!d.ticket)throw Error();
   data=d;

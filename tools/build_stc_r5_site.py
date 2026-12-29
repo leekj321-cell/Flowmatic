@@ -5,6 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 def main():
+    subprocess.run([sys.executable, str(ROOT / "tools/build_booking.py")], cwd=ROOT, check=True)
     notes = (ROOT / "IMPLEMENTATION_NOTES.md").read_bytes()
     subprocess.run([sys.executable, str(ROOT / "build_site.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "tools/build_investor_home.py")], cwd=ROOT, check=True)
