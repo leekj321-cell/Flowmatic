@@ -135,15 +135,10 @@ h3 {font-size:21px; line-height:1.45; letter-spacing:-.035em}
 .contact-card {background:#fff; border:1px solid #cbd3da; border-top:3px solid var(--amber); padding:28px}
 .meeting-options {margin-bottom:23px; scroll-margin-top:24px}
 .meeting-options h3 {margin-bottom:14px}
-.meeting-options details {border-block:1px solid var(--line)}
+.meeting-choice+.meeting-choice {border-top:1px solid var(--line)}
 .meeting-choice {display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px; color:var(--blue); background:#f4f8fd; cursor:pointer; font-size:15px; list-style:none}
-.meeting-choice::-webkit-details-marker {display:none}
 .meeting-choice small {display:block; color:var(--ink); font-size:13px; margin-top:2px}
-.meeting-choice:hover,details[open]>.meeting-choice {background:#e7f1ff}
-details[open]>.meeting-choice .meeting-chevron {transform:rotate(180deg)}
-.meeting-options form {padding:14px 0 20px}
-.meeting-hours {color:var(--muted); font-size:13px; margin-bottom:14px}
-.meeting-status {font-size:13px; margin-block:10px}
+.meeting-choice:hover {background:#e7f1ff}
 .contact-card h3 {font-size:21px}
 .contact-card>p {font-size:13px; color:var(--muted); margin-top:8px; margin-bottom:22px}
 .form-row {display:grid; grid-template-columns:1fr 1fr; gap:14px}

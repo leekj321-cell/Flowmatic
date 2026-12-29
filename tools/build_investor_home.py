@@ -136,27 +136,12 @@ def workforce_example(lang):
 
 def meeting_options(lang):
     meeting = COPY[lang]['meeting']
-    contact = COPY[lang]['contact']
     return f'''<div class="meeting-options" id="meetings">
 <h3>{e(meeting['title'])}</h3>
-<a class="meeting-choice" href="{e(BOOKING_PAGE)}?hl={lang}" target="_blank" rel="noopener noreferrer">
+<a class="meeting-choice" href="{BOOKING_PAGE}?lang={lang}&amp;platform=meet">
 <span><strong><bdi>Google Meet</bdi></strong><small>{e(meeting['book'])}</small></span>{arrow()}</a>
-<details id="voov"><summary class="meeting-choice">
-<span><strong><bdi>VooV Meeting</bdi> · <bdi lang="zh-Hans">腾讯会议</bdi></strong><small>{e(meeting['request'])}</small></span>
-<span class="meeting-chevron" aria-hidden="true">↓</span></summary>
-<form action="https://formspree.io/f/xojgorkl" method="post" data-meeting-request data-sending="{e(contact['sending'])}" data-success="{e(meeting['success'])}" data-failed="{e(contact['error'])}">
-<input type="hidden" name="language" value="{lang}"><input type="hidden" name="_subject" value="Flowmatic VooV meeting request">
-<input type="hidden" name="platform" value="VooV Meeting">
-<p class="meeting-hours" id="meeting-hours">{e(meeting['hours'])}</p>
-<div class="form-row"><div><label for="meeting-name">{e(contact['company'])}</label><input id="meeting-name" name="name" autocomplete="section-meeting organization" maxlength="180" required></div>
-<div><label for="meeting-email">{e(contact['email'])}</label><input id="meeting-email" name="email" type="email" dir="ltr" autocomplete="section-meeting email" maxlength="254" required></div></div>
-<label for="meeting-time">{e(meeting['when'])}</label><input id="meeting-time" name="preferred_time_and_zone" aria-describedby="meeting-hours" maxlength="240" required>
-<label for="meeting-topic">{e(meeting['topic'])}</label><input id="meeting-topic" name="topic" maxlength="400">
-<div class="honeypot" aria-hidden="true"><label for="meeting-website">Website</label><input id="meeting-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-<button class="btn btn-primary" type="submit">{e(meeting['submit'])}{arrow()}</button>
-<p class="meeting-status" role="status" aria-live="polite"></p>
-<a class="text-link" href="mailto:contact@flowmatic-os.com?subject=Flowmatic%20VooV%20meeting%20request">{e(meeting['email'])} {arrow()}</a>
-</form></details></div>'''
+<a id="voov" class="meeting-choice" href="{BOOKING_PAGE}?lang={lang}&amp;platform=voov">
+<span><strong><bdi>VooV Meeting</bdi> · <bdi lang="zh-Hans">腾讯会议</bdi></strong><small>{e(meeting['request'])}</small></span>{arrow()}</a></div>'''
 
 
 def build_home(lang):
@@ -246,7 +231,7 @@ role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">
 <div class="hero-copy"><p class="eyebrow"><span class="brand-square" aria-hidden="true"></span>{e(hero['kicker'])}</p>
 <h1 id="hero-title">{''.join(f'<span>{e(line)}</span>' for line in hero['h1'])}</h1>
 <p class="hero-lead">{e(hero['lead'])}</p>
-<div class="actions"><a class="btn btn-primary" href="#product">{e(hero['primary'])}<span aria-hidden="true">↓</span></a><a class="btn" href="#meetings">{e(hero['secondary'])}<span aria-hidden="true">↓</span></a></div>
+<div class="actions"><a class="btn btn-primary" href="#product">{e(hero['primary'])}<span aria-hidden="true">↓</span></a><a class="btn" href="{BOOKING_PAGE}?lang={lang}">{e(hero['secondary'])}<span aria-hidden="true">↓</span></a></div>
 <p class="hero-audience">{e(pilot['audience'])}</p></div>
 <figure class="film-card" id="product-demo"><div class="film-heading"><span>{e(hero['filmTitle'])}</span><bdi>02:35</bdi></div>
 <video id="product-film" controls playsinline preload="none" poster="{poster}" aria-label="{e(hero['filmTitle'])}" width="1920" height="{1320 if lang == 'ko' else 1200}">
@@ -299,8 +284,8 @@ def main():
     (ROOT / 'index.html').write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="flowmatic-release" content="{RELEASE}"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://flowmatic-os.com/ko/"><title>Flowmatic Factory OS</title></head><body><a href="/ko/">Flowmatic Factory OS · 한국어</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></body></html>\n''', encoding='utf-8', newline='\n')
     (ROOT / 'release.json').write_text(json.dumps({
         'release': RELEASE, 'scope': 'compact-actual-product-home',
-        'base_release': '2026.12.18-r1-cowork',
-        'locales': list(COPY), 'content_date': '2026-12-28',
+        'base_release': '2026.12.28-r1-meetings',
+        'locales': list(COPY), 'content_date': '2026-12-29',
         'homepage_sections': ['hero', 'product', 'resources', 'contact'],
         'feature_ids': list(FEATURE_IDS),
         'operations': ['brief','tasks','improve'], 'cowork_examples': ['supply', 'capacity', 'prevention', 'contribution'], 'film_seconds': 123, 'workflow_example': 'repeat-order', 'function_map': '/workflow-map/',

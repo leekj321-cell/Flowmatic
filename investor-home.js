@@ -137,7 +137,7 @@
   });
 
   function openMeetingRequest() {
-    if (location.hash === '#voov') document.getElementById('voov').open = true;
+    if (location.hash === '#voov') location.replace(document.getElementById('voov').href);
   }
   addEventListener('hashchange', openMeetingRequest);
   openMeetingRequest();
@@ -167,7 +167,7 @@
       submit.disabled = false;
     }
   }
-  document.querySelectorAll('[data-contact-form], [data-meeting-request]').forEach(form => {
+  document.querySelectorAll('[data-contact-form]').forEach(form => {
     form.addEventListener('submit', sendInquiry);
   });
   document.documentElement.classList.add('js');

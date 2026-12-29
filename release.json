@@ -1,13 +1,13 @@
 {
-  "release": "2026.12.28-r1-meetings",
+  "release": "2026.12.29-r1-booking",
   "scope": "compact-actual-product-home",
-  "base_release": "2026.12.18-r1-cowork",
+  "base_release": "2026.12.28-r1-meetings",
   "locales": [
     "ko",
     "en",
     "ar"
   ],
-  "content_date": "2026-12-28",
+  "content_date": "2026-12-29",
   "homepage_sections": [
     "hero",
     "product",

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://udkaqfqvptszlfjkmtrg.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Meeting booking | Flowmatic</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css?v=20261229-1">
+<script src="app.js?v=20261229-1" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a id="home" href="/en/"><img id="logo" alt="Flowmatic" width="220" src="/assets/branding/canonical/flowmatic-ci-global-horizontal.svg"></a>
+<nav aria-label="Language"><a lang="en" href="?lang=en">English</a><a lang="zh" href="?lang=zh">简体中文</a><a lang="ko" href="?lang=ko">한국어</a><a lang="ar" href="?lang=ar">العربية</a></nav>
+</div></header>
+<main class="wrap">
+<noscript>Booking requires JavaScript. 预约需启用 JavaScript。 <a href="mailto:contact@flowmatic-os.com">contact@flowmatic-os.com</a></noscript>
+<div class="heading">
+<div><p id="kicker">FLOWMATIC FACTORY OS</p><h1 id="title" data-k="title">Business &amp; technology meeting</h1></div>
+<div class="duration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span data-k="length"></span></div>
+</div>
+<div class="board">
+<aside>
+<h2 data-k="platform"></h2>
+<div class="channels" role="group" aria-label="Meeting platform">
+<button type="button" data-channel="meet"><span class="radio"></span><span dir="ltr">Google Meet</span></button>
+<button type="button" data-channel="voov"><span class="radio"></span><span dir="ltr">VooV Meeting <small lang="zh">腾讯会议</small></span></button>
+</div>
+<p id="hint"></p>
+<div id="summary" hidden></div>
+<div class="zone"><label for="tz" data-k="tz"></label><select id="tz" dir="ltr"></select><small id="offset"></small></div>
+</aside>
+<section id="pick">
+<div class="calendar">
+<div class="month"><h2 id="month" aria-live="polite"></h2><div class="arrows"><button id="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div class="grid weekdays" id="week"></div>
+<div class="grid" id="days"></div>
+<div class="legend"><span data-k="open"></span><span data-k="selected"></span></div>
+</div>
+<div class="period" id="period">
+<h2 tabindex="-1" id="date"></h2><p id="local"></p>
+<div id="times"></div>
+<div class="footnote"><p data-k="notice"></p></div>
+</div>
+</section>
+<section id="details" hidden>
+<button type="button" class="back" data-back data-k="back"></button>
+<h2 data-k="details" tabindex="-1" id="details-title"></h2>
+<form id="request" autocomplete="on">
+<div class="pair">
+<label><span data-k="name"></span><input id="name" name="name" required maxlength="96" autocomplete="name"></label>
+<label><span data-k="email"></span><input id="email" name="email" type="email" required maxlength="200" dir="ltr" autocomplete="email"></label>
+</div>
+<label><span data-k="org"></span><input id="org" name="org" maxlength="100" autocomplete="organization"></label>
+<label><span data-k="topic"></span><input id="topic" maxlength="350" name="topic" autocomplete="off"></label>
+<div hidden aria-hidden="true"><input name="website" autocomplete="off" tabindex="-1"></div>
+<label class="consent"><input type="checkbox" id="agree" required><span data-k="privacy"></span></label>
+<button type="submit" class="primary" id="send" data-k="send"></button>
+</form>
+</section>
+<section id="done" hidden>
+<div class="ok" aria-hidden="true">✓</div><h2 id="thanks" tabindex="-1" data-k="success"></h2>
+<p data-k="follow"></p><p id="ref"></p><button class="primary" id="ics" data-k="ics"></button>
+</section>
+</div>
+<div id="message" role="status" aria-live="polite"><span id="info"></span> <button id="retry" hidden data-k="retry"></button></div>
+<footer><span data-k="help"></span> <a href="mailto:contact@flowmatic-os.com"><bdi>contact@flowmatic-os.com</bdi></a></footer>
+</main></body></html>

@@ -4,8 +4,8 @@ Public-web profile. The six feature IDs are stable across locales.
 Media paths and playback behavior are supplied by the homepage builder.
 """
 
-RELEASE = "2026.12.28-r1-meetings"
-BOOKING_PAGE = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sxTbnB0KBXDiENk4TJk1i5R3Zk5gnscLYGLdW8jp31AC7aFrbJqFMFCm7TMMWvHtaG-yhrLe4"
+RELEASE = "2026.12.29-r1-booking"
+BOOKING_PAGE = "/booking/"
 LOCALES = ("ko", "en", "ar")
 
 COPY = {
@@ -114,12 +114,7 @@ COPY = {
         },
         "meeting": {
             "title": "30분 화상 미팅",
-            "book": "원하는 시간을 예약하면 이메일로 접속 링크를 받습니다.",
-            "request": "희망 시간을 보내면 이메일로 일정을 조율합니다.",
-            "hours": "한국시간 기준 월~금 21:30부터 다음 날 02:00까지 가능합니다. 주말에도 일부 시간이 열려 있습니다.",
-            "when": "희망 날짜·시간 및 시간대", "topic": "미팅 주제 (선택)",
-            "submit": "VooV 미팅 요청하기", "email": "이메일로 요청하기",
-            "success": "요청을 접수했습니다. 일정과 접속 링크는 이메일로 안내드립니다.",
+            "book": "시간을 선택하면 확인 후 접속 링크를 이메일로 안내합니다.", "request": "Google 로그인 없이 가능한 시간을 선택할 수 있습니다.",
         },
         "contact": {
             "title": "첫 라인 선정하기", "text": "반복해서 시간과 비용이 새는 공정을 알려 주세요.",
@@ -232,12 +227,7 @@ COPY = {
         },
         "meeting": {
             "title": "30-minute video meeting",
-            "book": "Choose a time and get the meeting link by email.",
-            "request": "Suggest a time for confirmation by email.",
-            "hours": "Monday to Friday, 21:30 to 02:00 the next day in Korea (UTC+9). Some weekend times are also available.",
-            "when": "Preferred date, time and time zone", "topic": "Meeting topic (optional)",
-            "submit": "Request a VooV meeting", "email": "Request by email",
-            "success": "Request received. Look for a separate email with the confirmed time and meeting link.",
+            "book": "Select a time for confirmation by email.", "request": "Select a time without signing in to Google.",
         },
         "contact": {
             "title": "Choose a starting line", "text": "Identify a recurring loss of time or money on the line.",
@@ -349,12 +339,7 @@ COPY = {
         },
         "meeting": {
             "title": "اجتماع فيديو لمدة 30 دقيقة",
-            "book": "اختر موعدًا لتلقي رابط الاجتماع عبر البريد الإلكتروني.",
-            "request": "اقترح موعدًا لتأكيده عبر البريد الإلكتروني.",
-            "hours": "من الاثنين إلى الجمعة، من 21:30 إلى 02:00 من صباح اليوم التالي بتوقيت كوريا (UTC+9). تتوفر أيضًا بعض المواعيد في عطلة نهاية الأسبوع.",
-            "when": "التاريخ والوقت المفضّلان والمنطقة الزمنية", "topic": "موضوع الاجتماع (اختياري)",
-            "submit": "طلب اجتماع عبر VooV", "email": "طلب عبر البريد الإلكتروني",
-            "success": "تم استلام الطلب. ستصلك رسالة منفصلة بالموعد المؤكد ورابط الاجتماع.",
+            "book": "اختر موعدًا لتأكيده عبر البريد الإلكتروني.", "request": "اختر موعدًا دون تسجيل الدخول إلى Google.",
         },
         "contact": {
             "title": "اختيار خط البداية", "text": "حدّد العملية التي تستهلك وقت فريقك وموارده باستمرار.",
